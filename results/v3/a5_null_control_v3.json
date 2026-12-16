@@ -1,0 +1,92 @@
+{
+  "date": "2026-07-30",
+  "version": 3,
+  "alpha": 0.05,
+  "n_reps": 2000,
+  "gate": [
+    0.03,
+    0.07
+  ],
+  "master_seed": 20260732,
+  "cells": [
+    {
+      "p0": 0.05,
+      "sigma": 0.5,
+      "fpr_stud_arc": 0.252,
+      "fpr_welch_arc": 0.248,
+      "fpr_welch": 0.057,
+      "fpr_stud_perm": 0.0615
+    },
+    {
+      "p0": 0.05,
+      "sigma": 1.0,
+      "fpr_stud_arc": 0.171,
+      "fpr_welch_arc": 0.1675,
+      "fpr_welch": 0.057,
+      "fpr_stud_perm": 0.0595
+    },
+    {
+      "p0": 0.05,
+      "sigma": 1.5,
+      "fpr_stud_arc": 0.117,
+      "fpr_welch_arc": 0.113,
+      "fpr_welch": 0.048,
+      "fpr_stud_perm": 0.052
+    },
+    {
+      "p0": 0.15,
+      "sigma": 0.5,
+      "fpr_stud_arc": 0.053,
+      "fpr_welch_arc": 0.0495,
+      "fpr_welch": 0.045,
+      "fpr_stud_perm": 0.048
+    },
+    {
+      "p0": 0.15,
+      "sigma": 1.0,
+      "fpr_stud_arc": 0.0535,
+      "fpr_welch_arc": 0.051,
+      "fpr_welch": 0.0425,
+      "fpr_stud_perm": 0.045
+    },
+    {
+      "p0": 0.15,
+      "sigma": 1.5,
+      "fpr_stud_arc": 0.061,
+      "fpr_welch_arc": 0.06,
+      "fpr_welch": 0.054,
+      "fpr_stud_perm": 0.0545
+    },
+    {
+      "p0": 0.35,
+      "sigma": 0.5,
+      "fpr_stud_arc": 0.0555,
+      "fpr_welch_arc": 0.0515,
+      "fpr_welch": 0.0505,
+      "fpr_stud_perm": 0.05
+    },
+    {
+      "p0": 0.35,
+      "sigma": 1.0,
+      "fpr_stud_arc": 0.055,
+      "fpr_welch_arc": 0.0545,
+      "fpr_welch": 0.0535,
+      "fpr_stud_perm": 0.055
+    },
+    {
+      "p0": 0.35,
+      "sigma": 1.5,
+      "fpr_stud_arc": 0.0485,
+      "fpr_welch_arc": 0.0495,
+      "fpr_welch": 0.0525,
+      "fpr_stud_perm": 0.0535
+    }
+  ],
+  "calibrated": {
+    "stud_arc": false,
+    "welch_arc": false,
+    "welch": true,
+    "stud_perm": true
+  },
+  "verdict": "FAIL v3: STOP, v4 con bootstrap parametrico beta-binomial"
+}

@@ -1,0 +1,71 @@
+{
+  "STHE": {
+    "n_base": 4,
+    "n_variants": 27,
+    "n_dropped": 5,
+    "dropped": [
+      "STHE_CASE3_v02",
+      "STHE_CASE3_v03",
+      "STHE_CASE3_v05",
+      "STHE_CASE3_v06",
+      "STHE_CASE3_v07"
+    ],
+    "frac_dropped": 0.15625,
+    "n_features_var": 21,
+    "d_var": 3.46949434349549,
+    "d_case": 5.331942001188494,
+    "ratio": 0.6506999406074065,
+    "verdict": "DISPERSAS"
+  },
+  "COLUMN": {
+    "n_base": 3,
+    "n_variants": 22,
+    "n_dropped": 2,
+    "dropped": [
+      "COL_HARD_v01",
+      "COL_HARD_v02"
+    ],
+    "frac_dropped": 0.08333333333333333,
+    "n_features_var": 20,
+    "d_var": 3.2371167885857974,
+    "d_case": 6.261370694392098,
+    "ratio": 0.5169981057797891,
+    "verdict": "DISPERSAS"
+  },
+  "REACTOR": {
+    "n_base": 3,
+    "n_variants": 24,
+    "n_dropped": 0,
+    "dropped": [],
+    "frac_dropped": 0.0,
+    "n_features_var": 21,
+    "d_var": 2.7767874396299685,
+    "d_case": 6.251303986459767,
+    "ratio": 0.44419331480991,
+    "verdict": "DISPERSAS"
+  },
+  "HEN": {
+    "n_base": 3,
+    "n_variants": 24,
+    "n_dropped": 0,
+    "dropped": [],
+    "frac_dropped": 0.0,
+    "n_features_var": 21,
+    "d_var": 1.4126006096368087,
+    "d_case": 7.7816159705744825,
+    "ratio": 0.18153049636199442,
+    "verdict": "APELMAZADAS"
+  },
+  "BATCH": {
+    "n_base": 3,
+    "n_variants": 24,
+    "n_dropped": 0,
+    "dropped": [],
+    "frac_dropped": 0.0,
+    "n_features_var": 21,
+    "d_var": 3.584011883074475,
+    "d_case": 6.699963492017937,
+    "ratio": 0.5349300615360547,
+    "verdict": "DISPERSAS"
+  }
+}

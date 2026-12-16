@@ -1,0 +1,35 @@
+{
+  "HEN": {
+    "labels": [
+      "cargas secuenciales",
+      "Yee-Grossmann con reparacion"
+    ],
+    "n_cases": 3,
+    "n_features_var": 20,
+    "d_enc": 4.198363382562844,
+    "d_case": 6.703952722500468,
+    "ratio": 0.6262519376772874
+  },
+  "BATCH": {
+    "labels": [
+      "retencion de orden cero",
+      "retencion de primer orden"
+    ],
+    "n_cases": 3,
+    "n_features_var": 20,
+    "d_enc": 4.106457972541702,
+    "d_case": 5.9587812588225155,
+    "ratio": 0.6891439363480106
+  },
+  "REACTOR": {
+    "labels": [
+      "arranque frio (T_in)",
+      "arranque caliente (450 K)"
+    ],
+    "n_cases": 3,
+    "n_features_var": 20,
+    "d_enc": 1.3008158763932767,
+    "d_case": 5.6618887669288975,
+    "ratio": 0.22974945816515233
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "instance": "DA1_C3_MVR",
+  "cv_threshold": 0.2,
+  "domain_descriptors": {
+    "hc_rate": 0.0654296875,
+    "flagged_rate": 0.49609375,
+    "spec_violation_rate": 0.3623046875,
+    "clean_rate": 0.076171875,
+    "viable_rate": 0.9345703125,
+    "sec_median_ok": 34.459999999999994,
+    "sec_median_no_converge": 89.29,
+    "sec_median_flagged": 81.20500000000001,
+    "sec_median_spec": 99.61,
+    "cost_ratio_fail_over_ok": 2.591120139291933
+  },
+  "gate_random_subsets": [
+    {
+      "budget": 128,
+      "n_features": 55,
+      "n_stable": 34,
+      "frac_stable": 0.6181818181818182,
+      "decision": "GO"
+    },
+    {
+      "budget": 256,
+      "n_features": 55,
+      "n_stable": 35,
+      "frac_stable": 0.6363636363636364,
+      "decision": "GO"
+    },
+    {
+      "budget": 512,
+      "n_features": 55,
+      "n_stable": 42,
+      "frac_stable": 0.7636363636363637,
+      "decision": "GO"
+    }
+  ],
+  "gate_sobol_blocks": [
+    {
+      "budget": 128,
+      "n_features": 55,
+      "n_stable": 26,
+      "frac_stable": 0.4727272727272727,
+      "decision": "GO_ALCANCE_REDUCIDO"
+    },
+    {
+      "budget": 256,
+      "n_features": 55,
+      "n_stable": 28,
+      "frac_stable": 0.509090909090909,
+      "decision": "GO_ALCANCE_REDUCIDO"
+    },
+    {
+      "budget": 512,
+      "n_features": 55,
+      "n_stable": 37,
+      "frac_stable": 0.6727272727272727,
+      "decision": "GO"
+    }
+  ]
+}

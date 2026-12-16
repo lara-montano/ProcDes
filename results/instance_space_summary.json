@@ -1,0 +1,36 @@
+{
+  "n_process": 164,
+  "n_bbob": 216,
+  "features": [
+    "disp.ratio_mean_02",
+    "disp.ratio_mean_05",
+    "disp.ratio_mean_10",
+    "disp.ratio_mean_25",
+    "disp.ratio_median_02",
+    "disp.ratio_median_05",
+    "disp.ratio_median_10",
+    "disp.ratio_median_25",
+    "ic.h_max",
+    "ic.m0",
+    "nbc.dist_ratio.coeff_var",
+    "nbc.nb_fitness.cor",
+    "nbc.nn_nb.cor",
+    "nbc.nn_nb.mean_ratio",
+    "nbc.nn_nb.sd_ratio",
+    "pca.expl_var.cor_init",
+    "pca.expl_var.cor_x",
+    "pca.expl_var.cov_x",
+    "pca.expl_var_PC1.cor_init",
+    "pca.expl_var_PC1.cor_x",
+    "pca.expl_var_PC1.cov_x"
+  ],
+  "explained_var_pc1_pc2": [
+    0.5588743384603754,
+    0.24489460700958732
+  ],
+  "median_within_process": 5.32343656843002,
+  "median_within_bbob": 5.304968513108127,
+  "median_between": 6.076377083807579,
+  "ratio_between_within": 1.1414388066240477,
+  "frac_process_nn_is_process": 0.9695121951219512
+}

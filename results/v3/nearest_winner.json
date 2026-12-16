@@ -1,0 +1,68 @@
+{
+ "script": "run_nearest_winner.py",
+ "role": "exploratorio; sin criterio",
+ "ks": [
+  1,
+  5
+ ],
+ "B": 2000,
+ "seed": 20260801,
+ "configurations": {
+  "stored": {
+   "always_CMA-ES": {
+    "hits": 81.0,
+    "share": 0.49390243902439024
+   },
+   "k=1": {
+    "hits": 61.5,
+    "share": 0.375,
+    "difference": -0.11890243902439024,
+    "ci95": [
+     -0.26667670682730926,
+     0.006916544177690568
+    ],
+    "base_cases_above": 2,
+    "base_cases_below": 8
+   },
+   "k=5": {
+    "hits": 67.66666666666667,
+    "share": 0.4126016260162602,
+    "difference": -0.0813008130081301,
+    "ci95": [
+     -0.2219385209549856,
+     0.03804031917142237
+    ],
+    "base_cases_above": 4,
+    "base_cases_below": 6
+   }
+  },
+  "joint_both": {
+   "always_CMA-ES": {
+    "hits": 106.0,
+    "share": 0.6463414634146342
+   },
+   "k=1": {
+    "hits": 68.0,
+    "share": 0.4146341463414634,
+    "difference": -0.23170731707317074,
+    "ci95": [
+     -0.350657951320203,
+     -0.13122318786982265
+    ],
+    "base_cases_above": 0,
+    "base_cases_below": 15
+   },
+   "k=5": {
+    "hits": 79.5,
+    "share": 0.4847560975609756,
+    "difference": -0.16158536585365854,
+    "ci95": [
+     -0.27358490566037735,
+     -0.07396449704142012
+    ],
+    "base_cases_above": 0,
+    "base_cases_below": 10
+   }
+  }
+ }
+}

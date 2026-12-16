@@ -1,0 +1,33 @@
+name: reproducibility
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  audit:
+    # macOS arm64, la plataforma en que se probo el paquete (Apple M3). El paquete
+    # no se probo en Linux (decision del autor, 2026-11-21).
+    runs-on: macos-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      VECLIB_MAXIMUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      PYTHONHASHSEED: 12345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+      - name: Install pinned environment
+        run: |
+          python -m pip install --upgrade pip
+          # ioh declara numpy>=2 pero opera con 1.24.4, que pflacco exige.
+          # Sin --no-deps el resolvedor de pip declara el conflicto irresoluble.
+          pip install -r requirements.txt
+          pip install --no-deps ioh==0.3.22
+      - name: Suite integrity battery
+        run: python audit_reproducibility.py
+      - name: Regenerate statistics from released run data
+        run: python run_a13_stats.py
+      - name: Verify every number cited in the manuscript
+        run: python verify_paper_numbers.py

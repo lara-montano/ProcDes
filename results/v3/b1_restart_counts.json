@@ -1,0 +1,2758 @@
+{
+  "task": "C: conteo de reinicios IPOP/BIPOP (B1)",
+  "date": "2026-10-30",
+  "script": "run_b1_restart_counts.py",
+  "source_runs": "results/v3/b1_sweep.csv",
+  "criteria": "(copiados del encargo, sin cambios)\n------------------------------------------------------------\nPre-declared design: re-run IPOP-CMA-ES and BIPOP-CMA-ES exactly as\nrun_b1_sweep.run_restart_cma (same seeds 0-29, budgets via budget_at, x0\nsampler, sigma, options) but with a cma.fmin callback that records, per run,\nthe number of CMA-ES runs started (restarts = runs - 1), the population size of\neach run, evaluations used, and whether any run used the small-population BIPOP\nregime. The callback must not change behavior: prove that best values\nreproduce results/v3/b1_sweep.csv bit for bit for every run you execute (all of\nthem, not a sample). Scope: mandatory for the 3 HEN base cases (HEN_2H2C,\nHEN_3H3C, HEN_5H5C) at levels 1, 4 and 16; then, time permitting (estimate\nfirst), the other 16 base cases at level 16 only; say what you skipped.\n\nPre-declared reading: for each (case, level) report the median and range of\nrestarts for IPOP and BIPOP. If at d=27 and d=75 the median number of restarts\nat a level is 0, the manuscript cannot say the advantage survives restarts at\nthat level; state at which levels restarts actually occurred. Explain (from\npycma source, cma.evolution_strategy fmin) why IPOP and BIPOP coincide when\nthey do.",
+  "env": {
+    "python": "3.11.9",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "cma": "4.4.4",
+    "PYTHONHASHSEED": "12345",
+    "BLAS_threads": 1,
+    "workers": 3
+  },
+  "protocol": {
+    "seeds": [
+      0,
+      29
+    ],
+    "restarts": 9,
+    "incpopsize": 2,
+    "x0": "uniforme en la caja, default_rng(seed + 777000), re-muestreado en cada reinicio",
+    "sigma0": "median(hi - lo) / 4",
+    "cma_options": "bounds, seed=seed+1, maxfevals=budget, verbose=-9",
+    "budget": "budget_at(d, level) = min(clip(100d, [1000, 5000]) * level, 120000)"
+  },
+  "timing_estimate_before_run": {
+    "others_L16_seed0_IPOP_total_s": 99.9,
+    "others_L16_projected_worker_s": 5994.0,
+    "others_L16_projected_wall_min_3_workers": 33.3,
+    "HEN_5H5C_L16_seed0_s": {
+      "IPOP": 12.9,
+      "BIPOP": 13.1
+    },
+    "HEN_3H3C_L16_seed0_IPOP_s": 3.8
+  },
+  "scope_executed": [
+    "BATCH_P10|L16",
+    "BATCH_P20|L16",
+    "BATCH_P5|L16",
+    "COL_EASY|L16",
+    "COL_HARD|L16",
+    "COL_HIGHPURITY|L16",
+    "CSTR_N2|L16",
+    "CSTR_N3|L16",
+    "CSTR_N5|L16",
+    "FLASH_S2|L16",
+    "FLASH_S3|L16",
+    "FLASH_S4|L16",
+    "HEN_2H2C|L1",
+    "HEN_2H2C|L4",
+    "HEN_2H2C|L16",
+    "HEN_3H3C|L1",
+    "HEN_3H3C|L4",
+    "HEN_3H3C|L16",
+    "HEN_5H5C|L1",
+    "HEN_5H5C|L4",
+    "HEN_5H5C|L16",
+    "STHE_CASE1|L16",
+    "STHE_CASE2|L16",
+    "STHE_CASE3|L16",
+    "STHE_CASE4|L16"
+  ],
+  "scope_skipped": [],
+  "scope_skipped_reason": "ninguno: BATCH_P20 a 16x, omitido en la primera tanda por tiempo, se corrio despues; todo el alcance se ejecuto",
+  "not_in_predeclared_scope": [
+    "STHE_CASE1|L1",
+    "STHE_CASE1|L4",
+    "STHE_CASE2|L1",
+    "STHE_CASE2|L4",
+    "STHE_CASE3|L1",
+    "STHE_CASE3|L4",
+    "STHE_CASE4|L1",
+    "STHE_CASE4|L4",
+    "COL_EASY|L1",
+    "COL_EASY|L4",
+    "COL_HARD|L1",
+    "COL_HARD|L4",
+    "COL_HIGHPURITY|L1",
+    "COL_HIGHPURITY|L4",
+    "CSTR_N2|L1",
+    "CSTR_N2|L4",
+    "CSTR_N3|L1",
+    "CSTR_N3|L4",
+    "CSTR_N5|L1",
+    "CSTR_N5|L4",
+    "FLASH_S2|L1",
+    "FLASH_S2|L4",
+    "FLASH_S3|L1",
+    "FLASH_S3|L4",
+    "FLASH_S4|L1",
+    "FLASH_S4|L4",
+    "BATCH_P5|L1",
+    "BATCH_P5|L4",
+    "BATCH_P10|L1",
+    "BATCH_P10|L4",
+    "BATCH_P20|L1",
+    "BATCH_P20|L4"
+  ],
+  "scope_partial_cells_lt_30_seeds": [],
+  "verification": {
+    "n_runs_executed": 1500,
+    "n_reproduced_bitwise": 1500,
+    "n_mismatch": 0,
+    "mismatches": [],
+    "method": "float.hex(best re-ejecutado) == float.hex(best en results/v3/b1_sweep.csv leido con float_precision='round_trip'), para todas las corridas ejecutadas",
+    "n_fmin_exceptions": 0,
+    "n_callback_errors": 0
+  },
+  "cells": {
+    "BATCH_P10|L16|BIPOP": {
+      "instance": "BATCH_P10",
+      "family": "BATCH",
+      "d": 10,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        10
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "BATCH_P10|L16|IPOP": {
+      "instance": "BATCH_P10",
+      "family": "BATCH",
+      "d": 10,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        10
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "BATCH_P20|L16|BIPOP": {
+      "instance": "BATCH_P20",
+      "family": "BATCH",
+      "d": 20,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 32000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        12
+      ],
+      "max_popsize_range": [
+        12,
+        12
+      ],
+      "real_evals_total_median": 32000.0,
+      "real_evals_first_run_median": 32000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "BATCH_P20|L16|IPOP": {
+      "instance": "BATCH_P20",
+      "family": "BATCH",
+      "d": 20,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 32000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        12
+      ],
+      "max_popsize_range": [
+        12,
+        12
+      ],
+      "real_evals_total_median": 32000.0,
+      "real_evals_first_run_median": 32000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "BATCH_P5|L16|BIPOP": {
+      "instance": "BATCH_P5",
+      "family": "BATCH",
+      "d": 5,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 2.0,
+      "restarts_range": [
+        1,
+        3
+      ],
+      "restarts_counts": {
+        "1": 4,
+        "2": 21,
+        "3": 5
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 2.0,
+      "effective_restarts_range": [
+        1,
+        3
+      ],
+      "n_seeds_with_small_regime": 22,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        17,
+        35
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 5973.0,
+      "first_run_stop_counts": {
+        "tolxstagnation": 20,
+        "noeffectaxis": 7,
+        "tolstagnation": 2,
+        "tolx": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.6266875000000001,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.7334375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 22
+    },
+    "BATCH_P5|L16|IPOP": {
+      "instance": "BATCH_P5",
+      "family": "BATCH",
+      "d": 5,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 2.0,
+      "restarts_range": [
+        1,
+        2
+      ],
+      "restarts_counts": {
+        "1": 4,
+        "2": 26
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 2.0,
+      "effective_restarts_range": [
+        1,
+        2
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        17,
+        35
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 5973.0,
+      "first_run_stop_counts": {
+        "tolxstagnation": 20,
+        "noeffectaxis": 7,
+        "tolstagnation": 2,
+        "tolx": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.6266875000000001,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.7334375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 23
+    },
+    "COL_EASY|L16|BIPOP": {
+      "instance": "COL_EASY",
+      "family": "COLUMN",
+      "d": 4,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 3.0,
+      "restarts_range": [
+        3,
+        5
+      ],
+      "restarts_counts": {
+        "3": 21,
+        "4": 8,
+        "5": 1
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 3.0,
+      "effective_restarts_range": [
+        3,
+        5
+      ],
+      "n_seeds_with_small_regime": 30,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        32,
+        32
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 3337.0,
+      "first_run_stop_counts": {
+        "noeffectcoord": 28,
+        "noeffectaxis": 2
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.7914375,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.8439375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 23
+    },
+    "COL_EASY|L16|IPOP": {
+      "instance": "COL_EASY",
+      "family": "COLUMN",
+      "d": 4,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 3.0,
+      "restarts_range": [
+        2,
+        3
+      ],
+      "restarts_counts": {
+        "2": 2,
+        "3": 28
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 3.0,
+      "effective_restarts_range": [
+        2,
+        3
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        32,
+        65
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 3337.0,
+      "first_run_stop_counts": {
+        "noeffectcoord": 28,
+        "noeffectaxis": 2
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.7914375,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.8439375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 27
+    },
+    "COL_HARD|L16|BIPOP": {
+      "instance": "COL_HARD",
+      "family": "COLUMN",
+      "d": 4,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 8.0,
+      "restarts_range": [
+        4,
+        22
+      ],
+      "restarts_counts": {
+        "4": 2,
+        "5": 1,
+        "6": 4,
+        "7": 6,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "18": 1,
+        "22": 1
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 8.0,
+      "effective_restarts_range": [
+        4,
+        22
+      ],
+      "n_seeds_with_small_regime": 30,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        32,
+        1044
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 1225.0,
+      "first_run_stop_counts": {
+        "tolfun": 15,
+        "noeffectaxis": 8,
+        "noeffectcoord": 7
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.9234374999999999,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.9994375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 29
+    },
+    "COL_HARD|L16|IPOP": {
+      "instance": "COL_HARD",
+      "family": "COLUMN",
+      "d": 4,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 4.0,
+      "restarts_range": [
+        3,
+        7
+      ],
+      "restarts_counts": {
+        "3": 7,
+        "4": 16,
+        "5": 5,
+        "6": 1,
+        "7": 1
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 4.0,
+      "effective_restarts_range": [
+        3,
+        7
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        65,
+        1044
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 1225.0,
+      "first_run_stop_counts": {
+        "tolfun": 15,
+        "noeffectaxis": 8,
+        "noeffectcoord": 7
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.9234374999999999,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.9994375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 30
+    },
+    "COL_HIGHPURITY|L16|BIPOP": {
+      "instance": "COL_HIGHPURITY",
+      "family": "COLUMN",
+      "d": 4,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 4.0,
+      "restarts_range": [
+        4,
+        6
+      ],
+      "restarts_counts": {
+        "4": 21,
+        "5": 6,
+        "6": 3
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 4.0,
+      "effective_restarts_range": [
+        4,
+        6
+      ],
+      "n_seeds_with_small_regime": 30,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        32,
+        65
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 2877.0,
+      "first_run_stop_counts": {
+        "noeffectcoord": 24,
+        "noeffectaxis": 4,
+        "tolfun": 2
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.8201875000000001,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.9994375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 23
+    },
+    "COL_HIGHPURITY|L16|IPOP": {
+      "instance": "COL_HIGHPURITY",
+      "family": "COLUMN",
+      "d": 4,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 3.0,
+      "restarts_range": [
+        3,
+        4
+      ],
+      "restarts_counts": {
+        "3": 25,
+        "4": 5
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 3.0,
+      "effective_restarts_range": [
+        3,
+        4
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        65,
+        130
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 2877.0,
+      "first_run_stop_counts": {
+        "noeffectcoord": 24,
+        "noeffectaxis": 4,
+        "tolfun": 2
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.8201875000000001,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.9994375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 25
+    },
+    "CSTR_N2|L16|BIPOP": {
+      "instance": "CSTR_N2",
+      "family": "REACTOR",
+      "d": 4,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 1.0,
+      "restarts_range": [
+        1,
+        2
+      ],
+      "restarts_counts": {
+        "1": 29,
+        "2": 1
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 1.0,
+      "effective_restarts_range": [
+        1,
+        2
+      ],
+      "n_seeds_with_small_regime": 1,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        16,
+        16
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 10509.0,
+      "first_run_stop_counts": {
+        "tolupsigma": 27,
+        "noeffectcoord": 1,
+        "tolstagnation": 1,
+        "noeffectaxis,noeffectcoord": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.3431875,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.7474375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 8
+    },
+    "CSTR_N2|L16|IPOP": {
+      "instance": "CSTR_N2",
+      "family": "REACTOR",
+      "d": 4,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 1.0,
+      "restarts_range": [
+        1,
+        2
+      ],
+      "restarts_counts": {
+        "1": 29,
+        "2": 1
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 1.0,
+      "effective_restarts_range": [
+        1,
+        2
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        16,
+        32
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 10509.0,
+      "first_run_stop_counts": {
+        "tolupsigma": 27,
+        "noeffectcoord": 1,
+        "tolstagnation": 1,
+        "noeffectaxis,noeffectcoord": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.3431875,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.7474375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 8
+    },
+    "CSTR_N3|L16|BIPOP": {
+      "instance": "CSTR_N3",
+      "family": "REACTOR",
+      "d": 6,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        9
+      ],
+      "max_popsize_range": [
+        9,
+        9
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "CSTR_N3|L16|IPOP": {
+      "instance": "CSTR_N3",
+      "family": "REACTOR",
+      "d": 6,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        9
+      ],
+      "max_popsize_range": [
+        9,
+        9
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "CSTR_N5|L16|BIPOP": {
+      "instance": "CSTR_N5",
+      "family": "REACTOR",
+      "d": 10,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        10
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "CSTR_N5|L16|IPOP": {
+      "instance": "CSTR_N5",
+      "family": "REACTOR",
+      "d": 10,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        10
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "FLASH_S2|L16|BIPOP": {
+      "instance": "FLASH_S2",
+      "family": "FLASH",
+      "d": 4,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 1.0,
+      "restarts_range": [
+        0,
+        9
+      ],
+      "restarts_counts": {
+        "0": 1,
+        "1": 15,
+        "2": 7,
+        "3": 3,
+        "9": 4
+      },
+      "n_seeds_with_restart": 29,
+      "effective_restarts_median": 1.0,
+      "effective_restarts_range": [
+        0,
+        9
+      ],
+      "n_seeds_with_small_regime": 3,
+      "n_seeds_first_run_hit_maxfevals": 1,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        8,
+        4177
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 9513.0,
+      "first_run_stop_counts": {
+        "tolupsigma": 24,
+        "tolflatfitness": 2,
+        "tolconditioncov": 2,
+        "noeffectcoord": 1,
+        "maxfevals": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.4054375,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.9439375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 13
+    },
+    "FLASH_S2|L16|IPOP": {
+      "instance": "FLASH_S2",
+      "family": "FLASH",
+      "d": 4,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 1.0,
+      "restarts_range": [
+        0,
+        9
+      ],
+      "restarts_counts": {
+        "0": 1,
+        "1": 15,
+        "2": 10,
+        "9": 4
+      },
+      "n_seeds_with_restart": 29,
+      "effective_restarts_median": 1.0,
+      "effective_restarts_range": [
+        0,
+        9
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 1,
+      "first_run_popsize": [
+        8
+      ],
+      "max_popsize_range": [
+        8,
+        4177
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 9513.0,
+      "first_run_stop_counts": {
+        "tolupsigma": 24,
+        "tolflatfitness": 2,
+        "tolconditioncov": 2,
+        "noeffectcoord": 1,
+        "maxfevals": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.4054375,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.9439375,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 13
+    },
+    "FLASH_S3|L16|BIPOP": {
+      "instance": "FLASH_S3",
+      "family": "FLASH",
+      "d": 6,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        8
+      ],
+      "restarts_counts": {
+        "0": 18,
+        "1": 7,
+        "5": 1,
+        "7": 1,
+        "8": 3
+      },
+      "n_seeds_with_restart": 12,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        8
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 18,
+      "first_run_popsize": [
+        9
+      ],
+      "max_popsize_range": [
+        9,
+        2400
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 18,
+        "tolupsigma": 6,
+        "noeffectcoord": 4,
+        "tolflatfitness": 2
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.90825,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 6
+    },
+    "FLASH_S3|L16|IPOP": {
+      "instance": "FLASH_S3",
+      "family": "FLASH",
+      "d": 6,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        8
+      ],
+      "restarts_counts": {
+        "0": 18,
+        "1": 7,
+        "5": 1,
+        "7": 1,
+        "8": 3
+      },
+      "n_seeds_with_restart": 12,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        8
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 18,
+      "first_run_popsize": [
+        9
+      ],
+      "max_popsize_range": [
+        9,
+        2400
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 18,
+        "tolupsigma": 6,
+        "noeffectcoord": 4,
+        "tolflatfitness": 2
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.90825,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 6
+    },
+    "FLASH_S4|L16|BIPOP": {
+      "instance": "FLASH_S4",
+      "family": "FLASH",
+      "d": 8,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        10
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "FLASH_S4|L16|IPOP": {
+      "instance": "FLASH_S4",
+      "family": "FLASH",
+      "d": 8,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        10
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 16000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_2H2C|L1|BIPOP": {
+      "instance": "HEN_2H2C",
+      "family": "HEN",
+      "d": 8,
+      "level": 1,
+      "optimizer": "BIPOP",
+      "budget": 1000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        10
+      ],
+      "real_evals_total_median": 1000.0,
+      "real_evals_first_run_median": 1000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_2H2C|L1|IPOP": {
+      "instance": "HEN_2H2C",
+      "family": "HEN",
+      "d": 8,
+      "level": 1,
+      "optimizer": "IPOP",
+      "budget": 1000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        10
+      ],
+      "real_evals_total_median": 1000.0,
+      "real_evals_first_run_median": 1000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_2H2C|L4|BIPOP": {
+      "instance": "HEN_2H2C",
+      "family": "HEN",
+      "d": 8,
+      "level": 4,
+      "optimizer": "BIPOP",
+      "budget": 4000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 27,
+        "1": 3
+      },
+      "n_seeds_with_restart": 3,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 27,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        20
+      ],
+      "real_evals_total_median": 4000.0,
+      "real_evals_first_run_median": 4000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 27,
+        "tolflatfitness": 2,
+        "tolfunhist": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.35225,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 1
+    },
+    "HEN_2H2C|L4|IPOP": {
+      "instance": "HEN_2H2C",
+      "family": "HEN",
+      "d": 8,
+      "level": 4,
+      "optimizer": "IPOP",
+      "budget": 4000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 27,
+        "1": 3
+      },
+      "n_seeds_with_restart": 3,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 27,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        10,
+        20
+      ],
+      "real_evals_total_median": 4000.0,
+      "real_evals_first_run_median": 4000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 27,
+        "tolflatfitness": 2,
+        "tolfunhist": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.35225,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 1
+    },
+    "HEN_2H2C|L16|BIPOP": {
+      "instance": "HEN_2H2C",
+      "family": "HEN",
+      "d": 8,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 2.0,
+      "restarts_range": [
+        1,
+        2
+      ],
+      "restarts_counts": {
+        "1": 8,
+        "2": 22
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 2.0,
+      "effective_restarts_range": [
+        1,
+        2
+      ],
+      "n_seeds_with_small_regime": 20,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        20,
+        40
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 5766.0,
+      "first_run_stop_counts": {
+        "tolstagnation": 19,
+        "tolflatfitness": 8,
+        "tolfunhist": 2,
+        "noeffectcoord": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.639625,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.8380625,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 18
+    },
+    "HEN_2H2C|L16|IPOP": {
+      "instance": "HEN_2H2C",
+      "family": "HEN",
+      "d": 8,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 16000,
+      "n_seeds": 30,
+      "restarts_median": 2.0,
+      "restarts_range": [
+        1,
+        2
+      ],
+      "restarts_counts": {
+        "1": 8,
+        "2": 22
+      },
+      "n_seeds_with_restart": 30,
+      "effective_restarts_median": 2.0,
+      "effective_restarts_range": [
+        1,
+        2
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 0,
+      "first_run_popsize": [
+        10
+      ],
+      "max_popsize_range": [
+        20,
+        40
+      ],
+      "real_evals_total_median": 16000.0,
+      "real_evals_first_run_median": 5766.0,
+      "first_run_stop_counts": {
+        "tolstagnation": 19,
+        "tolflatfitness": 8,
+        "tolfunhist": 2,
+        "noeffectcoord": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.639625,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.8380625,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 18
+    },
+    "HEN_3H3C|L1|BIPOP": {
+      "instance": "HEN_3H3C",
+      "family": "HEN",
+      "d": 27,
+      "level": 1,
+      "optimizer": "BIPOP",
+      "budget": 2700,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        13
+      ],
+      "max_popsize_range": [
+        13,
+        13
+      ],
+      "real_evals_total_median": 2700.0,
+      "real_evals_first_run_median": 2700.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_3H3C|L1|IPOP": {
+      "instance": "HEN_3H3C",
+      "family": "HEN",
+      "d": 27,
+      "level": 1,
+      "optimizer": "IPOP",
+      "budget": 2700,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        13
+      ],
+      "max_popsize_range": [
+        13,
+        13
+      ],
+      "real_evals_total_median": 2700.0,
+      "real_evals_first_run_median": 2700.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_3H3C|L4|BIPOP": {
+      "instance": "HEN_3H3C",
+      "family": "HEN",
+      "d": 27,
+      "level": 4,
+      "optimizer": "BIPOP",
+      "budget": 10800,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        13
+      ],
+      "max_popsize_range": [
+        13,
+        13
+      ],
+      "real_evals_total_median": 10800.0,
+      "real_evals_first_run_median": 10800.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_3H3C|L4|IPOP": {
+      "instance": "HEN_3H3C",
+      "family": "HEN",
+      "d": 27,
+      "level": 4,
+      "optimizer": "IPOP",
+      "budget": 10800,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        13
+      ],
+      "max_popsize_range": [
+        13,
+        13
+      ],
+      "real_evals_total_median": 10800.0,
+      "real_evals_first_run_median": 10800.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_3H3C|L16|BIPOP": {
+      "instance": "HEN_3H3C",
+      "family": "HEN",
+      "d": 27,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 43200,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 17,
+        "1": 13
+      },
+      "n_seeds_with_restart": 13,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 17,
+      "first_run_popsize": [
+        13
+      ],
+      "max_popsize_range": [
+        13,
+        27
+      ],
+      "real_evals_total_median": 43200.0,
+      "real_evals_first_run_median": 43200.0,
+      "first_run_stop_counts": {
+        "maxfevals": 17,
+        "noeffectcoord": 10,
+        "tolflatfitness": 2,
+        "tolstagnation": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.38157407407407407,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_3H3C|L16|IPOP": {
+      "instance": "HEN_3H3C",
+      "family": "HEN",
+      "d": 27,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 43200,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 17,
+        "1": 13
+      },
+      "n_seeds_with_restart": 13,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 17,
+      "first_run_popsize": [
+        13
+      ],
+      "max_popsize_range": [
+        13,
+        27
+      ],
+      "real_evals_total_median": 43200.0,
+      "real_evals_first_run_median": 43200.0,
+      "first_run_stop_counts": {
+        "maxfevals": 17,
+        "noeffectcoord": 10,
+        "tolflatfitness": 2,
+        "tolstagnation": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.38157407407407407,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_5H5C|L1|BIPOP": {
+      "instance": "HEN_5H5C",
+      "family": "HEN",
+      "d": 75,
+      "level": 1,
+      "optimizer": "BIPOP",
+      "budget": 5000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        16
+      ],
+      "max_popsize_range": [
+        16,
+        16
+      ],
+      "real_evals_total_median": 5000.0,
+      "real_evals_first_run_median": 5000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_5H5C|L1|IPOP": {
+      "instance": "HEN_5H5C",
+      "family": "HEN",
+      "d": 75,
+      "level": 1,
+      "optimizer": "IPOP",
+      "budget": 5000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        16
+      ],
+      "max_popsize_range": [
+        16,
+        16
+      ],
+      "real_evals_total_median": 5000.0,
+      "real_evals_first_run_median": 5000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_5H5C|L4|BIPOP": {
+      "instance": "HEN_5H5C",
+      "family": "HEN",
+      "d": 75,
+      "level": 4,
+      "optimizer": "BIPOP",
+      "budget": 20000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        16
+      ],
+      "max_popsize_range": [
+        16,
+        16
+      ],
+      "real_evals_total_median": 20000.0,
+      "real_evals_first_run_median": 20000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_5H5C|L4|IPOP": {
+      "instance": "HEN_5H5C",
+      "family": "HEN",
+      "d": 75,
+      "level": 4,
+      "optimizer": "IPOP",
+      "budget": 20000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        16
+      ],
+      "max_popsize_range": [
+        16,
+        16
+      ],
+      "real_evals_total_median": 20000.0,
+      "real_evals_first_run_median": 20000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_5H5C|L16|BIPOP": {
+      "instance": "HEN_5H5C",
+      "family": "HEN",
+      "d": 75,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 80000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        16
+      ],
+      "max_popsize_range": [
+        16,
+        16
+      ],
+      "real_evals_total_median": 80000.0,
+      "real_evals_first_run_median": 80000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "HEN_5H5C|L16|IPOP": {
+      "instance": "HEN_5H5C",
+      "family": "HEN",
+      "d": 75,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 80000,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        0
+      ],
+      "restarts_counts": {
+        "0": 30
+      },
+      "n_seeds_with_restart": 0,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        0
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 30,
+      "first_run_popsize": [
+        16
+      ],
+      "max_popsize_range": [
+        16,
+        16
+      ],
+      "real_evals_total_median": 80000.0,
+      "real_evals_first_run_median": 80000.0,
+      "first_run_stop_counts": {
+        "maxfevals": 30
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.0,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 0
+    },
+    "STHE_CASE1|L16|BIPOP": {
+      "instance": "STHE_CASE1",
+      "family": "STHE",
+      "d": 12,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 19200,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 25,
+        "1": 5
+      },
+      "n_seeds_with_restart": 5,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 25,
+      "first_run_popsize": [
+        11
+      ],
+      "max_popsize_range": [
+        11,
+        22
+      ],
+      "real_evals_total_median": 19200.0,
+      "real_evals_first_run_median": 19200.0,
+      "first_run_stop_counts": {
+        "maxfevals": 25,
+        "noeffectcoord": 1,
+        "tolstagnation": 1,
+        "noeffectaxis": 1,
+        "tolfunhist": 1,
+        "tolflatfitness": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.4728645833333333,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 4
+    },
+    "STHE_CASE1|L16|IPOP": {
+      "instance": "STHE_CASE1",
+      "family": "STHE",
+      "d": 12,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 19200,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 25,
+        "1": 5
+      },
+      "n_seeds_with_restart": 5,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 25,
+      "first_run_popsize": [
+        11
+      ],
+      "max_popsize_range": [
+        11,
+        22
+      ],
+      "real_evals_total_median": 19200.0,
+      "real_evals_first_run_median": 19200.0,
+      "first_run_stop_counts": {
+        "maxfevals": 25,
+        "noeffectcoord": 1,
+        "tolstagnation": 1,
+        "noeffectaxis": 1,
+        "tolfunhist": 1,
+        "tolflatfitness": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.4728645833333333,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 4
+    },
+    "STHE_CASE2|L16|BIPOP": {
+      "instance": "STHE_CASE2",
+      "family": "STHE",
+      "d": 12,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 19200,
+      "n_seeds": 30,
+      "restarts_median": 1.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 10,
+        "1": 20
+      },
+      "n_seeds_with_restart": 20,
+      "effective_restarts_median": 1.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 10,
+      "first_run_popsize": [
+        11
+      ],
+      "max_popsize_range": [
+        11,
+        22
+      ],
+      "real_evals_total_median": 19200.0,
+      "real_evals_first_run_median": 15566.0,
+      "first_run_stop_counts": {
+        "maxfevals": 10,
+        "noeffectcoord": 9,
+        "noeffectaxis": 8,
+        "tolstagnation": 3
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.18927083333333333,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.4361979166666667,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 15
+    },
+    "STHE_CASE2|L16|IPOP": {
+      "instance": "STHE_CASE2",
+      "family": "STHE",
+      "d": 12,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 19200,
+      "n_seeds": 30,
+      "restarts_median": 1.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 10,
+        "1": 20
+      },
+      "n_seeds_with_restart": 20,
+      "effective_restarts_median": 1.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 10,
+      "first_run_popsize": [
+        11
+      ],
+      "max_popsize_range": [
+        11,
+        22
+      ],
+      "real_evals_total_median": 19200.0,
+      "real_evals_first_run_median": 15566.0,
+      "first_run_stop_counts": {
+        "maxfevals": 10,
+        "noeffectcoord": 9,
+        "noeffectaxis": 8,
+        "tolstagnation": 3
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.18927083333333333,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.4361979166666667,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 15
+    },
+    "STHE_CASE3|L16|BIPOP": {
+      "instance": "STHE_CASE3",
+      "family": "STHE",
+      "d": 12,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 19200,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 29,
+        "1": 1
+      },
+      "n_seeds_with_restart": 1,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 29,
+      "first_run_popsize": [
+        11
+      ],
+      "max_popsize_range": [
+        11,
+        22
+      ],
+      "real_evals_total_median": 19200.0,
+      "real_evals_first_run_median": 19200.0,
+      "first_run_stop_counts": {
+        "maxfevals": 29,
+        "noeffectaxis": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.24369791666666665,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 1
+    },
+    "STHE_CASE3|L16|IPOP": {
+      "instance": "STHE_CASE3",
+      "family": "STHE",
+      "d": 12,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 19200,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 29,
+        "1": 1
+      },
+      "n_seeds_with_restart": 1,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 29,
+      "first_run_popsize": [
+        11
+      ],
+      "max_popsize_range": [
+        11,
+        22
+      ],
+      "real_evals_total_median": 19200.0,
+      "real_evals_first_run_median": 19200.0,
+      "first_run_stop_counts": {
+        "maxfevals": 29,
+        "noeffectaxis": 1
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.24369791666666665,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 1
+    },
+    "STHE_CASE4|L16|BIPOP": {
+      "instance": "STHE_CASE4",
+      "family": "STHE",
+      "d": 12,
+      "level": 16,
+      "optimizer": "BIPOP",
+      "budget": 19200,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 20,
+        "1": 10
+      },
+      "n_seeds_with_restart": 10,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 20,
+      "first_run_popsize": [
+        11
+      ],
+      "max_popsize_range": [
+        11,
+        22
+      ],
+      "real_evals_total_median": 19200.0,
+      "real_evals_first_run_median": 19200.0,
+      "first_run_stop_counts": {
+        "maxfevals": 20,
+        "tolstagnation": 4,
+        "noeffectcoord": 4,
+        "noeffectaxis": 2
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.42244791666666665,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 8
+    },
+    "STHE_CASE4|L16|IPOP": {
+      "instance": "STHE_CASE4",
+      "family": "STHE",
+      "d": 12,
+      "level": 16,
+      "optimizer": "IPOP",
+      "budget": 19200,
+      "n_seeds": 30,
+      "restarts_median": 0.0,
+      "restarts_range": [
+        0,
+        1
+      ],
+      "restarts_counts": {
+        "0": 20,
+        "1": 10
+      },
+      "n_seeds_with_restart": 10,
+      "effective_restarts_median": 0.0,
+      "effective_restarts_range": [
+        0,
+        1
+      ],
+      "n_seeds_with_small_regime": 0,
+      "n_seeds_first_run_hit_maxfevals": 20,
+      "first_run_popsize": [
+        11
+      ],
+      "max_popsize_range": [
+        11,
+        22
+      ],
+      "real_evals_total_median": 19200.0,
+      "real_evals_first_run_median": 19200.0,
+      "first_run_stop_counts": {
+        "maxfevals": 20,
+        "tolstagnation": 4,
+        "noeffectcoord": 4,
+        "noeffectaxis": 2
+      },
+      "ADDITIONAL_frac_budget_in_restarts_median": 0.0,
+      "ADDITIONAL_frac_budget_in_restarts_max": 0.42244791666666665,
+      "ADDITIONAL_n_seeds_improved_after_first_run": 8
+    }
+  },
+  "ipop_vs_bipop_per_seed": {
+    "BATCH_P10|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "BATCH_P20|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "BATCH_P5|L16": {
+      "n_seeds_identical_best": 24,
+      "n_seeds_identical_popsize_sequence": 8,
+      "n_seeds_BIPOP_used_small_regime": 22
+    },
+    "COL_EASY|L16": {
+      "n_seeds_identical_best": 13,
+      "n_seeds_identical_popsize_sequence": 0,
+      "n_seeds_BIPOP_used_small_regime": 30
+    },
+    "COL_HARD|L16": {
+      "n_seeds_identical_best": 10,
+      "n_seeds_identical_popsize_sequence": 0,
+      "n_seeds_BIPOP_used_small_regime": 30
+    },
+    "COL_HIGHPURITY|L16": {
+      "n_seeds_identical_best": 10,
+      "n_seeds_identical_popsize_sequence": 0,
+      "n_seeds_BIPOP_used_small_regime": 30
+    },
+    "CSTR_N2|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 29,
+      "n_seeds_BIPOP_used_small_regime": 1
+    },
+    "CSTR_N3|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "CSTR_N5|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "FLASH_S2|L16": {
+      "n_seeds_identical_best": 29,
+      "n_seeds_identical_popsize_sequence": 27,
+      "n_seeds_BIPOP_used_small_regime": 3
+    },
+    "FLASH_S3|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "FLASH_S4|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "HEN_2H2C|L1": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "HEN_2H2C|L4": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "HEN_2H2C|L16": {
+      "n_seeds_identical_best": 24,
+      "n_seeds_identical_popsize_sequence": 10,
+      "n_seeds_BIPOP_used_small_regime": 20
+    },
+    "HEN_3H3C|L1": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "HEN_3H3C|L4": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "HEN_3H3C|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "HEN_5H5C|L1": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "HEN_5H5C|L4": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "HEN_5H5C|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "STHE_CASE1|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "STHE_CASE2|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "STHE_CASE3|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    },
+    "STHE_CASE4|L16": {
+      "n_seeds_identical_best": 30,
+      "n_seeds_identical_popsize_sequence": 30,
+      "n_seeds_BIPOP_used_small_regime": 0
+    }
+  },
+  "explanation_check": {
+    "label": "ADDITIONAL: verificacion empirica de la explicacion de pycma",
+    "n_seed_cells_BIPOP_without_small_run": 614,
+    "n_of_those_identical_best_and_popsizes": 614,
+    "n_seed_cells_BIPOP_with_small_run": 136,
+    "n_of_those_identical_best": 66
+  },
+  "pycma_explanation": {
+    "source": "cma 4.4.4, cma/evolution_strategy.py, funcion fmin",
+    "points": [
+      "Presupuesto por corrida: cada CMAEvolutionStrategy recibe maxfevals=budget y hereda el contador acumulado (opts['verb_append'] = es.countevals, linea 5180; countevals inicial = verb_append, linea 1272). La condicion de paro es countevals - 1 >= maxfevals (lineas 4145-4146), asi que maxfevals es un tope TOTAL sobre todas las corridas, no por corrida.",
+      "Fin del bucle de reinicios (lineas 5174-5178): se sale si irun - runs_with_small > maxrestarts (9) o si 'maxfevals' esta en es.stop(). Si la primera corrida termina por 'maxfevals', no hay ningun reinicio, ni en IPOP ni en BIPOP.",
+      "IPOP (lineas 4941-4946): en irun>0, popsize = popsize0 * incpopsize**(irun - runs_with_small) con runs_with_small = 0, es decir 2*, 4*, ... la poblacion por defecto; sigma0 sin cambio.",
+      "BIPOP, irun 0 (lineas 4948-4953): misma poblacion por defecto que IPOP, contabilizada como 'small'. Tras ella small_i = [e0], large_i = [] (lineas 5159-5163).",
+      "BIPOP, irun 1 (lineas 4955-4974): la corrida es 'small' solo si sum(small_i) < bipop * max(1, sum(large_i)) = 1 * max(1, 0) = 1; como e0 >= popsize0 > 1, la segunda corrida es SIEMPRE 'large', con popsize = popsize0 * 2**(1 - 0), sigma0 sin factor y maxiter = maxiter0: exactamente la misma configuracion que el primer reinicio de IPOP. La semilla de cma se incrementa igual en ambas (linea 5183) y el muestreador x0 consume el mismo rng.",
+      "BIPOP, irun 2: la primera corrida 'small' (sigma0 * 0.01**U, popsize aleatorio, maxiter recortado; dos llamadas a np.random.uniform) solo ocurre si e0 < e1, es decir, si hay un tercer arranque. Hasta ese punto IPOP y BIPOP ejecutan la misma secuencia de corridas y por tanto dan el mismo resultado bit a bit.",
+      "Consecuencia: IPOP y BIPOP coinciden en toda semilla en la que el presupuesto se agota en la primera o la segunda corrida (0 o 1 reinicio), o en general mientras BIPOP no llegue a lanzar una corrida 'small'."
+    ]
+  },
+  "reading": {
+    "rule": "Si la mediana de reinicios a un nivel es 0 en d=27 (HEN_3H3C) y d=75 (HEN_5H5C), el manuscrito no puede decir que la ventaja sobrevive a los reinicios a ese nivel.",
+    "per_case_level": {
+      "HEN_2H2C|L1": {
+        "IPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "BIPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "median_zero_both_variants": true
+      },
+      "HEN_2H2C|L4": {
+        "IPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            1
+          ],
+          "n_seeds_with_restart": 3,
+          "effective_median": 0.0
+        },
+        "BIPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            1
+          ],
+          "n_seeds_with_restart": 3,
+          "effective_median": 0.0
+        },
+        "median_zero_both_variants": true
+      },
+      "HEN_2H2C|L16": {
+        "IPOP": {
+          "median": 2.0,
+          "range": [
+            1,
+            2
+          ],
+          "n_seeds_with_restart": 30,
+          "effective_median": 2.0
+        },
+        "BIPOP": {
+          "median": 2.0,
+          "range": [
+            1,
+            2
+          ],
+          "n_seeds_with_restart": 30,
+          "effective_median": 2.0
+        },
+        "median_zero_both_variants": false
+      },
+      "HEN_3H3C|L1": {
+        "IPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "BIPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "median_zero_both_variants": true
+      },
+      "HEN_3H3C|L4": {
+        "IPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "BIPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "median_zero_both_variants": true
+      },
+      "HEN_3H3C|L16": {
+        "IPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            1
+          ],
+          "n_seeds_with_restart": 13,
+          "effective_median": 0.0
+        },
+        "BIPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            1
+          ],
+          "n_seeds_with_restart": 13,
+          "effective_median": 0.0
+        },
+        "median_zero_both_variants": true
+      },
+      "HEN_5H5C|L1": {
+        "IPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "BIPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "median_zero_both_variants": true
+      },
+      "HEN_5H5C|L4": {
+        "IPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "BIPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "median_zero_both_variants": true
+      },
+      "HEN_5H5C|L16": {
+        "IPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "BIPOP": {
+          "median": 0.0,
+          "range": [
+            0,
+            0
+          ],
+          "n_seeds_with_restart": 0,
+          "effective_median": 0.0
+        },
+        "median_zero_both_variants": true
+      }
+    },
+    "levels_where_restarts_occurred": {
+      "BATCH_P10": {
+        "any_seed": [],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "BATCH_P20": {
+        "any_seed": [],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "BATCH_P5": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [
+          16
+        ],
+        "median_ge_1_BIPOP": [
+          16
+        ]
+      },
+      "COL_EASY": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [
+          16
+        ],
+        "median_ge_1_BIPOP": [
+          16
+        ]
+      },
+      "COL_HARD": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [
+          16
+        ],
+        "median_ge_1_BIPOP": [
+          16
+        ]
+      },
+      "COL_HIGHPURITY": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [
+          16
+        ],
+        "median_ge_1_BIPOP": [
+          16
+        ]
+      },
+      "CSTR_N2": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [
+          16
+        ],
+        "median_ge_1_BIPOP": [
+          16
+        ]
+      },
+      "CSTR_N3": {
+        "any_seed": [],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "CSTR_N5": {
+        "any_seed": [],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "FLASH_S2": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [
+          16
+        ],
+        "median_ge_1_BIPOP": [
+          16
+        ]
+      },
+      "FLASH_S3": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "FLASH_S4": {
+        "any_seed": [],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "HEN_2H2C": {
+        "any_seed": [
+          4,
+          16
+        ],
+        "median_ge_1_IPOP": [
+          16
+        ],
+        "median_ge_1_BIPOP": [
+          16
+        ]
+      },
+      "HEN_3H3C": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "HEN_5H5C": {
+        "any_seed": [],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "STHE_CASE1": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "STHE_CASE2": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [
+          16
+        ],
+        "median_ge_1_BIPOP": [
+          16
+        ]
+      },
+      "STHE_CASE3": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      },
+      "STHE_CASE4": {
+        "any_seed": [
+          16
+        ],
+        "median_ge_1_IPOP": [],
+        "median_ge_1_BIPOP": []
+      }
+    },
+    "claim_by_level": {
+      "L1": {
+        "median_zero_at_d27": true,
+        "median_zero_at_d75": true,
+        "claim_survives_restarts_supportable": false
+      },
+      "L4": {
+        "median_zero_at_d27": true,
+        "median_zero_at_d75": true,
+        "claim_survives_restarts_supportable": false
+      },
+      "L16": {
+        "median_zero_at_d27": true,
+        "median_zero_at_d75": true,
+        "claim_survives_restarts_supportable": false
+      }
+    }
+  },
+  "wall_seconds_sum_of_runs": 20958.097
+}

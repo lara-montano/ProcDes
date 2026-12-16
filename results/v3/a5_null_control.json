@@ -1,0 +1,96 @@
+{
+  "date": "2026-07-30",
+  "alpha": 0.05,
+  "n_reps": 1000,
+  "n_boot": 10000,
+  "n_perm": 2000,
+  "gate": [
+    0.03,
+    0.07
+  ],
+  "master_seed": 20260730,
+  "process_cluster_sizes": [
+    9,
+    9,
+    9,
+    9,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    7,
+    9
+  ],
+  "bbob_clusters": [
+    24,
+    45
+  ],
+  "cells": [
+    {
+      "p0": 0.05,
+      "sigma": 0.5,
+      "fpr_bootstrap": 0.073,
+      "fpr_permutation": 0.119
+    },
+    {
+      "p0": 0.05,
+      "sigma": 1.0,
+      "fpr_bootstrap": 0.08,
+      "fpr_permutation": 0.101
+    },
+    {
+      "p0": 0.05,
+      "sigma": 1.5,
+      "fpr_bootstrap": 0.077,
+      "fpr_permutation": 0.061
+    },
+    {
+      "p0": 0.15,
+      "sigma": 0.5,
+      "fpr_bootstrap": 0.086,
+      "fpr_permutation": 0.113
+    },
+    {
+      "p0": 0.15,
+      "sigma": 1.0,
+      "fpr_bootstrap": 0.065,
+      "fpr_permutation": 0.063
+    },
+    {
+      "p0": 0.15,
+      "sigma": 1.5,
+      "fpr_bootstrap": 0.071,
+      "fpr_permutation": 0.036
+    },
+    {
+      "p0": 0.35,
+      "sigma": 0.5,
+      "fpr_bootstrap": 0.059,
+      "fpr_permutation": 0.079
+    },
+    {
+      "p0": 0.35,
+      "sigma": 1.0,
+      "fpr_bootstrap": 0.068,
+      "fpr_permutation": 0.05
+    },
+    {
+      "p0": 0.35,
+      "sigma": 1.5,
+      "fpr_bootstrap": 0.068,
+      "fpr_permutation": 0.045
+    }
+  ],
+  "bootstrap_calibrated": false,
+  "permutation_calibrated": false,
+  "verdict": "FAIL: ninguno calibra; STOP y revisar antes de datos reales"
+}

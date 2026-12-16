@@ -1,0 +1,84 @@
+{
+  "factors": [
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "ref_factor": 10.0,
+  "n_reps": 3,
+  "d_inter": 8.24363522973407,
+  "per_instance": [
+    {
+      "instance": "CASE1",
+      "d_intra": 168.42749353712688,
+      "d_inter": 8.24363522973407,
+      "ratio": 20.431216185988394
+    },
+    {
+      "instance": "CASE2",
+      "d_intra": 753.5020079099195,
+      "d_inter": 8.24363522973407,
+      "ratio": 91.40409381435315
+    },
+    {
+      "instance": "CASE3",
+      "d_intra": 121.68754177742909,
+      "d_inter": 8.24363522973407,
+      "ratio": 14.7613932914587
+    },
+    {
+      "instance": "CASE4",
+      "d_intra": 1598.9195534902944,
+      "d_inter": 8.24363522973407,
+      "ratio": 193.95806691241407
+    },
+    {
+      "instance": "2H2C",
+      "d_intra": 78.5519449442123,
+      "d_inter": 8.24363522973407,
+      "ratio": 9.528799219655221
+    },
+    {
+      "instance": "3H3C",
+      "d_intra": 95.1403033457894,
+      "d_inter": 8.24363522973407,
+      "ratio": 11.541061763944464
+    },
+    {
+      "instance": "5H5C",
+      "d_intra": 279.7653804280714,
+      "d_inter": 8.24363522973407,
+      "ratio": 33.9371372739762
+    }
+  ],
+  "features_used": [
+    "disp.ratio_mean_02",
+    "disp.ratio_mean_05",
+    "disp.ratio_mean_10",
+    "disp.ratio_mean_25",
+    "disp.ratio_median_02",
+    "disp.ratio_median_05",
+    "disp.ratio_median_10",
+    "disp.ratio_median_25",
+    "ela_meta.lin_simple.coef.max",
+    "ic.eps_ratio",
+    "ic.eps_s",
+    "ic.h_max",
+    "ic.m0",
+    "nbc.dist_ratio.coeff_var",
+    "nbc.nb_fitness.cor",
+    "nbc.nn_nb.cor",
+    "nbc.nn_nb.mean_ratio",
+    "nbc.nn_nb.sd_ratio",
+    "pca.expl_var.cor_init",
+    "pca.expl_var.cor_x",
+    "pca.expl_var.cov_init",
+    "pca.expl_var.cov_x",
+    "pca.expl_var_PC1.cor_init",
+    "pca.expl_var_PC1.cor_x",
+    "pca.expl_var_PC1.cov_init",
+    "pca.expl_var_PC1.cov_x"
+  ]
+}

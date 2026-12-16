@@ -1,0 +1,38 @@
+{
+  "date": "2026-08",
+  "criteria": "v3.1 \u00a7B4",
+  "pso_10": {
+    "cma_wins": 12,
+    "pso_wins": 7,
+    "cma_beats_majority": true
+  },
+  "pso_20": {
+    "cma_wins": 12,
+    "pso_wins": 7,
+    "cma_beats_majority": true
+  },
+  "pso_40": {
+    "cma_wins": 13,
+    "pso_wins": 6,
+    "cma_beats_majority": true
+  },
+  "pso_80": {
+    "cma_wins": 12,
+    "pso_wins": 7,
+    "cma_beats_majority": true
+  },
+  "branch": "(ii) SENSIBILIDAD: CMA-ES supera a alguna config de PSO",
+  "median_gap_by_config": {
+    "DE_20": 0.0758,
+    "DE_40": 0.1208,
+    "DE_80": 0.1519,
+    "GA_10": 0.1207,
+    "GA_20": 0.0936,
+    "GA_40": 0.0764,
+    "GA_80": 0.0942,
+    "PSO_10": 0.0909,
+    "PSO_20": 0.0655,
+    "PSO_40": 0.0637,
+    "PSO_80": 0.0644
+  }
+}

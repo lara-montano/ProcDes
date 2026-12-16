@@ -1,0 +1,13 @@
+{
+  "date": "2026-08-01",
+  "n_features_finite": 21,
+  "n_process": 164,
+  "n_bbob": 1080,
+  "n_constrained": 810,
+  "median_dist_process_to_bbob": 6.818448274331377,
+  "median_dist_process_to_constrained": 6.341654449704869,
+  "nn_share_constrained": 0.3719512195121951,
+  "median_nn_dist_bbob": 1.6140872692464017,
+  "median_nn_dist_constrained": 1.969895493826208,
+  "reading": "MATIZADA tras ver ambos niveles: en geometria GRUESA las restringidas se acercan a la nube de proceso (dist mediana 6.82 -> 6.34), pero en la estructura LOCAL no la capturan: solo 37% de las instancias de proceso tienen vecino sintetico restringido y la distancia NN mediana es MAYOR (1.97 vs 1.61). Combinado con B2-desempe\u00f1o: la MISMA intervencion (penalizar) mueve las features HACIA el dominio y el perfil de victorias EN CONTRA. Es la version intervencional del negativo que HENYG dio de forma asociativa: las features baratas y el ganador se mueven de forma independiente."
+}

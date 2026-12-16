@@ -1,0 +1,15 @@
+% Generada por make_si_tables.py desde milp_optima.json, milp_crosscheck.json y milp_best_known.json
+\begin{tabular}{lrrrlrr}
+\toprule
+ & \multicolumn{4}{c}{Utility plus fixed cost} & \multicolumn{2}{c}{Total annualized cost} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Case & MILP optimum & sampled min. & best found & bound & MILP design & best found \\
+\midrule
+2H2C & 8,400 & 149,235 (17.8) & 121,678 (14.5) & holds & 764,520 & 519,541 \\
+3H3C & 36,050 & 230,517 (6.4) & 45,921 (1.27) & holds & 62,752 & 66,580 \\
+5H5C & 73,200 & 1,388,556 (19.0) & 81,200 (1.11) & holds & 169,939 & 155,800 \\
+\bottomrule
+\end{tabular}
+% Utility + fixed cost = what HiGHS optimizes; sampled minimum over 4096 Sobol designs
+% (seed 7) of the feasible-by-construction encoding, all feasible; best found = best-known
+% design of the suite (results/v3/best_designs.json). Ratios to the MILP optimum in parentheses.

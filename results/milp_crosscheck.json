@@ -1,0 +1,26 @@
+{
+  "2H2C": {
+    "milp_obj": 8399.99999999999,
+    "sampled_min": 149235.3553590565,
+    "n_feasible": 4096,
+    "n_sample": 4096,
+    "bound_holds": true,
+    "ratio": 17.76611373322103
+  },
+  "3H3C": {
+    "milp_obj": 36049.999991,
+    "sampled_min": 230516.56475231785,
+    "n_feasible": 4096,
+    "n_sample": 4096,
+    "bound_holds": true,
+    "ratio": 6.394356860190488
+  },
+  "5H5C": {
+    "milp_obj": 73199.99998500009,
+    "sampled_min": 1388555.9911232456,
+    "n_feasible": 4096,
+    "n_sample": 4096,
+    "bound_holds": true,
+    "ratio": 18.969344144915084
+  }
+}

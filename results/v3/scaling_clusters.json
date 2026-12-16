@@ -1,0 +1,290 @@
+{
+ "fecha": "2026-11-21",
+ "wins_stored": 81.0,
+ "wins_unit_scale": 101.0,
+ "wins_gained_total": 20.0,
+ "top2_base_cases": [
+  "STHE_CASE4",
+  "STHE_CASE1"
+ ],
+ "top2_wins_gained": 14.0,
+ "por_caso_base": {
+  "BATCH_P10": {
+   "familia": "BATCH",
+   "instancias": 9,
+   "W_guardado": 1.0,
+   "W_escala_unitaria": 1.0,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": -3.597758303355847e-05
+  },
+  "BATCH_P20": {
+   "familia": "BATCH",
+   "instancias": 9,
+   "W_guardado": 1.0,
+   "W_escala_unitaria": 1.0,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": -0.002736329926033456
+  },
+  "BATCH_P5": {
+   "familia": "BATCH",
+   "instancias": 9,
+   "W_guardado": 0.7777777777777778,
+   "W_escala_unitaria": 0.7777777777777778,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": -0.0009427527960393666
+  },
+  "COL_EASY": {
+   "familia": "COLUMN",
+   "instancias": 9,
+   "W_guardado": 1.0,
+   "W_escala_unitaria": 1.0,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": -9.123676833114128e-05
+  },
+  "COL_HARD": {
+   "familia": "COLUMN",
+   "instancias": 7,
+   "W_guardado": 0.7142857142857143,
+   "W_escala_unitaria": 1.0,
+   "dW": 0.2857142857142857,
+   "victorias_ganadas": 2.0,
+   "cambio_brecha": -69593.41449938937
+  },
+  "COL_HIGHPURITY": {
+   "familia": "COLUMN",
+   "instancias": 9,
+   "W_guardado": 1.0,
+   "W_escala_unitaria": 1.0,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": -1.0697599057740333e-05
+  },
+  "CSTR_N2": {
+   "familia": "REACTOR",
+   "instancias": 9,
+   "W_guardado": 0.7777777777777778,
+   "W_escala_unitaria": 0.7777777777777778,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": 5.8237661968267926e-05
+  },
+  "CSTR_N3": {
+   "familia": "REACTOR",
+   "instancias": 9,
+   "W_guardado": 0.8888888888888888,
+   "W_escala_unitaria": 1.0,
+   "dW": 0.11111111111111116,
+   "victorias_ganadas": 1.0,
+   "cambio_brecha": -0.0006530389512817144
+  },
+  "CSTR_N5": {
+   "familia": "REACTOR",
+   "instancias": 9,
+   "W_guardado": 0.8888888888888888,
+   "W_escala_unitaria": 1.0,
+   "dW": 0.11111111111111116,
+   "victorias_ganadas": 1.0,
+   "cambio_brecha": -0.011011039775678957
+  },
+  "FLASH_S2": {
+   "familia": "FLASH",
+   "instancias": 9,
+   "W_guardado": 0.1111111111111111,
+   "W_escala_unitaria": 0.1111111111111111,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": 0.0011328651907098891
+  },
+  "FLASH_S3": {
+   "familia": "FLASH",
+   "instancias": 9,
+   "W_guardado": 0.3333333333333333,
+   "W_escala_unitaria": 0.3333333333333333,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": -0.004768350183610867
+  },
+  "FLASH_S4": {
+   "familia": "FLASH",
+   "instancias": 9,
+   "W_guardado": 0.0,
+   "W_escala_unitaria": 0.1111111111111111,
+   "dW": 0.1111111111111111,
+   "victorias_ganadas": 1.0,
+   "cambio_brecha": -0.013222959540509035
+  },
+  "HEN_2H2C": {
+   "familia": "HEN",
+   "instancias": 9,
+   "W_guardado": 0.0,
+   "W_escala_unitaria": 0.0,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": 0.0
+  },
+  "HEN_3H3C": {
+   "familia": "HEN",
+   "instancias": 9,
+   "W_guardado": 0.0,
+   "W_escala_unitaria": 0.0,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": 0.0
+  },
+  "HEN_5H5C": {
+   "familia": "HEN",
+   "instancias": 9,
+   "W_guardado": 0.0,
+   "W_escala_unitaria": 0.0,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": 0.0
+  },
+  "STHE_CASE1": {
+   "familia": "STHE",
+   "instancias": 9,
+   "W_guardado": 0.0,
+   "W_escala_unitaria": 0.5555555555555556,
+   "dW": 0.5555555555555556,
+   "victorias_ganadas": 5.0,
+   "cambio_brecha": -0.2700752271068494
+  },
+  "STHE_CASE2": {
+   "familia": "STHE",
+   "instancias": 9,
+   "W_guardado": 0.6666666666666666,
+   "W_escala_unitaria": 0.6666666666666666,
+   "dW": 0.0,
+   "victorias_ganadas": 0.0,
+   "cambio_brecha": -0.015871262553350744
+  },
+  "STHE_CASE3": {
+   "familia": "STHE",
+   "instancias": 4,
+   "W_guardado": 0.0,
+   "W_escala_unitaria": 0.25,
+   "dW": 0.25,
+   "victorias_ganadas": 1.0,
+   "cambio_brecha": -0.3351902361920018
+  },
+  "STHE_CASE4": {
+   "familia": "STHE",
+   "instancias": 9,
+   "W_guardado": 0.0,
+   "W_escala_unitaria": 1.0,
+   "dW": 1.0,
+   "victorias_ganadas": 9.0,
+   "cambio_brecha": -0.4113467309577907
+  }
+ },
+ "por_familia": {
+  "BATCH": {
+   "media_dW": 0.0,
+   "victorias_ganadas": 0.0
+  },
+  "COLUMN": {
+   "media_dW": 0.09523809523809523,
+   "victorias_ganadas": 2.0
+  },
+  "FLASH": {
+   "media_dW": 0.037037037037037035,
+   "victorias_ganadas": 1.0
+  },
+  "HEN": {
+   "media_dW": 0.0,
+   "victorias_ganadas": 0.0
+  },
+  "REACTOR": {
+   "media_dW": 0.07407407407407411,
+   "victorias_ganadas": 2.0
+  },
+  "STHE": {
+   "media_dW": 0.4513888888888889,
+   "victorias_ganadas": 15.0
+  }
+ },
+ "cuota": {
+  "wilcoxon_19": {
+   "n": 19,
+   "n_nonzero": 7,
+   "up": 7,
+   "down": 0,
+   "median_nonzero": 0.25,
+   "W": 0.0,
+   "p": 0.015625
+  },
+  "signos_19": {
+   "up": 7,
+   "down": 0,
+   "p": 0.015625
+  },
+  "C1_wilcoxon_sin_STHE": {
+   "n": 15,
+   "n_nonzero": 4,
+   "up": 4,
+   "down": 0,
+   "median_nonzero": 0.11111111111111116,
+   "W": 0.0,
+   "p": 0.125
+  },
+  "max_victorias_por_caso_fuera_de_STHE": 2.0,
+  "bootstrap_media_dW_19": {
+   "mean": 0.1276106934001671,
+   "ci95": [
+    0.03258145363408522,
+    0.25629177109440254
+   ]
+  },
+  "bootstrap_media_dW_sin_STHE": {
+   "mean": 0.04126984126984127,
+   "ci95": [
+    0.00740740740740741,
+    0.0835978835978836
+   ]
+  }
+ },
+ "brecha": {
+  "C2_wilcoxon_sin_STHE": {
+   "n": 15,
+   "n_nonzero": 12,
+   "up": 2,
+   "down": 10,
+   "median_nonzero": -0.0007978958736605405,
+   "W": 10.0,
+   "p": 0.02099609375
+  }
+ },
+ "bbob": {
+  "share_stored": 0.6288580246913581,
+  "share_unit_scale": 0.6163580246913579,
+  "wilcoxon_24": {
+   "n": 24,
+   "n_nonzero": 10,
+   "up": 2,
+   "down": 8,
+   "median_nonzero": -0.022222222222222233,
+   "W": 12.0,
+   "p": 0.130859375
+  },
+  "signos_24": {
+   "up": 2,
+   "down": 8,
+   "p": 0.109375
+  },
+  "bootstrap_media_dW_24": {
+   "mean": -0.012499999999999999,
+   "ci95": [
+    -0.02592592592592592,
+    -0.0018402777777778323
+   ]
+  }
+ },
+ "criterios": {
+  "C1": false,
+  "C2": true
+ }
+}

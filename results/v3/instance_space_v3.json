@@ -1,0 +1,16 @@
+{
+ "fecha": "2026-08-03",
+ "script": "run_instance_space_v3.py",
+ "n_process": 164,
+ "n_bbob": 1080,
+ "n_features": 21,
+ "median_within_process": 5.474397656298896,
+ "median_within_bbob": 5.45541425112671,
+ "median_between": 6.251520078529432,
+ "ratio_between_within": 1.1419557860098766,
+ "nn_process_is_process": 155,
+ "nn_process_is_process_same_base_case": 150,
+ "nearest_process_neighbor_same_base_case": 157,
+ "frac_process_nn_is_process": 0.9451219512195121,
+ "nota": "sustituye a results/instance_space_summary.json para las cifras del texto; aquel se conserva y describe la proyeccion de 216 instancias que muestra la figura"
+}

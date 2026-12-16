@@ -1,0 +1,12 @@
+{
+ "fecha": "2026-08-03",
+ "script": "run_dispersion_flash.py",
+ "protocolo": "identico a run_dispersion_all.py (umbral 0.25 pre-declarado)",
+ "n_base": 3,
+ "n_variants": 24,
+ "n_features_con_varianza": 19,
+ "d_var": 2.7583992588130846,
+ "d_case": 7.319667216620999,
+ "ratio": 0.37684763216413725,
+ "verdict": "DISPERSAS"
+}

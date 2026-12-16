@@ -1,0 +1,91 @@
+{
+  "mode": "frozen",
+  "n_bbob": 216,
+  "n_finite_features": 21,
+  "concentration": {
+    "STHE": {
+      "n": 31,
+      "top2_funcs": [
+        "f10",
+        "f18"
+      ],
+      "top2_conc": 0.8064516129032258,
+      "top1_conc": 0.41935483870967744
+    },
+    "HEN": {
+      "n": 27,
+      "top2_funcs": [
+        "f16",
+        "f23"
+      ],
+      "top2_conc": 0.9259259259259259,
+      "top1_conc": 0.5555555555555556
+    },
+    "COLUMN": {
+      "n": 25,
+      "top2_funcs": [
+        "f05",
+        "f07"
+      ],
+      "top2_conc": 0.8,
+      "top1_conc": 0.48
+    },
+    "REACTOR": {
+      "n": 27,
+      "top2_funcs": [
+        "f10",
+        "f07"
+      ],
+      "top2_conc": 0.7407407407407407,
+      "top1_conc": 0.5185185185185185
+    },
+    "FLASH": {
+      "n": 27,
+      "top2_funcs": [
+        "f11"
+      ],
+      "top2_conc": 1.0,
+      "top1_conc": 1.0
+    },
+    "BATCH": {
+      "n": 27,
+      "top2_funcs": [
+        "f11",
+        "f10"
+      ],
+      "top2_conc": 0.7777777777777778,
+      "top1_conc": 0.6666666666666666
+    }
+  },
+  "rugged_set": [
+    "HEN_2H2C",
+    "HEN_2H2C_v00",
+    "HEN_2H2C_v01",
+    "HEN_2H2C_v02",
+    "HEN_2H2C_v03",
+    "HEN_2H2C_v04",
+    "HEN_2H2C_v05",
+    "HEN_2H2C_v06",
+    "HEN_2H2C_v07",
+    "HEN_3H3C",
+    "HEN_3H3C_v00",
+    "HEN_3H3C_v01",
+    "HEN_3H3C_v02",
+    "HEN_3H3C_v03",
+    "HEN_3H3C_v04",
+    "HEN_3H3C_v05",
+    "HEN_3H3C_v06",
+    "HEN_3H3C_v07",
+    "HEN_5H5C",
+    "HEN_5H5C_v00",
+    "HEN_5H5C_v01",
+    "HEN_5H5C_v02",
+    "HEN_5H5C_v03",
+    "HEN_5H5C_v04",
+    "HEN_5H5C_v05",
+    "HEN_5H5C_v06",
+    "HEN_5H5C_v07"
+  ],
+  "n_rugged": 27,
+  "regression_vs_reference": true
+}

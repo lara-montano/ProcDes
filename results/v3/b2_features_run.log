@@ -1,0 +1,26 @@
+instancias pendientes: 810 (saltadas 0)
+  50/810  0.3 min  ETA 4 min
+  100/810  0.5 min  ETA 4 min
+  150/810  0.8 min  ETA 3 min
+  200/810  1.1 min  ETA 3 min
+  250/810  1.3 min  ETA 3 min
+  300/810  1.5 min  ETA 3 min
+  350/810  1.6 min  ETA 2 min
+  400/810  1.8 min  ETA 2 min
+  450/810  1.9 min  ETA 2 min
+  500/810  2.1 min  ETA 1 min
+  550/810  2.2 min  ETA 1 min
+  600/810  2.2 min  ETA 1 min
+  650/810  2.3 min  ETA 1 min
+  700/810  2.4 min  ETA 0 min
+  750/810  2.4 min  ETA 0 min
+  800/810  2.5 min  ETA 0 min
+  810/810  2.5 min  ETA 0 min
+COMPLETO
+features finitas: 19/21
+dist mediana proceso->BBOB irrestricta : 6.48
+dist mediana proceso->BBOB restringida : 5.95
+vecino sintetico mas cercano restringido: 58/168 (35%)
+dist NN mediana: irrestricta 1.45, restringida 1.85
+
+LECTURA: (i) las restringidas quedan MAS CERCA en features pese a divergir en desempeño

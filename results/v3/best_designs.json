@@ -1,0 +1,898 @@
+{
+ "date": "2026-11-13",
+ "script": "make_si_best_designs.py",
+ "n_cases": 19,
+ "n_not_lowest_recorded": 4,
+ "not_lowest_recorded": {
+  "BATCH_P10": 8.013313969823521e-05,
+  "COL_HARD": 1.0692056351402357e-06,
+  "CSTR_N2": 4.1638751659967e-06,
+  "HEN_2H2C": 4.711249323996469e-08
+ },
+ "max_excess_over_min_seven": 8.013313969823521e-05,
+ "n_status_not_clean": 1,
+ "tol_near_bound": 0.001,
+ "tol_active_spec": 0.001,
+ "by_family": {
+  "STHE": {
+   "n_coords": 48,
+   "n_near_bound": 12
+  },
+  "HEN": {
+   "n_coords": 110,
+   "n_near_bound": 85
+  },
+  "COLUMN": {
+   "n_coords": 12,
+   "n_near_bound": 0
+  },
+  "REACTOR": {
+   "n_coords": 20,
+   "n_near_bound": 12
+  },
+  "FLASH": {
+   "n_coords": 18,
+   "n_near_bound": 4
+  },
+  "BATCH": {
+   "n_coords": 35,
+   "n_near_bound": 2
+  }
+ },
+ "cases": {
+  "BATCH_P5": {
+   "family": "BATCH",
+   "found_by": "CMA-ES",
+   "seed": 0,
+   "best": 13.573497001851672,
+   "d": 5,
+   "status": 0,
+   "n_near_lower": 0,
+   "n_near_upper": 0,
+   "x": [
+    371.4609158962089,
+    300.0017370275778,
+    299.8954968886935,
+    299.99875523113036,
+    299.9712996694187
+   ],
+   "min_over_seven_optimizers": 13.573497001851672,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "yield": 0.4457469999375175,
+    "yield_target": 0.44573375620097627,
+    "yield_active": true,
+    "n_intervals": 5,
+    "n_intervals_heated": 1,
+    "T_hottest": 371.4609158962089
+   }
+  },
+  "BATCH_P10": {
+   "family": "BATCH",
+   "found_by": "CMA-ES",
+   "seed": 1,
+   "best": 12.913464560057976,
+   "d": 10,
+   "status": 0,
+   "n_near_lower": 0,
+   "n_near_upper": 1,
+   "x": [
+    379.9863790556744,
+    298.93356632558465,
+    299.49725852740335,
+    296.605625833368,
+    299.97731975869124,
+    352.30400411974165,
+    296.7211293511675,
+    293.7000380193568,
+    296.59090102807903,
+    299.60310750682345
+   ],
+   "min_over_seven_optimizers": 12.912429846513241,
+   "excess_over_min_seven": 8.013313969823521e-05,
+   "is_lowest_recorded": false,
+   "reading": {
+    "yield": 0.43558788071082305,
+    "yield_target": 0.4353372297349954,
+    "yield_active": true,
+    "n_intervals": 10,
+    "n_intervals_heated": 2,
+    "T_hottest": 379.9863790556744
+   }
+  },
+  "BATCH_P20": {
+   "family": "BATCH",
+   "found_by": "CMA-ES",
+   "seed": 19,
+   "best": 11.383586486772844,
+   "d": 20,
+   "status": 0,
+   "n_near_lower": 0,
+   "n_near_upper": 1,
+   "x": [
+    379.9716274341628,
+    291.95741464051696,
+    379.84370969784845,
+    290.44307887615605,
+    299.9803396760172,
+    371.0185607925228,
+    297.1004637471903,
+    299.63254072368295,
+    300.0255183508445,
+    300.14638846814603,
+    293.9824914032554,
+    299.8903640004251,
+    297.91003086259224,
+    299.5892386214408,
+    298.18237148578834,
+    298.8513694331963,
+    296.32709820947053,
+    294.9991678016905,
+    299.2206337718091,
+    299.9493266621572
+   ],
+   "min_over_seven_optimizers": 11.383586486772844,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "yield": 0.4351396138606655,
+    "yield_target": 0.4349425126467804,
+    "yield_active": true,
+    "n_intervals": 20,
+    "n_intervals_heated": 3,
+    "T_hottest": 379.9716274341628
+   }
+  },
+  "COL_EASY": {
+   "family": "COLUMN",
+   "found_by": "CMA-ES",
+   "seed": 3,
+   "best": 332809.5694783876,
+   "d": 4,
+   "status": 0,
+   "n_near_lower": 0,
+   "n_near_upper": 0,
+   "x": [
+    1.237577622516803,
+    0.9500002695229537,
+    0.049999657610707245,
+    0.999997987250207
+   ],
+   "min_over_seven_optimizers": 332809.5694783876,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "R_over_Rmin": 1.0437378960509758,
+    "xD": 0.9500002695229537,
+    "xB": 0.049999657610707245,
+    "q": 0.999997987250207,
+    "recovery": 0.9500003464373923,
+    "violation": 0.0,
+    "purity_target": 0.95,
+    "recovery_target": 0.95,
+    "purity_active": true,
+    "recovery_active": true,
+    "stripping_over_rectifying_vapor": 0.9999982009565973
+   }
+  },
+  "COL_HARD": {
+   "family": "COLUMN",
+   "found_by": "CMA-ES",
+   "seed": 29,
+   "best": 1579616.7384779518,
+   "d": 4,
+   "status": 3,
+   "n_near_lower": 0,
+   "n_near_upper": 0,
+   "x": [
+    9.22512873515787,
+    0.9499999866576028,
+    0.04999983644891433,
+    1.0000078339719816
+   ],
+   "min_over_seven_optimizers": 1579615.0495446394,
+   "excess_over_min_seven": 1.0692056351402357e-06,
+   "is_lowest_recorded": false,
+   "reading": {
+    "R_over_Rmin": 1.036532190471355,
+    "xD": 0.9499999866576028,
+    "xB": 0.04999983644891433,
+    "q": 1.0000078339719816,
+    "recovery": 0.9500001733784678,
+    "violation": 1.404462861798768e-08,
+    "purity_target": 0.95,
+    "recovery_target": 0.95,
+    "purity_active": true,
+    "recovery_active": true,
+    "stripping_over_rectifying_vapor": 1.000001532297665
+   }
+  },
+  "COL_HIGHPURITY": {
+   "family": "COLUMN",
+   "found_by": "CMA-ES",
+   "seed": 12,
+   "best": 328330.65868852485,
+   "d": 4,
+   "status": 0,
+   "n_near_lower": 0,
+   "n_near_upper": 0,
+   "x": [
+    2.461723168745478,
+    0.9950000093299098,
+    0.008516390487995223,
+    1.0000006973274544
+   ],
+   "min_over_seven_optimizers": 328330.65868852485,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "R_over_Rmin": 1.0445186154772839,
+    "xD": 0.9950000093299098,
+    "xB": 0.008516390487995223,
+    "q": 1.0000006973274544,
+    "recovery": 0.9800000346160086,
+    "violation": 0.0,
+    "purity_target": 0.995,
+    "recovery_target": 0.98,
+    "purity_active": true,
+    "recovery_active": true,
+    "stripping_over_rectifying_vapor": 1.0000006817421854
+   }
+  },
+  "CSTR_N2": {
+   "family": "REACTOR",
+   "found_by": "CMA-ES",
+   "seed": 3,
+   "best": 7126.056375369142,
+   "d": 4,
+   "status": 0,
+   "n_near_lower": 1,
+   "n_near_upper": 1,
+   "x": [
+    263.5708786748873,
+    327.2894019101171,
+    50.007852307975334,
+    339.99982528590823
+   ],
+   "min_over_seven_optimizers": 7126.02670348352,
+   "excess_over_min_seven": 4.1638751659967e-06,
+   "is_lowest_recorded": false,
+   "reading": {
+    "reactors": [
+     {
+      "V": 263.5708786748873,
+      "Tc": 327.2894019101171,
+      "T": 369.99999113246344,
+      "conversion": 0.9105553651295502,
+      "n_steady_states": 1,
+      "decay_over_flush": 1.9982597423465234,
+      "jacket_heats": false
+     },
+     {
+      "V": 50.007852307975334,
+      "Tc": 339.99982528590823,
+      "T": 356.50173984224796,
+      "conversion": 0.9500001551226268,
+      "n_steady_states": 1,
+      "decay_over_flush": 1.769408438320404,
+      "jacket_heats": false
+     }
+    ],
+    "conversion": 0.9500001551226268,
+    "conversion_target": 0.95,
+    "conversion_active": true,
+    "unconverted_over_target": 0.9999968975474629,
+    "temperature_limit": 370.0,
+    "n_at_temperature_limit": 1,
+    "damping_min": 0.1,
+    "min_decay_over_flush": 1.769408438320404,
+    "n_at_damping_min": 0,
+    "n_volumes_at_lower_bound": 1,
+    "n_coolants_at_upper_bound": 1,
+    "largest_volume": 263.5708786748873,
+    "n_reactors": 2,
+    "all_unique_and_stable": true,
+    "n_jackets_heating": 0,
+    "T_min": 356.50173984224796,
+    "T_max": 369.99999113246344
+   }
+  },
+  "CSTR_N3": {
+   "family": "REACTOR",
+   "found_by": "PSO",
+   "seed": 5,
+   "best": 9422.352892326897,
+   "d": 6,
+   "status": 0,
+   "n_near_lower": 2,
+   "n_near_upper": 2,
+   "x": [
+    317.1039798796425,
+    331.5943514595475,
+    50.0,
+    340.0,
+    50.0,
+    340.0
+   ],
+   "min_over_seven_optimizers": 9422.352892326897,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "reactors": [
+     {
+      "V": 317.1039798796425,
+      "Tc": 331.5943514595475,
+      "T": 369.99831898220714,
+      "conversion": 0.9245080276888745,
+      "n_steady_states": 1,
+      "decay_over_flush": 3.199937488867364,
+      "jacket_heats": false
+     },
+     {
+      "V": 50.0,
+      "Tc": 340.0,
+      "T": 355.87395732471305,
+      "conversion": 0.9569932438587473,
+      "n_steady_states": 1,
+      "decay_over_flush": 1.801859765498977,
+      "jacket_heats": false
+     },
+     {
+      "V": 50.0,
+      "Tc": 340.0,
+      "T": 348.02272244577694,
+      "conversion": 0.970004325571925,
+      "n_steady_states": 1,
+      "decay_over_flush": 1.596221799002838,
+      "jacket_heats": false
+     }
+    ],
+    "conversion": 0.970004325571925,
+    "conversion_target": 0.97,
+    "conversion_active": true,
+    "unconverted_over_target": 0.9998558142691674,
+    "temperature_limit": 370.0,
+    "n_at_temperature_limit": 1,
+    "damping_min": 0.1,
+    "min_decay_over_flush": 1.596221799002838,
+    "n_at_damping_min": 0,
+    "n_volumes_at_lower_bound": 2,
+    "n_coolants_at_upper_bound": 2,
+    "largest_volume": 317.1039798796425,
+    "n_reactors": 3,
+    "all_unique_and_stable": true,
+    "n_jackets_heating": 0,
+    "T_min": 348.02272244577694,
+    "T_max": 369.99831898220714
+   }
+  },
+  "CSTR_N5": {
+   "family": "REACTOR",
+   "found_by": "PSO",
+   "seed": 10,
+   "best": 15459.625993341191,
+   "d": 10,
+   "status": 0,
+   "n_near_lower": 2,
+   "n_near_upper": 4,
+   "x": [
+    375.2373059677222,
+    335.21628497078376,
+    50.0,
+    340.0,
+    50.0,
+    340.0,
+    182.984454963638,
+    340.0,
+    51.743824674004415,
+    340.0
+   ],
+   "min_over_seven_optimizers": 15459.625993341191,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "reactors": [
+     {
+      "V": 375.2373059677222,
+      "Tc": 335.21628497078376,
+      "T": 369.996738024731,
+      "conversion": 0.9354424934408053,
+      "n_steady_states": 1,
+      "decay_over_flush": 4.516717426438839,
+      "jacket_heats": false
+     },
+     {
+      "V": 50.0,
+      "Tc": 340.0,
+      "T": 355.40207866680646,
+      "conversion": 0.9627070373321576,
+      "n_steady_states": 1,
+      "decay_over_flush": 1.8269356503971697,
+      "jacket_heats": false
+     },
+     {
+      "V": 50.0,
+      "Tc": 340.0,
+      "T": 347.6437650119287,
+      "conversion": 0.9737750002567362,
+      "n_steady_states": 1,
+      "decay_over_flush": 1.5374993422513326,
+      "jacket_heats": false
+     },
+     {
+      "V": 182.984454963638,
+      "Tc": 340.0,
+      "T": 342.53482725245857,
+      "conversion": 0.9872762717967958,
+      "n_steady_states": 1,
+      "decay_over_flush": 2.190402777331889,
+      "jacket_heats": false
+     },
+     {
+      "V": 51.743824674004415,
+      "Tc": 340.0,
+      "T": 341.3232088665928,
+      "conversion": 0.9900131331367148,
+      "n_steady_states": 1,
+      "decay_over_flush": 1.2856024364162213,
+      "jacket_heats": false
+     }
+    ],
+    "conversion": 0.9900131331367148,
+    "conversion_target": 0.99,
+    "conversion_active": true,
+    "unconverted_over_target": 0.9986866863285195,
+    "temperature_limit": 370.0,
+    "n_at_temperature_limit": 1,
+    "damping_min": 0.1,
+    "min_decay_over_flush": 1.2856024364162213,
+    "n_at_damping_min": 0,
+    "n_volumes_at_lower_bound": 2,
+    "n_coolants_at_upper_bound": 4,
+    "largest_volume": 375.2373059677222,
+    "n_reactors": 5,
+    "all_unique_and_stable": true,
+    "n_jackets_heating": 0,
+    "T_min": 341.3232088665928,
+    "T_max": 369.996738024731
+   }
+  },
+  "FLASH_S2": {
+   "family": "FLASH",
+   "found_by": "CMA-ES",
+   "seed": 4,
+   "best": 126341.62574169767,
+   "d": 4,
+   "status": 0,
+   "n_near_lower": 1,
+   "n_near_upper": 0,
+   "x": [
+    333.7303748264148,
+    1.0132390241954659,
+    315.90804985309086,
+    0.500001766040805
+   ],
+   "min_over_seven_optimizers": 126341.62574169767,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "stages": [
+     {
+      "T": 333.7303748264148,
+      "P": 1.0132390241954659,
+      "vapor_kmol_h": 35.16488681571375
+     },
+     {
+      "T": 315.90804985309086,
+      "P": 0.500001766040805,
+      "vapor_kmol_h": 11.359403201555333
+     }
+    ],
+    "n_stages": 2,
+    "n_stages_with_vapor": 2,
+    "pressures_active": [
+     1.0132390241954659,
+     0.500001766040805
+    ],
+    "n_active_at_lower_pressure_bound": 1,
+    "recovery": 0.7000000570862683,
+    "recovery_target": 0.7,
+    "recovery_active": true
+   }
+  },
+  "FLASH_S3": {
+   "family": "FLASH",
+   "found_by": "CMA-ES",
+   "seed": 16,
+   "best": 125706.86147158271,
+   "d": 6,
+   "status": 0,
+   "n_near_lower": 1,
+   "n_near_upper": 0,
+   "x": [
+    328.4785804915212,
+    0.9261511497839106,
+    332.02008563249916,
+    0.9234221911927478,
+    316.1754741008995,
+    0.5003190890803886
+   ],
+   "min_over_seven_optimizers": 125706.86147158271,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "stages": [
+     {
+      "T": 328.4785804915212,
+      "P": 0.9261511497839106,
+      "vapor_kmol_h": 21.749768194295335
+     },
+     {
+      "T": 332.02008563249916,
+      "P": 0.9234221911927478,
+      "vapor_kmol_h": 15.757892688655636
+     },
+     {
+      "T": 316.1754741008995,
+      "P": 0.5003190890803886,
+      "vapor_kmol_h": 7.787474617875137
+     }
+    ],
+    "n_stages": 3,
+    "n_stages_with_vapor": 3,
+    "pressures_active": [
+     0.9261511497839106,
+     0.9234221911927478,
+     0.5003190890803886
+    ],
+    "n_active_at_lower_pressure_bound": 1,
+    "recovery": 0.7002328329464179,
+    "recovery_target": 0.7,
+    "recovery_active": true
+   }
+  },
+  "FLASH_S4": {
+   "family": "FLASH",
+   "found_by": "PSO",
+   "seed": 18,
+   "best": 127800.71606603997,
+   "d": 8,
+   "status": 0,
+   "n_near_lower": 2,
+   "n_near_upper": 0,
+   "x": [
+    330.5461550323478,
+    0.9701853367679113,
+    327.58287285682263,
+    0.7922966083308218,
+    316.1563969081157,
+    0.5,
+    306.93922126155917,
+    2.9322997667418482
+   ],
+   "min_over_seven_optimizers": 127800.71606603997,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "stages": [
+     {
+      "T": 330.5461550323478,
+      "P": 0.9701853367679113,
+      "vapor_kmol_h": 25.23466734542994
+     },
+     {
+      "T": 327.58287285682263,
+      "P": 0.7922966083308218,
+      "vapor_kmol_h": 13.677506450840697
+     },
+     {
+      "T": 316.1563969081157,
+      "P": 0.5,
+      "vapor_kmol_h": 6.495624067431229
+     },
+     {
+      "T": 306.93922126155917,
+      "P": 2.9322997667418482,
+      "vapor_kmol_h": 0.0
+     }
+    ],
+    "n_stages": 4,
+    "n_stages_with_vapor": 3,
+    "pressures_active": [
+     0.9701853367679113,
+     0.7922966083308218,
+     0.5
+    ],
+    "n_active_at_lower_pressure_bound": 1,
+    "recovery": 0.700719921431605,
+    "recovery_target": 0.7,
+    "recovery_active": false
+   }
+  },
+  "HEN_2H2C": {
+   "family": "HEN",
+   "found_by": "PSO",
+   "seed": 16,
+   "best": 519541.23295408767,
+   "d": 8,
+   "status": 0,
+   "n_near_lower": 3,
+   "n_near_upper": 0,
+   "x": [
+    0.0,
+    0.7356794855264993,
+    0.0,
+    0.0,
+    0.7235856750812997,
+    0.2810369839151732,
+    0.6214392804137775,
+    0.9603061426266095
+   ],
+   "min_over_seven_optimizers": 519541.208477206,
+   "excess_over_min_seven": 4.711249323996469e-08,
+   "is_lowest_recorded": false,
+   "reading": {
+    "n_units": 7,
+    "n_matches_possible": 8,
+    "n_coords_exact_zero": 3,
+    "n_coords_exact_one": 0,
+    "penalty": 0.0
+   }
+  },
+  "HEN_3H3C": {
+   "family": "HEN",
+   "found_by": "PSO",
+   "seed": 13,
+   "best": 66579.8189595495,
+   "d": 27,
+   "status": 0,
+   "n_near_lower": 11,
+   "n_near_upper": 8,
+   "x": [
+    0.0,
+    0.0,
+    0.9190476006264604,
+    0.0,
+    0.0,
+    0.9981374124157318,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.41343727256861196,
+    0.0,
+    1.0,
+    0.42415471289168966,
+    1.0,
+    0.4640579690860913,
+    0.3968056763437955,
+    0.0,
+    1.0,
+    0.5827410793904656,
+    0.0,
+    1.0,
+    0.9758027360479669
+   ],
+   "min_over_seven_optimizers": 66579.8189595495,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "n_units": 7,
+    "n_matches_possible": 27,
+    "n_coords_exact_zero": 11,
+    "n_coords_exact_one": 8,
+    "penalty": 0.0
+   }
+  },
+  "HEN_5H5C": {
+   "family": "HEN",
+   "found_by": "PSO",
+   "seed": 22,
+   "best": 155800.3126617263,
+   "d": 75,
+   "status": 0,
+   "n_near_lower": 27,
+   "n_near_upper": 36,
+   "x": [
+    0.9090909098484847,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.9042372564081909,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.5691952362514234,
+    0.0,
+    0.32712084123783564,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.4541895768681737,
+    1.0,
+    1.0,
+    0.02073963937317377,
+    1.0,
+    0.0,
+    0.0,
+    0.6779609844750399,
+    0.0,
+    1.0,
+    1.0,
+    0.3557913052341891,
+    1.0,
+    0.0,
+    0.9808418583627936,
+    0.07011464903077864,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.4812213231397634,
+    1.0,
+    3.5872671899891664e-07,
+    1.0,
+    0.9068771108915209,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "min_over_seven_optimizers": 155800.3126617263,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true,
+   "reading": {
+    "n_units": 10,
+    "n_matches_possible": 75,
+    "n_coords_exact_zero": 26,
+    "n_coords_exact_one": 36,
+    "penalty": 0.0
+   }
+  },
+  "STHE_CASE1": {
+   "family": "STHE",
+   "found_by": "PSO",
+   "seed": 14,
+   "best": 15420.124277800816,
+   "d": 12,
+   "status": 0,
+   "n_near_lower": 4,
+   "n_near_upper": 0,
+   "x": [
+    0.7382815804233502,
+    2.277919329061942,
+    0.5017520514476245,
+    2.0340951042770588,
+    0.0,
+    0.0,
+    0.20073350776584398,
+    1.5553686747730746,
+    0.01,
+    0.01,
+    0.8143530889491553,
+    2.8104901040324295
+   ],
+   "min_over_seven_optimizers": 15420.124277800816,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true
+  },
+  "STHE_CASE2": {
+   "family": "STHE",
+   "found_by": "PSO",
+   "seed": 2,
+   "best": 8045.8843548802015,
+   "d": 12,
+   "status": 0,
+   "n_near_lower": 1,
+   "n_near_upper": 0,
+   "x": [
+    0.42523279001137315,
+    5.224709859949672,
+    0.7286837933683851,
+    2.326271506238972,
+    1.016948892637815,
+    0.62970636287381,
+    0.20513237997833747,
+    1.5296677844576227,
+    0.010455669378967535,
+    0.010003431258785679,
+    0.8934228986147987,
+    6.127586007057715
+   ],
+   "min_over_seven_optimizers": 8045.8843548802015,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true
+  },
+  "STHE_CASE3": {
+   "family": "STHE",
+   "found_by": "DE",
+   "seed": 21,
+   "best": 4231.271399015204,
+   "d": 12,
+   "status": 0,
+   "n_near_lower": 0,
+   "n_near_upper": 0,
+   "x": [
+    0.49374673433108807,
+    2.081279024805619,
+    0.7649879366650068,
+    1.7623586258059583,
+    0.5624507954186323,
+    0.8503714563282683,
+    0.3972187194878518,
+    1.3336596977115258,
+    0.018535486378359466,
+    0.03941009970255921,
+    0.9343705708255337,
+    1.5890673645595959
+   ],
+   "min_over_seven_optimizers": 4231.271399015204,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true
+  },
+  "STHE_CASE4": {
+   "family": "STHE",
+   "found_by": "PSO",
+   "seed": 22,
+   "best": 4104.3370473279165,
+   "d": 12,
+   "status": 0,
+   "n_near_lower": 5,
+   "n_near_upper": 2,
+   "x": [
+    0.3,
+    2.331677432441499,
+    0.13160078644856318,
+    0.12086035168004304,
+    0.0,
+    0.0,
+    0.55,
+    1.5385542357456832,
+    0.01,
+    0.01,
+    0.95,
+    2.1777397730209413
+   ],
+   "min_over_seven_optimizers": 4104.3370473279165,
+   "excess_over_min_seven": 0.0,
+   "is_lowest_recorded": true
+  }
+ }
+}

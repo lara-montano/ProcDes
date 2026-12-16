@@ -1,0 +1,149 @@
+{
+  "script": "run_offline_recompute.py",
+  "note": "ratio d_intra/d_inter del barrido de lambda. 'all26' usa las 26 features guardadas en lambda_sweep.csv (previas al filtro de invariancia de escala, como lambda_sweep_summary.json); 'usable21' usa las features utilizables; 'usable21_band_1_100' restringe los factores a la banda plausible 1-100.",
+  "all26_mean_abs_dz_by_feature": {
+    "pca.expl_var_PC1.cov_init": 102.05110965819937,
+    "ela_meta.lin_simple.coef.max": 23.518583858089478,
+    "ic.eps_s": 2.5272936459471227,
+    "ic.eps_ratio": 1.1843092344271748,
+    "pca.expl_var.cor_init": 0.23239008773161815,
+    "ic.h_max": 0.21219245372877454,
+    "disp.ratio_median_02": 0.2020227585718281,
+    "disp.ratio_mean_02": 0.19988521901691772,
+    "disp.ratio_median_05": 0.1950155389487065,
+    "nbc.nn_nb.cor": 0.16492525977701497,
+    "nbc.nb_fitness.cor": 0.15055376829140485,
+    "disp.ratio_mean_05": 0.14814310998703686,
+    "disp.ratio_median_10": 0.1474331050312449,
+    "disp.ratio_mean_10": 0.14661987248612984,
+    "disp.ratio_median_25": 0.13112967812478385,
+    "disp.ratio_mean_25": 0.12930904684026137,
+    "nbc.nn_nb.sd_ratio": 0.12080576328522438,
+    "ic.m0": 0.12068180647768309,
+    "pca.expl_var_PC1.cor_init": 0.04824044717585905,
+    "nbc.nn_nb.mean_ratio": 0.040240002081591696,
+    "nbc.dist_ratio.coeff_var": 0.028215607917460767,
+    "pca.expl_var.cor_x": 0.0,
+    "pca.expl_var.cov_init": 0.0,
+    "pca.expl_var.cov_x": 0.0,
+    "pca.expl_var_PC1.cor_x": 0.0,
+    "pca.expl_var_PC1.cov_x": 0.0
+  },
+  "usable21": {
+    "d_inter": 7.402269684144559,
+    "per_instance": [
+      {
+        "instance": "CASE1",
+        "d_intra": 1.0695304147100106,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.14448682098153123
+      },
+      {
+        "instance": "CASE2",
+        "d_intra": 4.001150571443976,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.540530234937849
+      },
+      {
+        "instance": "CASE3",
+        "d_intra": 1.8756794525219576,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.25339247724783753
+      },
+      {
+        "instance": "CASE4",
+        "d_intra": 3.9483764020099157,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.5334007771247811
+      },
+      {
+        "instance": "2H2C",
+        "d_intra": 1.4872716628337488,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.200921031831553
+      },
+      {
+        "instance": "3H3C",
+        "d_intra": 0.19595533774351837,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.026472331609755973
+      },
+      {
+        "instance": "5H5C",
+        "d_intra": 0.20860537628544337,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.028181272121477804
+      }
+    ],
+    "features_used": [
+      "disp.ratio_mean_02",
+      "disp.ratio_mean_05",
+      "disp.ratio_mean_10",
+      "disp.ratio_mean_25",
+      "disp.ratio_median_02",
+      "disp.ratio_median_05",
+      "disp.ratio_median_10",
+      "disp.ratio_median_25",
+      "ic.h_max",
+      "ic.m0",
+      "nbc.dist_ratio.coeff_var",
+      "nbc.nb_fitness.cor",
+      "nbc.nn_nb.cor",
+      "nbc.nn_nb.mean_ratio",
+      "nbc.nn_nb.sd_ratio",
+      "pca.expl_var.cor_init",
+      "pca.expl_var.cor_x",
+      "pca.expl_var.cov_x",
+      "pca.expl_var_PC1.cor_init",
+      "pca.expl_var_PC1.cor_x",
+      "pca.expl_var_PC1.cov_x"
+    ]
+  },
+  "usable21_band_1_100": {
+    "d_inter": 7.402269684144559,
+    "per_instance": [
+      {
+        "instance": "CASE1",
+        "d_intra": 1.0695304147100106,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.14448682098153123
+      },
+      {
+        "instance": "CASE2",
+        "d_intra": 1.1009598741214843,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.14873274294230424
+      },
+      {
+        "instance": "CASE3",
+        "d_intra": 1.1628655299551578,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.15709580703955991
+      },
+      {
+        "instance": "CASE4",
+        "d_intra": 0.8516850871308759,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.11505728965200497
+      },
+      {
+        "instance": "2H2C",
+        "d_intra": 0.3984680142976913,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.05383051838157125
+      },
+      {
+        "instance": "3H3C",
+        "d_intra": 0.12853260928549268,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.0173639457585294
+      },
+      {
+        "instance": "5H5C",
+        "d_intra": 0.051957066269293216,
+        "d_inter": 7.402269684144559,
+        "ratio": 0.007019072323261027
+      }
+    ]
+  }
+}

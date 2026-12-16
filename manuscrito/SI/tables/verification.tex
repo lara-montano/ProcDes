@@ -1,0 +1,14 @@
+% Generada desde results/v3/model_verification.json
+\begin{tabular}{p{0.13\linewidth}p{0.42\linewidth}p{0.36\linewidth}}
+\toprule
+Family & External anchor & Outcome \\
+\midrule
+BATCH & closed-form solution of the consecutive first-order system & max.\ yield error $9\times10^{-9}$ over 19 constant-temperature profiles \\
+COLUMN & optimal reflux close to the Underwood minimum (Douglas, 1988) & interior cost minimum at $R^*/R_{\min} = 1.04$ \\
+COLUMN & first law around the column under constant molar overflow & $Q_{\mathrm{cond}}-Q_{\mathrm{reb}}=(1-q)F\lambda$ within $3\times10^{-16}$ of $Q_{\mathrm{cond}}$ over 2,209 designs \\
+REACTOR & steady states of the Seborg CSTR and their open-loop stability, against dynamic simulation & nominal point recovered at 350.0 K among 3 states; stability as simulated for 479 of 479 states; decay rate within $9\times10^{-8}$ of finite differences \\
+FLASH & Rachford-Rice closure, bubble point, monotone vapor fraction & closure error below $2\times10^{-13}$ over 582 two-phase states \\
+STHE & second law on the $\varepsilon$-NTU rating & no temperature cross in 4,096 Sobol designs across the four cases \\
+HEN & MILP lower bound (previous section) & sampled minimum above the MILP optimum in 3/3 cases \\
+\bottomrule
+\end{tabular}

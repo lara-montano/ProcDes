@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-13",
+  "script": "run_seed_regression_recheck.py",
+  "sample": "54 instancias HEN y BATCH x {PSO, random, DE, NelderMead} x semillas 0-9",
+  "n_runs": 2160,
+  "rerun_equals_30seed_file": 2160,
+  "rerun_equals_10seed_file": 1814,
+  "frac_equal_10seed_file": 0.8398148148148148,
+  "max_rel_diff_rerun_vs_10seed_file": 2.84865367280446e-16,
+  "by_optimizer": {
+    "PSO": {
+      "n": 540,
+      "equals_30": 540,
+      "equals_10": 458
+    },
+    "random": {
+      "n": 540,
+      "equals_30": 540,
+      "equals_10": 455
+    },
+    "DE": {
+      "n": 540,
+      "equals_30": 540,
+      "equals_10": 437
+    },
+    "NelderMead": {
+      "n": 540,
+      "equals_30": 540,
+      "equals_10": 464
+    }
+  },
+  "lossy_readers": [
+    "run_baselines_extend.py: pd.read_csv(csv_path)",
+    "rerun_de.py: pd.read_csv(RESULTS / 'baselines.csv')"
+  ]
+}

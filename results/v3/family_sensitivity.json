@@ -1,0 +1,76 @@
+{
+ "fecha": "2026-08-03",
+ "script": "run_family_sensitivity.py",
+ "protocolo": "mediana 30 semillas, empates 1/k, HENYG excluido; Welch por cluster en 3 agrupamientos",
+ "resultados": {
+  "PSO": {
+   "primario_19v24": {
+    "n_clusters": [
+     19,
+     24
+    ],
+    "diff": 0.1451185834957765,
+    "t": 1.9482937288946487,
+    "df": 19.973612144869286,
+    "p": 0.06556989236698366
+   },
+   "familia_6v24": {
+    "n_clusters": [
+     6,
+     24
+    ],
+    "diff": 0.14467841497411393,
+    "t": 1.079769751580714,
+    "df": 5.163694145394305,
+    "p": 0.32807708797813623
+   },
+   "simetrico_6v5": {
+    "n_clusters": [
+     6,
+     5
+    ],
+    "diff": 0.14583273596176824,
+    "t": 1.0913769435038394,
+    "df": 5.106860294161287,
+    "p": 0.32390031307949957
+   },
+   "icc_proceso_por_familia": 0.8521479530666118,
+   "icc_bbob_por_clase": -0.08809695946421806
+  },
+  "CMA-ES": {
+   "primario_19v24": {
+    "n_clusters": [
+     19,
+     24
+    ],
+    "diff": -0.14681959528450766,
+    "t": -1.170847891514133,
+    "df": 35.11584766400216,
+    "p": 0.24954418559196684
+   },
+   "familia_6v24": {
+    "n_clusters": [
+     6,
+     24
+    ],
+    "diff": -0.12227897252090814,
+    "t": -0.6334585556945316,
+    "df": 6.889352169789153,
+    "p": 0.5468791534092943
+   },
+   "simetrico_6v5": {
+    "n_clusters": [
+     6,
+     5
+    ],
+    "diff": -0.131457984866587,
+    "t": -0.6202957914902032,
+    "df": 8.25926212484549,
+    "p": 0.5517904848314883
+   },
+   "icc_proceso_por_familia": 0.8246874455269121,
+   "icc_bbob_por_clase": 0.3260088174131112
+  }
+ },
+ "regresion_vs_stats_v3": "PASS (p identicos en el agrupamiento primario)"
+}

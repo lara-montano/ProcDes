@@ -1,0 +1,72 @@
+{
+  "features_used": 21,
+  "nn": [
+    {
+      "instance": "HENYG_2H2C",
+      "nn_bbob": "BBOB_f02_d8",
+      "fn": "f02",
+      "rugged": false,
+      "d_bbob": 1.25646847775337,
+      "nn_any": "BBOB_f02_d8",
+      "d_any": 1.25646847775337
+    },
+    {
+      "instance": "HENYG_3H3C",
+      "nn_bbob": "BBOB_f10_d27",
+      "fn": "f10",
+      "rugged": false,
+      "d_bbob": 0.9247903409382432,
+      "nn_any": "BBOB_f10_d27",
+      "d_any": 0.9247903409382432
+    },
+    {
+      "instance": "HENYG_5H5C",
+      "nn_bbob": "BBOB_f16_d75",
+      "fn": "f16",
+      "rugged": true,
+      "d_bbob": 0.997690792460034,
+      "nn_any": "BBOB_f16_d75",
+      "d_any": 0.997690792460034
+    }
+  ],
+  "winners": {
+    "HENYG_2H2C": "PSO",
+    "HENYG_3H3C": "PSO",
+    "HENYG_5H5C": "PSO"
+  },
+  "gaps": {
+    "CMA-ES": {
+      "HENYG_2H2C": 0.0072,
+      "HENYG_3H3C": 1.3113,
+      "HENYG_5H5C": 1.6543
+    },
+    "DE": {
+      "HENYG_2H2C": 0.0079,
+      "HENYG_3H3C": 1.9694,
+      "HENYG_5H5C": 2.1654
+    },
+    "NelderMead": {
+      "HENYG_2H2C": 0.0048,
+      "HENYG_3H3C": 0.8517,
+      "HENYG_5H5C": 1.4624
+    },
+    "PSO": {
+      "HENYG_2H2C": 0.0,
+      "HENYG_3H3C": 0.0,
+      "HENYG_5H5C": 0.0
+    },
+    "random": {
+      "HENYG_2H2C": 0.0251,
+      "HENYG_3H3C": 2.1281,
+      "HENYG_5H5C": 2.1975
+    }
+  },
+  "winners_encoding_A": {
+    "HEN_2H2C": "DE",
+    "HEN_3H3C": "PSO",
+    "HEN_5H5C": "PSO"
+  },
+  "n_rugged": 1,
+  "n_pso_wins": 3,
+  "verdict": "Resultado mixto: reportar caso por caso."
+}

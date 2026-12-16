@@ -1,0 +1,33 @@
+{
+  "script": "run_tie_rule_sensitivity.py",
+  "rule": "idxmin: victoria completa al primer metodo empatado en el orden de OPTS",
+  "opts_order": [
+    "PSO",
+    "CMA-ES",
+    "DE",
+    "SA",
+    "GA",
+    "NelderMead",
+    "random"
+  ],
+  "tau_with_random": 0.4879500364742666,
+  "tau_no_random": 0.27602622373694163,
+  "proc_share": {
+    "PSO": 0.1707,
+    "CMA-ES": 0.4939,
+    "DE": 0.2927,
+    "SA": 0.0122,
+    "GA": 0.0061,
+    "NelderMead": 0.0244,
+    "random": 0.0
+  },
+  "bbob_share": {
+    "PSO": 0.0398,
+    "CMA-ES": 0.6213,
+    "DE": 0.0815,
+    "SA": 0.0398,
+    "GA": 0.137,
+    "NelderMead": 0.0806,
+    "random": 0.0
+  }
+}

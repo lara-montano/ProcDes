@@ -1,0 +1,47 @@
+{
+  "date": "2026-08-01",
+  "n_instances": 810,
+  "dims": [
+    5,
+    10,
+    20
+  ],
+  "iids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "n_seeds": 30,
+  "share_constrained": {
+    "PSO": 0.0086,
+    "CMA-ES": 0.8469,
+    "DE": 0.0321,
+    "SA": 0.0037,
+    "GA": 0.042,
+    "NelderMead": 0.0667,
+    "random": 0.0
+  },
+  "share_process": {
+    "PSO": 0.1738,
+    "CMA-ES": 0.4939,
+    "DE": 0.2927,
+    "SA": 0.0122,
+    "GA": 0.0061,
+    "NelderMead": 0.0213,
+    "random": 0.0
+  },
+  "tau_process_vs_constrained": 0.3333333333333333,
+  "tau_process_vs_bbob": 0.06666666666666665,
+  "delta": 0.26666666666666666,
+  "threshold": 0.3,
+  "branch": "(a) el confound se cierra: la separacion no es un efecto de restricciones",
+  "l1_shares_process_vs_bbob": 0.7113218909966877,
+  "l1_shares_process_vs_constrained": 0.8684281842818427,
+  "tau_ci95_bootstrap_by_function": [
+    0.067,
+    0.6
+  ],
+  "reading": "tau sube 0.267 (rama (a) por 0.033, IC amplio), pero es un resumen grueso: en las cuotas, anadir restricciones aleja el perfil sintetico del de proceso (L1 71.1->86.8 en puntos porcentuales). CMA-ES pasa de 62.9% a 84.7% (proceso: 49.4%) y PSO de 2.9% a 0.9% (proceso: 17.4%). Si el no-transfer fuera efecto de las restricciones, la suite restringida deberia parecerse MAS al dominio; se parece MENOS."
+}

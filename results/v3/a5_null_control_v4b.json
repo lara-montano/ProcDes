@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-13",
+  "version": "4b",
+  "alpha": 0.05,
+  "cluster_sizes_process": [
+    9,
+    9,
+    9,
+    9,
+    7,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    4,
+    9
+  ],
+  "n_reps": 10000,
+  "gate": [
+    0.03,
+    0.07
+  ],
+  "master_seed": 20260734,
+  "cells": [
+    {
+      "p0": 0.05,
+      "sigma": 0.5,
+      "fpr_welch": 0.0619,
+      "fpr_stud_perm": 0.0655
+    },
+    {
+      "p0": 0.05,
+      "sigma": 1.0,
+      "fpr_welch": 0.055,
+      "fpr_stud_perm": 0.0581
+    },
+    {
+      "p0": 0.05,
+      "sigma": 1.5,
+      "fpr_welch": 0.0495,
+      "fpr_stud_perm": 0.055
+    },
+    {
+      "p0": 0.15,
+      "sigma": 0.5,
+      "fpr_welch": 0.0563,
+      "fpr_stud_perm": 0.0585
+    },
+    {
+      "p0": 0.15,
+      "sigma": 1.0,
+      "fpr_welch": 0.0493,
+      "fpr_stud_perm": 0.0506
+    },
+    {
+      "p0": 0.15,
+      "sigma": 1.5,
+      "fpr_welch": 0.0506,
+      "fpr_stud_perm": 0.0517
+    },
+    {
+      "p0": 0.35,
+      "sigma": 0.5,
+      "fpr_welch": 0.0484,
+      "fpr_stud_perm": 0.0499
+    },
+    {
+      "p0": 0.35,
+      "sigma": 1.0,
+      "fpr_welch": 0.0495,
+      "fpr_stud_perm": 0.0499
+    },
+    {
+      "p0": 0.35,
+      "sigma": 1.5,
+      "fpr_welch": 0.0463,
+      "fpr_stud_perm": 0.0458
+    }
+  ],
+  "calibrated": {
+    "welch": true,
+    "stud_perm": true
+  },
+  "verdict": "PASS: Welch t sobre proporciones por cluster -> PRIMARIO de A1"
+}

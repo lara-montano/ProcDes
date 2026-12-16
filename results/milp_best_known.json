@@ -1,0 +1,80 @@
+{
+ "fecha": "2026-11-21",
+ "casos": {
+  "2H2C": {
+   "encontrado_por": "PSO",
+   "semilla": 16,
+   "milp_obj": 8399.99999999999,
+   "mejor_servicios_mas_fijo": 121677.86409275193,
+   "razon_servicios_mas_fijo": 14.485460011041912,
+   "cota_se_cumple": true,
+   "tac_mejor": 519541.2329540877,
+   "tac_diseno_milp": 764520.2272291546,
+   "razon_tac": 0.6795650585165778,
+   "mejor_componentes": {
+    "fixed": 700.0,
+    "area": 397863.3688613358,
+    "utility": 120977.86409275193,
+    "tac": 519541.2329540877,
+    "violation": 0.0,
+    "n_matches": 3,
+    "n_utility_exchangers": 4
+   },
+   "milp_componentes": {
+    "fixed_cost": 400.0,
+    "utility_cost": 7999.999999999991,
+    "area_cost": 756120.2272291546
+   }
+  },
+  "3H3C": {
+   "encontrado_por": "PSO",
+   "semilla": 13,
+   "milp_obj": 36049.999991,
+   "mejor_servicios_mas_fijo": 45921.42956617114,
+   "razon_servicios_mas_fijo": 1.273826063179905,
+   "cota_se_cumple": true,
+   "tac_mejor": 66579.8189595495,
+   "tac_diseno_milp": 62752.03765522074,
+   "razon_tac": 1.0609985180937038,
+   "mejor_componentes": {
+    "fixed": 38500.0,
+    "area": 20658.389393378366,
+    "utility": 7421.429566171137,
+    "tac": 66579.8189595495,
+    "violation": 0.0,
+    "n_matches": 5,
+    "n_utility_exchangers": 2
+   },
+   "milp_componentes": {
+    "fixed_cost": 33000.0,
+    "utility_cost": 3049.999990999997,
+    "area_cost": 26702.037664220745
+   }
+  },
+  "5H5C": {
+   "encontrado_por": "PSO",
+   "semilla": 22,
+   "milp_obj": 73199.99998500009,
+   "mejor_servicios_mas_fijo": 81200.000015,
+   "razon_servicios_mas_fijo": 1.109289617918569,
+   "cota_se_cumple": true,
+   "tac_mejor": 155800.3126617263,
+   "tac_diseno_milp": 169938.68425493853,
+   "razon_tac": 0.9168031007466072,
+   "mejor_componentes": {
+    "fixed": 80000.0,
+    "area": 74600.31264672629,
+    "utility": 1200.0000149999983,
+    "tac": 155800.3126617263,
+    "violation": 0.0,
+    "n_matches": 9,
+    "n_utility_exchangers": 1
+   },
+   "milp_componentes": {
+    "fixed_cost": 72000.0,
+    "utility_cost": 1199.9999850000968,
+    "area_cost": 96738.68426993846
+   }
+  }
+ }
+}

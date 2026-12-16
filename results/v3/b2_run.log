@@ -1,0 +1,73 @@
+tareas B2 pendientes: 5670 (saltadas 0)
+  100/5670  0.7 min  ETA 0.6 h
+  200/5670  1.8 min  ETA 0.8 h
+  300/5670  2.7 min  ETA 0.8 h
+  400/5670  4.2 min  ETA 0.9 h
+  500/5670  5.3 min  ETA 0.9 h
+  600/5670  6.5 min  ETA 0.9 h
+  700/5670  7.8 min  ETA 0.9 h
+  800/5670  9.3 min  ETA 0.9 h
+  900/5670  11.2 min  ETA 1.0 h
+  1000/5670  12.7 min  ETA 1.0 h
+  1100/5670  14.9 min  ETA 1.0 h
+  1200/5670  16.1 min  ETA 1.0 h
+  1300/5670  18.2 min  ETA 1.0 h
+  1400/5670  19.4 min  ETA 1.0 h
+  1500/5670  21.2 min  ETA 1.0 h
+  1600/5670  22.7 min  ETA 1.0 h
+  1700/5670  25.3 min  ETA 1.0 h
+  1800/5670  26.7 min  ETA 1.0 h
+  1900/5670  29.1 min  ETA 1.0 h
+  2000/5670  29.6 min  ETA 0.9 h
+  2100/5670  30.1 min  ETA 0.9 h
+  2200/5670  30.7 min  ETA 0.8 h
+  2300/5670  31.4 min  ETA 0.8 h
+  2400/5670  31.8 min  ETA 0.7 h
+  2500/5670  32.4 min  ETA 0.7 h
+  2600/5670  32.9 min  ETA 0.6 h
+  2700/5670  33.6 min  ETA 0.6 h
+  2800/5670  34.2 min  ETA 0.6 h
+  2900/5670  34.8 min  ETA 0.6 h
+  3000/5670  35.4 min  ETA 0.5 h
+  3100/5670  35.9 min  ETA 0.5 h
+  3200/5670  36.5 min  ETA 0.5 h
+  3300/5670  37.0 min  ETA 0.4 h
+  3400/5670  37.6 min  ETA 0.4 h
+  3500/5670  38.1 min  ETA 0.4 h
+  3600/5670  38.8 min  ETA 0.4 h
+  3700/5670  39.3 min  ETA 0.3 h
+  3800/5670  40.1 min  ETA 0.3 h
+  3900/5670  40.5 min  ETA 0.3 h
+  4000/5670  41.0 min  ETA 0.3 h
+  4100/5670  41.5 min  ETA 0.3 h
+  4200/5670  42.0 min  ETA 0.2 h
+  4300/5670  42.5 min  ETA 0.2 h
+  4400/5670  43.0 min  ETA 0.2 h
+  4500/5670  43.5 min  ETA 0.2 h
+  4600/5670  44.0 min  ETA 0.2 h
+  4700/5670  44.5 min  ETA 0.2 h
+  4800/5670  45.0 min  ETA 0.1 h
+  4900/5670  45.5 min  ETA 0.1 h
+  5000/5670  46.0 min  ETA 0.1 h
+  5100/5670  46.5 min  ETA 0.1 h
+  5200/5670  46.9 min  ETA 0.1 h
+  5300/5670  47.4 min  ETA 0.1 h
+  5400/5670  47.9 min  ETA 0.0 h
+  5500/5670  48.5 min  ETA 0.0 h
+  5600/5670  49.0 min  ETA 0.0 h
+  5670/5670  49.4 min  ETA 0.0 h
+COMPLETO
+opt          proceso  bbob-cons     bbob
+PSO            31.5%       0.9%     2.9%
+CMA-ES         37.5%      84.7%    62.9%
+DE             25.0%       3.2%     8.2%
+SA              2.4%       0.4%     4.0%
+GA              0.6%       4.2%    13.7%
+NelderMead      3.0%       6.7%     8.3%
+random          0.0%       0.0%     0.0%
+
+tau(proceso, bbob-constrained) = +0.200
+tau(proceso, bbob irrestricta) = -0.067
+delta = +0.267  (umbral 0.3)
+
+RAMA B2: (a) el confound se cierra: la separacion no es un efecto de restricciones

@@ -1,0 +1,3946 @@
+{
+  "script": "run_sens_tie_tolerance.py",
+  "date": "2026-10-30",
+  "purpose": "tolerancia de empate practica (objecion del arbitro)",
+  "criteria": "(1) the confirmatory PSO contrast is robust at a tolerance if its Welch p < 0.05 and the difference stays positive; (2) the tau band (tau<=0 inversion; 0<tau<0.6 weak transfer; >=0.6 partial) is reported per tolerance; (3) the transfer conclusion is reported as changed if the band reaches partial transfer.",
+  "env": {
+    "python": "3.11.9",
+    "numpy": "1.24.4",
+    "pandas": "2.0.3",
+    "scipy": "1.10.1",
+    "ioh": "0.3.22",
+    "PYTHONHASHSEED": "12345"
+  },
+  "tau_ci_rng": "default_rng(20260801) nuevo por lectura, B=2000",
+  "instrumentation_check": {
+    "round_trip_parser": {
+      "n_checks": 62,
+      "n_mismatch": 0,
+      "mismatches": [],
+      "exact": true
+    },
+    "default_parser_as_run_a13": {
+      "n_checks": 62,
+      "n_mismatch": 0,
+      "mismatches": [],
+      "exact": true
+    },
+    "median_cells_differing_between_parsers": {
+      "process": 161,
+      "bbob": 1016,
+      "max_abs_diff_process": 4.656612873077393e-10,
+      "max_abs_diff_bbob": 5.960464477539063e-08
+    }
+  },
+  "bbob_fopt": {
+    "source": "ioh.get_problem(fid, instance=iid, dimension=d).optimum.y",
+    "min_mbest_minus_fopt": -3.552713678800501e-15,
+    "n_mbest_within_1e-8": 66,
+    "n_mbest_negative_gap": 3,
+    "median_mbest_minus_fopt": 2.0436634084890706
+  },
+  "readings": {
+    "ref_1e-09": {
+      "share_process": {
+        "PSO": 0.17378048780487804,
+        "CMA-ES": 0.49390243902439024,
+        "DE": 0.2926829268292683,
+        "SA": 0.012195121951219513,
+        "GA": 0.006097560975609756,
+        "NelderMead": 0.021341463414634148,
+        "random": 0.0
+      },
+      "share_bbob": {
+        "PSO": 0.028858024691358022,
+        "CMA-ES": 0.628858024691358,
+        "DE": 0.08194444444444444,
+        "SA": 0.03981481481481482,
+        "GA": 0.13703703703703704,
+        "NelderMead": 0.08348765432098765,
+        "random": 0.0
+      },
+      "n_tied_instances": {
+        "process": 1,
+        "bbob": 36
+      },
+      "welch_process_minus_bbob": {
+        "PSO": {
+          "diff": 0.1451185834957765,
+          "t": 1.9482937288946487,
+          "df": 19.973612144869286,
+          "p": 0.06556989236698366,
+          "ci95_derived": [
+            -0.010267483949341988,
+            0.30050465094089496
+          ],
+          "p_holm7": 0.32784946183491825
+        },
+        "CMA-ES": {
+          "diff": -0.14681959528450766,
+          "t": -1.170847891514133,
+          "df": 35.11584766400216,
+          "p": 0.24954418559196684,
+          "ci95_derived": [
+            -0.4013569099246217,
+            0.10771771935560637
+          ],
+          "p_holm7": 0.7486325567759005
+        },
+        "DE": {
+          "diff": 0.22402882205513786,
+          "t": 2.3197798524441264,
+          "df": 22.603927037138604,
+          "p": 0.02975264761217171,
+          "ci95_derived": [
+            0.024057829145041926,
+            0.42399981496523376
+          ],
+          "p_holm7": 0.17851588567303026
+        },
+        "SA": {
+          "diff": -0.028118908382066272,
+          "t": -1.11502949789394,
+          "df": 34.06465464900199,
+          "p": 0.27264269259583623,
+          "ci95_derived": [
+            -0.07936464001097998,
+            0.02312682324684743
+          ],
+          "p_holm7": 0.7486325567759005
+        },
+        "GA": {
+          "diff": -0.13118908382066277,
+          "t": -2.7698359227100324,
+          "df": 23.710366123055447,
+          "p": 0.010718393230789882,
+          "ci95_derived": [
+            -0.22900574321772077,
+            -0.03337242442360479
+          ],
+          "p_holm7": 0.07502875261552917
+        },
+        "NelderMead": {
+          "diff": -0.06301981806367771,
+          "t": -1.4102111994545623,
+          "df": 28.023431538755347,
+          "p": 0.16948098851642562,
+          "ci95_derived": [
+            -0.15455602402664959,
+            0.02851638789929417
+          ],
+          "p_holm7": 0.6779239540657025
+        },
+        "random": {
+          "diff": 0.0,
+          "t": 0.0,
+          "df": null,
+          "p": 1.0,
+          "ci95_derived": null,
+          "p_holm7": 1.0
+        }
+      },
+      "tau": {
+        "with_random": 0.33333333333333337,
+        "no_random": 0.06666666666666665,
+        "ci95_no_random_fresh_rng": [
+          -0.2,
+          0.6
+        ],
+        "boot_frac_tau_ge_0.6": 0.0375,
+        "boot_frac_tau_le_0": 0.212,
+        "band_no_random": "weak transfer"
+      },
+      "rule": "1e-9*max(1,|min|) en ambas suites (run_a13_stats.py)",
+      "winner_set_changes_vs_ref": {
+        "process": {
+          "n_changed": 0,
+          "n_grew": 0,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {}
+        },
+        "bbob": {
+          "n_changed": 0,
+          "n_grew": 0,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {}
+        }
+      },
+      "process_changed_instances": {},
+      "criteria": {
+        "c1_pso_robust": false,
+        "c1_detail": {
+          "diff": 0.1451185834957765,
+          "p": 0.06556989236698366,
+          "p_holm7": 0.32784946183491825
+        },
+        "c2_band": "weak transfer",
+        "c3_transfer_conclusion_changed": false
+      }
+    },
+    "tol_1e-03_primary": {
+      "share_process": {
+        "PSO": 0.16819105691056913,
+        "CMA-ES": 0.47154471544715443,
+        "DE": 0.30386178861788615,
+        "SA": 0.013211382113821137,
+        "GA": 0.03252032520325203,
+        "NelderMead": 0.010670731707317074,
+        "random": 0.0
+      },
+      "share_bbob": {
+        "PSO": 0.02978395061728395,
+        "CMA-ES": 0.6219135802469136,
+        "DE": 0.0824074074074074,
+        "SA": 0.03981481481481482,
+        "GA": 0.1375,
+        "NelderMead": 0.08858024691358024,
+        "random": 0.0
+      },
+      "n_tied_instances": {
+        "process": 21,
+        "bbob": 30
+      },
+      "welch_process_minus_bbob": {
+        "PSO": {
+          "diff": 0.1365694328413627,
+          "t": 1.8775156749378916,
+          "df": 20.283807148690858,
+          "p": 0.07490400298855511,
+          "ci95_derived": [
+            -0.015026388603555568,
+            0.2881652542862809
+          ],
+          "p_holm7": 0.37452001494277554
+        },
+        "CMA-ES": {
+          "diff": -0.1654947554070363,
+          "t": -1.3447493754249242,
+          "df": 35.655226428550584,
+          "p": 0.18719863317956006,
+          "ci95_derived": [
+            -0.41517075830464967,
+            0.08418124749057707
+          ],
+          "p_holm7": 0.5615958995386802
+        },
+        "DE": {
+          "diff": 0.23933444722918407,
+          "t": 2.4333028561624586,
+          "df": 22.468148711567586,
+          "p": 0.02335227734494987,
+          "ci95_derived": [
+            0.03559888403553088,
+            0.4430700104228372
+          ],
+          "p_holm7": 0.16346594141464907
+        },
+        "SA": {
+          "diff": -0.027144249512670558,
+          "t": -1.0568280569374198,
+          "df": 35.483892544251006,
+          "p": 0.2977323029484757,
+          "ci95_derived": [
+            -0.07926143667454892,
+            0.024972937649207803
+          ],
+          "p_holm7": 0.5954646058969514
+        },
+        "GA": {
+          "diff": -0.10491854636591477,
+          "t": -2.046773590491289,
+          "df": 30.911381273929475,
+          "p": 0.049263635696552475,
+          "ci95_derived": [
+            -0.20947708372866047,
+            -0.0003600090031690706
+          ],
+          "p_holm7": 0.29558181417931484
+        },
+        "NelderMead": {
+          "diff": -0.07834632878492527,
+          "t": -1.80454392933662,
+          "df": 24.622377854945295,
+          "p": 0.08339266863777933,
+          "ci95_derived": [
+            -0.16783312604956918,
+            0.011140468479718654
+          ],
+          "p_holm7": 0.37452001494277554
+        },
+        "random": {
+          "diff": 0.0,
+          "t": 0.0,
+          "df": null,
+          "p": 1.0,
+          "ci95_derived": null,
+          "p_holm7": 1.0
+        }
+      },
+      "tau": {
+        "with_random": 0.4285714285714286,
+        "no_random": 0.2,
+        "ci95_no_random_fresh_rng": [
+          -0.2,
+          0.6
+        ],
+        "boot_frac_tau_ge_0.6": 0.085,
+        "boot_frac_tau_le_0": 0.126,
+        "band_no_random": "weak transfer"
+      },
+      "rule": "proceso tol*|m_best|; BBOB tol*max(m_best-f_opt,1e-8); tol=0.001",
+      "winner_set_changes_vs_ref": {
+        "process": {
+          "n_changed": 21,
+          "n_grew": 21,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {
+            "BATCH": 6,
+            "COLUMN": 7,
+            "HEN": 3,
+            "REACTOR": 4,
+            "STHE": 1
+          }
+        },
+        "bbob": {
+          "n_changed": 19,
+          "n_grew": 2,
+          "n_shrank": 17,
+          "n_other": 0,
+          "by_group": {
+            "f01": 3,
+            "f05": 9,
+            "f14": 5,
+            "f16": 1,
+            "f22": 1
+          }
+        }
+      },
+      "process_changed_instances": {
+        "BATCH_P10_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "CSTR_N2_v00": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v05": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N3_v07": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "HEN_2H2C": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v03": {
+          "ref": [
+            "PSO",
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "STHE_CASE3_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        }
+      },
+      "criteria": {
+        "c1_pso_robust": false,
+        "c1_detail": {
+          "diff": 0.1365694328413627,
+          "p": 0.07490400298855511,
+          "p_holm7": 0.37452001494277554
+        },
+        "c2_band": "weak transfer",
+        "c3_transfer_conclusion_changed": false
+      }
+    },
+    "tol_1e-03_alt_bbob_1e-9": {
+      "share_process": {
+        "PSO": 0.16819105691056913,
+        "CMA-ES": 0.47154471544715443,
+        "DE": 0.30386178861788615,
+        "SA": 0.013211382113821137,
+        "GA": 0.03252032520325203,
+        "NelderMead": 0.010670731707317074,
+        "random": 0.0
+      },
+      "share_bbob": {
+        "PSO": 0.028858024691358022,
+        "CMA-ES": 0.628858024691358,
+        "DE": 0.08194444444444444,
+        "SA": 0.03981481481481482,
+        "GA": 0.13703703703703704,
+        "NelderMead": 0.08348765432098765,
+        "random": 0.0
+      },
+      "n_tied_instances": {
+        "process": 21,
+        "bbob": 36
+      },
+      "welch_process_minus_bbob": {
+        "PSO": {
+          "diff": 0.13749535876728863,
+          "t": 1.8951155753943065,
+          "df": 20.086432581855554,
+          "p": 0.07256212103138132,
+          "ci95_derived": [
+            -0.013804751143783878,
+            0.28879546867836114
+          ],
+          "p_holm7": 0.3628106051569066
+        },
+        "CMA-ES": {
+          "diff": -0.1724391998514807,
+          "t": -1.3993141547473342,
+          "df": 35.736214108633035,
+          "p": 0.17033938493497863,
+          "ci95_derived": [
+            -0.4224277835489382,
+            0.07754938384597673
+          ],
+          "p_holm7": 0.511018154804936
+        },
+        "DE": {
+          "diff": 0.23979741019214706,
+          "t": 2.4393130422343594,
+          "df": 22.425306731811613,
+          "p": 0.023066371062678462,
+          "ci95_derived": [
+            0.03614863432403634,
+            0.44344618606025776
+          ],
+          "p_holm7": 0.16146459743874925
+        },
+        "SA": {
+          "diff": -0.027144249512670558,
+          "t": -1.0568280569374198,
+          "df": 35.483892544251006,
+          "p": 0.2977323029484757,
+          "ci95_derived": [
+            -0.07926143667454892,
+            0.024972937649207803
+          ],
+          "p_holm7": 0.5954646058969514
+        },
+        "GA": {
+          "diff": -0.10445558340295183,
+          "t": -2.0415939738720272,
+          "df": 30.942956852903517,
+          "p": 0.04979685977487064,
+          "ci95_derived": [
+            -0.2088125166071948,
+            -9.865019870884673e-05
+          ],
+          "p_holm7": 0.29878115864922383
+        },
+        "NelderMead": {
+          "diff": -0.07325373619233268,
+          "t": -1.6988415651080957,
+          "df": 24.64536566626751,
+          "p": 0.10194015474084443,
+          "ci95_derived": [
+            -0.16212550124869524,
+            0.015618028864029895
+          ],
+          "p_holm7": 0.40776061896337773
+        },
+        "random": {
+          "diff": 0.0,
+          "t": 0.0,
+          "df": null,
+          "p": 1.0,
+          "ci95_derived": null,
+          "p_holm7": 1.0
+        }
+      },
+      "tau": {
+        "with_random": 0.4285714285714286,
+        "no_random": 0.2,
+        "ci95_no_random_fresh_rng": [
+          -0.2,
+          0.6900655593423541
+        ],
+        "boot_frac_tau_ge_0.6": 0.0925,
+        "boot_frac_tau_le_0": 0.117,
+        "band_no_random": "weak transfer"
+      },
+      "rule": "proceso tol*|m_best|; BBOB regla 1e-9 sin cambio; tol=0.001",
+      "winner_set_changes_vs_ref": {
+        "process": {
+          "n_changed": 21,
+          "n_grew": 21,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {
+            "BATCH": 6,
+            "COLUMN": 7,
+            "HEN": 3,
+            "REACTOR": 4,
+            "STHE": 1
+          }
+        },
+        "bbob": {
+          "n_changed": 0,
+          "n_grew": 0,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {}
+        }
+      },
+      "process_changed_instances": {
+        "BATCH_P10_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "CSTR_N2_v00": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v05": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N3_v07": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "HEN_2H2C": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v03": {
+          "ref": [
+            "PSO",
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "STHE_CASE3_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        }
+      },
+      "criteria": {
+        "c1_pso_robust": false,
+        "c1_detail": {
+          "diff": 0.13749535876728863,
+          "p": 0.07256212103138132,
+          "p_holm7": 0.3628106051569066
+        },
+        "c2_band": "weak transfer",
+        "c3_transfer_conclusion_changed": false
+      }
+    },
+    "tol_1e-03_additional_coco_target": {
+      "share_process": {
+        "PSO": 0.16819105691056913,
+        "CMA-ES": 0.47154471544715443,
+        "DE": 0.30386178861788615,
+        "SA": 0.013211382113821137,
+        "GA": 0.03252032520325203,
+        "NelderMead": 0.010670731707317074,
+        "random": 0.0
+      },
+      "share_bbob": {
+        "PSO": 0.029012345679012345,
+        "CMA-ES": 0.6253086419753086,
+        "DE": 0.0824074074074074,
+        "SA": 0.03981481481481482,
+        "GA": 0.1375,
+        "NelderMead": 0.08595679012345679,
+        "random": 0.0
+      },
+      "n_tied_instances": {
+        "process": 21,
+        "bbob": 34
+      },
+      "welch_process_minus_bbob": {
+        "PSO": {
+          "diff": 0.1373410377796343,
+          "t": 1.8918395567216948,
+          "df": 20.132915813579725,
+          "p": 0.07298534935059707,
+          "ci95_derived": [
+            -0.01402866014756654,
+            0.28871073570683514
+          ],
+          "p_holm7": 0.36492674675298536
+        },
+        "CMA-ES": {
+          "diff": -0.16888981713543127,
+          "t": -1.3715113335819256,
+          "df": 35.69189852991192,
+          "p": 0.1787767861084936,
+          "ci95_derived": [
+            -0.4187070165095038,
+            0.08092738223864124
+          ],
+          "p_holm7": 0.5363303583254808
+        },
+        "DE": {
+          "diff": 0.23933444722918407,
+          "t": 2.4333028561624586,
+          "df": 22.468148711567586,
+          "p": 0.02335227734494987,
+          "ci95_derived": [
+            0.03559888403553088,
+            0.4430700104228372
+          ],
+          "p_holm7": 0.16346594141464907
+        },
+        "SA": {
+          "diff": -0.027144249512670558,
+          "t": -1.0568280569374198,
+          "df": 35.483892544251006,
+          "p": 0.2977323029484757,
+          "ci95_derived": [
+            -0.07926143667454892,
+            0.024972937649207803
+          ],
+          "p_holm7": 0.5954646058969514
+        },
+        "GA": {
+          "diff": -0.10491854636591477,
+          "t": -2.046773590491289,
+          "df": 30.911381273929475,
+          "p": 0.049263635696552475,
+          "ci95_derived": [
+            -0.20947708372866047,
+            -0.0003600090031690706
+          ],
+          "p_holm7": 0.29558181417931484
+        },
+        "NelderMead": {
+          "diff": -0.07572287199480182,
+          "t": -1.7511955362504694,
+          "df": 24.635930998134327,
+          "p": 0.09235555063863347,
+          "ci95_derived": [
+            -0.16484548269736257,
+            0.01339973870775893
+          ],
+          "p_holm7": 0.3694222025545339
+        },
+        "random": {
+          "diff": 0.0,
+          "t": 0.0,
+          "df": null,
+          "p": 1.0,
+          "ci95_derived": null,
+          "p_holm7": 1.0
+        }
+      },
+      "tau": {
+        "with_random": 0.4285714285714286,
+        "no_random": 0.2,
+        "ci95_no_random_fresh_rng": [
+          -0.2,
+          0.6900655593423541
+        ],
+        "boot_frac_tau_ge_0.6": 0.09,
+        "boot_frac_tau_le_0": 0.1225,
+        "band_no_random": "weak transfer"
+      },
+      "rule": "ADICIONAL (no criterio de la tarea): primaria + empate si m_j - f_opt <= 1e-8; tol=0.001",
+      "winner_set_changes_vs_ref": {
+        "process": {
+          "n_changed": 21,
+          "n_grew": 21,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {
+            "BATCH": 6,
+            "COLUMN": 7,
+            "HEN": 3,
+            "REACTOR": 4,
+            "STHE": 1
+          }
+        },
+        "bbob": {
+          "n_changed": 10,
+          "n_grew": 2,
+          "n_shrank": 8,
+          "n_other": 0,
+          "by_group": {
+            "f05": 4,
+            "f14": 4,
+            "f16": 1,
+            "f22": 1
+          }
+        }
+      },
+      "process_changed_instances": {
+        "BATCH_P10_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "COL_HARD_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "CSTR_N2_v00": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v05": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N3_v07": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "HEN_2H2C": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v03": {
+          "ref": [
+            "PSO",
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "STHE_CASE3_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        }
+      },
+      "criteria": {
+        "c1_pso_robust": false,
+        "c1_detail": {
+          "diff": 0.1373410377796343,
+          "p": 0.07298534935059707,
+          "p_holm7": 0.36492674675298536
+        },
+        "c2_band": "weak transfer",
+        "c3_transfer_conclusion_changed": false
+      }
+    },
+    "tol_1e-02_primary": {
+      "share_process": {
+        "PSO": 0.23166376306620212,
+        "CMA-ES": 0.3157084785133566,
+        "DE": 0.319773519163763,
+        "SA": 0.028106852497096397,
+        "GA": 0.06702961672473866,
+        "NelderMead": 0.03684668989547038,
+        "random": 0.0008710801393728223
+      },
+      "share_bbob": {
+        "PSO": 0.030555555555555555,
+        "CMA-ES": 0.6228395061728396,
+        "DE": 0.08209876543209876,
+        "SA": 0.03981481481481482,
+        "GA": 0.13626543209876543,
+        "NelderMead": 0.08842592592592592,
+        "random": 0.0
+      },
+      "n_tied_instances": {
+        "process": 69,
+        "bbob": 39
+      },
+      "welch_process_minus_bbob": {
+        "PSO": {
+          "diff": 0.19764689501531604,
+          "t": 2.7846245112387535,
+          "df": 20.5274198939125,
+          "p": 0.011258734734564657,
+          "ci95_derived": [
+            0.049833011585897646,
+            0.34546077844473444
+          ],
+          "p_holm7": 0.06755240840738794
+        },
+        "CMA-ES": {
+          "diff": -0.31810544880720326,
+          "t": -2.989318400443577,
+          "df": 40.26021052899377,
+          "p": 0.00474966083376651,
+          "ci95_derived": [
+            -0.5331329539812628,
+            -0.10307794363314374
+          ],
+          "p_holm7": 0.03324762583636557
+        },
+        "DE": {
+          "diff": 0.2525364336767846,
+          "t": 2.7002484981326034,
+          "df": 22.896172540738412,
+          "p": 0.012801516313266587,
+          "ci95_derived": [
+            0.059019973266013104,
+            0.44605289408755605
+          ],
+          "p_holm7": 0.06755240840738794
+        },
+        "SA": {
+          "diff": -0.010491506544138125,
+          "t": -0.3725575225227196,
+          "df": 39.83646756653574,
+          "p": 0.7114526467369859,
+          "ci95_derived": [
+            -0.06741382360363453,
+            0.04643081051535829
+          ],
+          "p_holm7": 0.7707155222531817
+        },
+        "GA": {
+          "diff": -0.069612689130233,
+          "t": -1.3289799717732178,
+          "df": 34.10020671757327,
+          "p": 0.19267888056329543,
+          "ci95_derived": [
+            -0.1760512337923949,
+            0.03682585553192892
+          ],
+          "p_holm7": 0.7707155222531817
+        },
+        "NelderMead": {
+          "diff": -0.052809106098579764,
+          "t": -1.1772648252719655,
+          "df": 27.745983173946005,
+          "p": 0.2490902545764878,
+          "ci95_derived": [
+            -0.14473335463625653,
+            0.039115142439096987
+          ],
+          "p_holm7": 0.7707155222531817
+        },
+        "random": {
+          "diff": 0.000835421888053467,
+          "t": 1.0,
+          "df": 18.0,
+          "p": 0.3305649312781843,
+          "ci95_derived": [
+            -0.0009197343694577777,
+            0.002590578145564712
+          ],
+          "p_holm7": 0.7707155222531817
+        }
+      },
+      "tau": {
+        "with_random": 0.4285714285714286,
+        "no_random": 0.2,
+        "ci95_no_random_fresh_rng": [
+          -0.2,
+          0.6
+        ],
+        "boot_frac_tau_ge_0.6": 0.077,
+        "boot_frac_tau_le_0": 0.15,
+        "band_no_random": "weak transfer"
+      },
+      "rule": "proceso tol*|m_best|; BBOB tol*max(m_best-f_opt,1e-8); tol=0.01",
+      "winner_set_changes_vs_ref": {
+        "process": {
+          "n_changed": 69,
+          "n_grew": 69,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {
+            "BATCH": 15,
+            "COLUMN": 25,
+            "FLASH": 5,
+            "HEN": 6,
+            "REACTOR": 12,
+            "STHE": 6
+          }
+        },
+        "bbob": {
+          "n_changed": 27,
+          "n_grew": 11,
+          "n_shrank": 16,
+          "n_other": 0,
+          "by_group": {
+            "f01": 3,
+            "f03": 1,
+            "f05": 8,
+            "f14": 5,
+            "f16": 3,
+            "f19": 2,
+            "f20": 1,
+            "f21": 1,
+            "f22": 3
+          }
+        }
+      },
+      "process_changed_instances": {
+        "BATCH_P10": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P20_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P20_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5": {
+          "ref": [
+            "GA"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "COL_EASY": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "COL_HARD_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "CSTR_N2": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v00": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v05": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N3_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N3_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N3_v07": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "FLASH_S2_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "FLASH_S3_v02": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "HEN_2H2C": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v01": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "HEN_2H2C_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v03": {
+          "ref": [
+            "PSO",
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead",
+            "random"
+          ]
+        },
+        "HEN_2H2C_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "HEN_2H2C_v07": {
+          "ref": [
+            "SA"
+          ],
+          "new": [
+            "PSO",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "STHE_CASE1_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE1_v03": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE1_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE2_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "STHE_CASE3_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        }
+      },
+      "criteria": {
+        "c1_pso_robust": true,
+        "c1_detail": {
+          "diff": 0.19764689501531604,
+          "p": 0.011258734734564657,
+          "p_holm7": 0.06755240840738794
+        },
+        "c2_band": "weak transfer",
+        "c3_transfer_conclusion_changed": false
+      }
+    },
+    "tol_1e-02_alt_bbob_1e-9": {
+      "share_process": {
+        "PSO": 0.23166376306620212,
+        "CMA-ES": 0.3157084785133566,
+        "DE": 0.319773519163763,
+        "SA": 0.028106852497096397,
+        "GA": 0.06702961672473866,
+        "NelderMead": 0.03684668989547038,
+        "random": 0.0008710801393728223
+      },
+      "share_bbob": {
+        "PSO": 0.028858024691358022,
+        "CMA-ES": 0.628858024691358,
+        "DE": 0.08194444444444444,
+        "SA": 0.03981481481481482,
+        "GA": 0.13703703703703704,
+        "NelderMead": 0.08348765432098765,
+        "random": 0.0
+      },
+      "n_tied_instances": {
+        "process": 69,
+        "bbob": 36
+      },
+      "welch_process_minus_bbob": {
+        "PSO": {
+          "diff": 0.19934442587951356,
+          "t": 2.8203107245607493,
+          "df": 20.205280175630467,
+          "p": 0.010502458888953696,
+          "ci95_derived": [
+            0.05200090230440285,
+            0.3466879494546243
+          ],
+          "p_holm7": 0.06301475333372218
+        },
+        "CMA-ES": {
+          "diff": -0.3241239673257218,
+          "t": -3.041059347823421,
+          "df": 40.29438418200366,
+          "p": 0.004132554778816415,
+          "ci95_derived": [
+            -0.5394863942688226,
+            -0.10876154038262095
+          ],
+          "p_holm7": 0.028927883451714907
+        },
+        "DE": {
+          "diff": 0.2526907546644389,
+          "t": 2.7004209491098647,
+          "df": 22.940315857763245,
+          "p": 0.012783825573501568,
+          "ci95_derived": [
+            0.05908911749535897,
+            0.4462923918335189
+          ],
+          "p_holm7": 0.06391912786750784
+        },
+        "SA": {
+          "diff": -0.010491506544138118,
+          "t": -0.37564246108405563,
+          "df": 39.988622599904204,
+          "p": 0.7091680917076614,
+          "ci95_derived": [
+            -0.0669396340390159,
+            0.04595662095073966
+          ],
+          "p_holm7": 0.8765971041797651
+        },
+        "GA": {
+          "diff": -0.0703842940685046,
+          "t": -1.3298588478650182,
+          "df": 33.87192249691767,
+          "p": 0.19245113083067614,
+          "ci95_derived": [
+            -0.17795813178718806,
+            0.03718954365017885
+          ],
+          "p_holm7": 0.7698045233227045
+        },
+        "NelderMead": {
+          "diff": -0.047870834493641504,
+          "t": -1.073671563684035,
+          "df": 27.80733068774831,
+          "p": 0.29219903472658837,
+          "ci95_derived": [
+            -0.13922985043964692,
+            0.0434881814523639
+          ],
+          "p_holm7": 0.8765971041797651
+        },
+        "random": {
+          "diff": 0.000835421888053467,
+          "t": 1.0,
+          "df": 18.0,
+          "p": 0.3305649312781843,
+          "ci95_derived": [
+            -0.0009197343694577777,
+            0.002590578145564712
+          ],
+          "p_holm7": 0.8765971041797651
+        }
+      },
+      "tau": {
+        "with_random": 0.4285714285714286,
+        "no_random": 0.2,
+        "ci95_no_random_fresh_rng": [
+          -0.2,
+          0.6
+        ],
+        "boot_frac_tau_ge_0.6": 0.0765,
+        "boot_frac_tau_le_0": 0.1465,
+        "band_no_random": "weak transfer"
+      },
+      "rule": "proceso tol*|m_best|; BBOB regla 1e-9 sin cambio; tol=0.01",
+      "winner_set_changes_vs_ref": {
+        "process": {
+          "n_changed": 69,
+          "n_grew": 69,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {
+            "BATCH": 15,
+            "COLUMN": 25,
+            "FLASH": 5,
+            "HEN": 6,
+            "REACTOR": 12,
+            "STHE": 6
+          }
+        },
+        "bbob": {
+          "n_changed": 0,
+          "n_grew": 0,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {}
+        }
+      },
+      "process_changed_instances": {
+        "BATCH_P10": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P20_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P20_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5": {
+          "ref": [
+            "GA"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "COL_EASY": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "COL_HARD_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "CSTR_N2": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v00": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v05": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N3_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N3_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N3_v07": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "FLASH_S2_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "FLASH_S3_v02": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "HEN_2H2C": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v01": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "HEN_2H2C_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v03": {
+          "ref": [
+            "PSO",
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead",
+            "random"
+          ]
+        },
+        "HEN_2H2C_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "HEN_2H2C_v07": {
+          "ref": [
+            "SA"
+          ],
+          "new": [
+            "PSO",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "STHE_CASE1_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE1_v03": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE1_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE2_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "STHE_CASE3_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        }
+      },
+      "criteria": {
+        "c1_pso_robust": true,
+        "c1_detail": {
+          "diff": 0.19934442587951356,
+          "p": 0.010502458888953696,
+          "p_holm7": 0.06301475333372218
+        },
+        "c2_band": "weak transfer",
+        "c3_transfer_conclusion_changed": false
+      }
+    },
+    "tol_1e-02_additional_coco_target": {
+      "share_process": {
+        "PSO": 0.23166376306620212,
+        "CMA-ES": 0.3157084785133566,
+        "DE": 0.319773519163763,
+        "SA": 0.028106852497096397,
+        "GA": 0.06702961672473866,
+        "NelderMead": 0.03684668989547038,
+        "random": 0.0008710801393728223
+      },
+      "share_bbob": {
+        "PSO": 0.02993827160493827,
+        "CMA-ES": 0.6259259259259259,
+        "DE": 0.08209876543209876,
+        "SA": 0.03981481481481482,
+        "GA": 0.13626543209876543,
+        "NelderMead": 0.08595679012345679,
+        "random": 0.0
+      },
+      "n_tied_instances": {
+        "process": 69,
+        "bbob": 43
+      },
+      "welch_process_minus_bbob": {
+        "PSO": {
+          "diff": 0.19826417896593335,
+          "t": 2.797897912725241,
+          "df": 20.401027987024424,
+          "p": 0.01097259105597601,
+          "ci95_derived": [
+            0.05063503397559252,
+            0.34589332395627415
+          ],
+          "p_holm7": 0.06583554633585606
+        },
+        "CMA-ES": {
+          "diff": -0.3211918685602896,
+          "t": -3.0153504200171017,
+          "df": 40.28158438719284,
+          "p": 0.0044288954426326315,
+          "ci95_derived": [
+            -0.5364277657993595,
+            -0.10595597132121976
+          ],
+          "p_holm7": 0.03100226809842842
+        },
+        "DE": {
+          "diff": 0.2525364336767846,
+          "t": 2.7002484981326034,
+          "df": 22.896172540738412,
+          "p": 0.012801516313266587,
+          "ci95_derived": [
+            0.059019973266013104,
+            0.44605289408755605
+          ],
+          "p_holm7": 0.06583554633585606
+        },
+        "SA": {
+          "diff": -0.010491506544138125,
+          "t": -0.3725575225227196,
+          "df": 39.83646756653574,
+          "p": 0.7114526467369859,
+          "ci95_derived": [
+            -0.06741382360363453,
+            0.04643081051535829
+          ],
+          "p_holm7": 0.8092744183135586
+        },
+        "GA": {
+          "diff": -0.069612689130233,
+          "t": -1.3289799717732178,
+          "df": 34.10020671757327,
+          "p": 0.19267888056329543,
+          "ci95_derived": [
+            -0.1760512337923949,
+            0.03682585553192892
+          ],
+          "p_holm7": 0.7707155222531817
+        },
+        "NelderMead": {
+          "diff": -0.05033997029611065,
+          "t": -1.1260983012067658,
+          "df": 27.78075906304578,
+          "p": 0.2697581394378529,
+          "ci95_derived": [
+            -0.1419424787903656,
+            0.041262538198144294
+          ],
+          "p_holm7": 0.8092744183135586
+        },
+        "random": {
+          "diff": 0.000835421888053467,
+          "t": 1.0,
+          "df": 18.0,
+          "p": 0.3305649312781843,
+          "ci95_derived": [
+            -0.0009197343694577777,
+            0.002590578145564712
+          ],
+          "p_holm7": 0.8092744183135586
+        }
+      },
+      "tau": {
+        "with_random": 0.4285714285714286,
+        "no_random": 0.2,
+        "ci95_no_random_fresh_rng": [
+          -0.2,
+          0.6
+        ],
+        "boot_frac_tau_ge_0.6": 0.077,
+        "boot_frac_tau_le_0": 0.147,
+        "band_no_random": "weak transfer"
+      },
+      "rule": "ADICIONAL (no criterio de la tarea): primaria + empate si m_j - f_opt <= 1e-8; tol=0.01",
+      "winner_set_changes_vs_ref": {
+        "process": {
+          "n_changed": 69,
+          "n_grew": 69,
+          "n_shrank": 0,
+          "n_other": 0,
+          "by_group": {
+            "BATCH": 15,
+            "COLUMN": 25,
+            "FLASH": 5,
+            "HEN": 6,
+            "REACTOR": 12,
+            "STHE": 6
+          }
+        },
+        "bbob": {
+          "n_changed": 19,
+          "n_grew": 11,
+          "n_shrank": 8,
+          "n_other": 0,
+          "by_group": {
+            "f03": 1,
+            "f05": 4,
+            "f14": 4,
+            "f16": 3,
+            "f19": 2,
+            "f20": 1,
+            "f21": 1,
+            "f22": 3
+          }
+        }
+      },
+      "process_changed_instances": {
+        "BATCH_P10": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P10_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P20_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P20_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "GA"
+          ]
+        },
+        "BATCH_P5": {
+          "ref": [
+            "GA"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "BATCH_P5_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "BATCH_P5_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "COL_EASY": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_EASY_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HARD": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "COL_HARD_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HARD_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v00": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "COL_HIGHPURITY_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE",
+            "GA"
+          ]
+        },
+        "CSTR_N2": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v00": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v01": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v04": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v05": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N2_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "NelderMead"
+          ]
+        },
+        "CSTR_N3_v02": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N3_v06": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "CSTR_N3_v07": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "FLASH_S2_v05": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v00": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "FLASH_S3_v02": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v03": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "CMA-ES",
+            "DE"
+          ]
+        },
+        "FLASH_S3_v06": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "HEN_2H2C": {
+          "ref": [
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v01": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "HEN_2H2C_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "HEN_2H2C_v03": {
+          "ref": [
+            "PSO",
+            "NelderMead"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA",
+            "NelderMead",
+            "random"
+          ]
+        },
+        "HEN_2H2C_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES",
+            "DE",
+            "SA",
+            "GA"
+          ]
+        },
+        "HEN_2H2C_v07": {
+          "ref": [
+            "SA"
+          ],
+          "new": [
+            "PSO",
+            "SA",
+            "NelderMead"
+          ]
+        },
+        "STHE_CASE1_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE1_v03": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE1_v05": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE2_v02": {
+          "ref": [
+            "DE"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        },
+        "STHE_CASE2_v07": {
+          "ref": [
+            "CMA-ES"
+          ],
+          "new": [
+            "PSO",
+            "CMA-ES"
+          ]
+        },
+        "STHE_CASE3_v04": {
+          "ref": [
+            "PSO"
+          ],
+          "new": [
+            "PSO",
+            "DE"
+          ]
+        }
+      },
+      "criteria": {
+        "c1_pso_robust": true,
+        "c1_detail": {
+          "diff": 0.19826417896593335,
+          "p": 0.01097259105597601,
+          "p_holm7": 0.06583554633585606
+        },
+        "c2_band": "weak transfer",
+        "c3_transfer_conclusion_changed": false
+      }
+    }
+  },
+  "verdicts": {
+    "tol_1e-03_primary": {
+      "c1_pso_robust": false,
+      "c1_detail": {
+        "diff": 0.1365694328413627,
+        "p": 0.07490400298855511,
+        "p_holm7": 0.37452001494277554
+      },
+      "c2_band": "weak transfer",
+      "c3_transfer_conclusion_changed": false
+    },
+    "tol_1e-03_alt_bbob_1e-9": {
+      "c1_pso_robust": false,
+      "c1_detail": {
+        "diff": 0.13749535876728863,
+        "p": 0.07256212103138132,
+        "p_holm7": 0.3628106051569066
+      },
+      "c2_band": "weak transfer",
+      "c3_transfer_conclusion_changed": false
+    },
+    "tol_1e-02_primary": {
+      "c1_pso_robust": true,
+      "c1_detail": {
+        "diff": 0.19764689501531604,
+        "p": 0.011258734734564657,
+        "p_holm7": 0.06755240840738794
+      },
+      "c2_band": "weak transfer",
+      "c3_transfer_conclusion_changed": false
+    },
+    "tol_1e-02_alt_bbob_1e-9": {
+      "c1_pso_robust": true,
+      "c1_detail": {
+        "diff": 0.19934442587951356,
+        "p": 0.010502458888953696,
+        "p_holm7": 0.06301475333372218
+      },
+      "c2_band": "weak transfer",
+      "c3_transfer_conclusion_changed": false
+    }
+  },
+  "verdicts_additional_reading": {
+    "tol_1e-03_additional_coco_target": {
+      "c1_pso_robust": false,
+      "c1_detail": {
+        "diff": 0.1373410377796343,
+        "p": 0.07298534935059707,
+        "p_holm7": 0.36492674675298536
+      },
+      "c2_band": "weak transfer",
+      "c3_transfer_conclusion_changed": false
+    },
+    "tol_1e-02_additional_coco_target": {
+      "c1_pso_robust": true,
+      "c1_detail": {
+        "diff": 0.19826417896593335,
+        "p": 0.01097259105597601,
+        "p_holm7": 0.06583554633585606
+      },
+      "c2_band": "weak transfer",
+      "c3_transfer_conclusion_changed": false
+    }
+  }
+}

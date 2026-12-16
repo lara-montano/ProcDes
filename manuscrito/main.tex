@@ -1,0 +1,1957 @@
+% =============================================================================
+% LA1 - ProcDes: 164 chemical process design instances whose black-box optimizer
+%       standings shift with variable scaling and bound handling
+%
+% Target: Swarm and Evolutionary Computation (Elsevier), citas autor-anio (elsarticle-harv).
+% Compilacion: pdflatex -> bibtex -> pdflatex x2
+% =============================================================================
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+% El porcentaje va pegado al numero en todo el texto, como en los \% escritos a mano.
+\DeclareSIUnit[number-unit-product={}]{\percent}{\%}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[table]{colortbl}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\graphicspath{{../figures/}}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.70}
+\journal{Swarm and Evolutionary Computation}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{ProcDes: 164 chemical process design instances whose black-box optimizer
+standings shift with variable scaling and bound handling}
+
+\author[uaqama]{Sergio Iv\'an Mart\'inez-Guido}
+\author[ugto]{Fernando Israel G\'omez-Castro}
+\author[uaqjur]{Carlos Eduardo Guzm\'an-Mart\'inez}
+\author[uaqame]{Oscar Daniel Lara-Monta\~no\corref{cor}}
+\ead{oscar.lara@uaq.mx}
+\cortext[cor]{Corresponding author.}
+
+\address[uaqama]{Facultad de Ingenier\'ia, Campus Amazcala, Universidad Aut\'onoma de
+Quer\'etaro, Carretera a Chichimequillas s/n km 1, El Marqu\'es, Quer\'etaro 76265, Mexico}
+\address[ugto]{Departamento de Ingenier\'ia Qu\'imica, Divisi\'on de Ciencias Naturales y
+Exactas, Campus Guanajuato, Universidad de Guanajuato, Noria Alta S/N, Col.\ Noria Alta,
+Guanajuato, Guanajuato 36050, Mexico}
+\address[uaqjur]{Facultad de Ingenier\'ia, Campus Juriquilla, Universidad Aut\'onoma de
+Quer\'etaro, Av.\ de las Ciencias esq.\ Blvd.\ Villas del Mes\'on s/n, Juriquilla,
+Quer\'etaro 76230, Mexico}
+\address[uaqame]{Facultad de Ingenier\'ia, Campus Amealco, Universidad Aut\'onoma de
+Quer\'etaro, Carretera Amealco-Temascalcingo km 1, Col. Centro, Amealco de Bonfil,
+Quer\'etaro 76850, Mexico}
+
+\begin{abstract}
+% Resumen: <=250 palabras (limite de SWEVO).
+To our knowledge, no study has measured whether optimizer standings from
+synthetic suites such as Black-Box Optimization Benchmarking (BBOB) hold in
+chemical process design. We introduce ProcDes, an open suite of 164 design
+instances (dimension 4 to 75) from 19 base cases in six unit-operation families.
+Seven optimizers ran with 30 seeds and 67 to 250 evaluations per variable on
+ProcDes and $1{,}080$ BBOB instances. With base cases and functions as units, no
+optimizer's win share differed significantly between the suites after the Holm
+correction, in any configuration tested with ties limited to equal medians. The
+confirmatory test, a larger process share for particle swarm optimization (PSO),
+gave $p=0.066$ (Holm-adjusted $0.328$). The covariance matrix adaptation
+evolution strategy (CMA-ES) won 62.9\% of BBOB and 49.4\% of the process
+instances. However, its process share rose to 61.6\% in unit-scaled coordinates,
+mostly on shell-and-tube exchangers, and to 64.6\% when PSO also reflected at
+the bounds. Its BBOB share varied by at most 1.25 points. On two heat-exchanger
+networks, PSO led because projection onto the bounds removes a fixed charge per
+exchanger. Differential evolution won more of the process suite than of BBOB,
+mostly in the flash and shell-and-tube families. The rank correlation of win
+shares between the suites ranged from $-0.07$ to $+0.20$. Landscape features
+placed the process instances inside the BBOB feature space but did not separate
+them by winner. BBOB, with equal-width boxes and mostly interior optima, leaves
+variable scaling and bound handling largely untested. Suite, baselines and code
+are released.
+\end{abstract}
+
+\begin{keyword}
+process design \sep black-box optimization \sep benchmarking \sep
+exploratory landscape analysis \sep instance space analysis \sep metaheuristics
+\end{keyword}
+
+\end{frontmatter}
+
+% =============================================================================
+\section{Introduction}\label{sec:intro}
+
+% Parrafo 1: la pregunta ya formulada por la comunidad PSE, sin responder.
+\citet{fraga2018} raised the question of how to choose the algorithm and the
+representation for optimization in process design. They applied two stochastic
+methods (a genetic algorithm and simulated annealing) to heat-exchanger network
+synthesis, each under two representations of the same formulation. Across seven
+literature case studies, no combination of method and representation won in all
+cases. They found ``nothing immediately obvious in the problem formulations''
+that would predict the best pairing, and they called for a multi-algorithm,
+multi-representation framework for process design. Such a framework needs to
+know which optimizer wins on which process design problem, and which measurable
+features of the problem explain the result. Comparisons on individual sets of
+applications address the first question at small scale \citep{vandeberg2022}.
+We found no study of the second.
+
+% Parrafo 2: donde vive la evidencia comparativa, y el llamado de la comunidad EC.
+On the first question, most comparative evidence on general-purpose
+metaheuristics comes from synthetic testbeds such as the Black-Box Optimization
+Benchmarking (BBOB) suite, on which 31 algorithms were compared
+\citep{hansen2009,hansen2010comp}. Real problems, process problems among them,
+have also been collected. The real-world constrained suite of the 2020
+competition of the IEEE Congress on Evolutionary Computation (CEC) includes 14
+chemical-process and process-synthesis problems among its 57, released with
+baseline results \citep{kumar2020}. That suite, however, was not built to test
+whether standings measured on synthetic functions hold on real problems.
+\citet{kononova2026} call for benchmark suites built from real problems, because
+the structure of suites such as BBOB may not reflect the problems practitioners
+solve.
+
+% Parrafo 3: el hueco, cuantificado.
+On the second question, the established tool is landscape analysis, which
+characterizes an optimization problem by numerical features computed from a
+sample of its decision space. We searched for it in the $120{,}134$ documents
+that Scopus indexes from six process engineering journals: \emph{Computers \&
+Chemical Engineering}, \emph{AIChE Journal}, \emph{Industrial \& Engineering
+Chemistry Research}, \emph{Chemical Engineering Science}, \emph{Journal of
+Process Control}, and \emph{Chemical Engineering Research and Design}. One
+document matched the query, and it uses solution landscape as a metaphor
+(searches of 26 and 27 July 2026). Section~S1 of the supplementary material
+gives the queries, dates and exported records, and the complementary searches in
+the optimization literature; sections numbered with S belong to that document.
+To our knowledge, the landscape and instance-space methods that are standard in
+optimization research \citep{mersmann2011,smithmiles2023,kerschke2019} have not
+been applied to chemical process design problems.
+
+% Contribuciones.
+This paper contributes an open suite of process design instances, a measurement
+of optimizer standings on that suite and on BBOB, and a characterization of its
+landscapes. The suite, ProcDes, contains 164 chemical process design instances
+across six unit-operation families. It has a uniform black-box interface, is
+released under permissive licenses and requires no commercial simulator
+(Section~\ref{sec:methods} and Figure~\ref{fig:overview}). The measurement runs
+seven optimizers on ProcDes and on $1{,}080$ BBOB instances under one protocol,
+at budgets of order $100d$ evaluations, with $d$ the number of decision
+variables (Section~\ref{sec:results-inversion}). It then tests how far the
+standings depend on the scaling of the variables and the rule applied at the
+bounds (Section~\ref{sec:results-sensitivity}). A separate analysis examines the
+fixed charge per exchanger of the heat-exchanger networks
+(Section~\ref{sec:results-hen}). The
+characterization locates the process instances relative to BBOB and tests
+whether landscape features identify the winning optimizer
+(Sections~\ref{sec:results-space} and~\ref{sec:results-mechanism}).
+Sections~\ref{sec:results-budget} and~\ref{sec:results-knobs} vary the budget,
+restarts, population size and constraints, and compare the implementation
+choices that alter the features of an instance.
+
+% =============================================================================
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Landscape and instance-space analysis}
+Exploratory landscape analysis (ELA) characterizes an optimization problem by
+numerical features computed from a sample of the decision space
+\citep{mersmann2011}. Instance-space analysis then projects those features to a
+low-dimensional map on which regions of algorithm strength and weakness can be
+identified \citep{smithmiles2023}. These tools underpin automated algorithm
+selection \citep{kerschke2019}. However, selectors built on landscape features
+generalize poorly: on problems from outside the training distribution, none
+outperformed the single best solver \citep{cenikj2025}. The closest precedent in
+an engineering domain is automotive crashworthiness, where ELA features placed
+20 expensive crash instances in classes distinct from BBOB and were used to
+identify cheap representative test functions \citep{long2024}. We follow the
+method of that work in another domain.
+
+\paragraph{Benchmarking with real problems}
+Real-problem suites exist. The CEC 2020 real-world constrained suite includes
+chemical process and process synthesis problems, heat-exchanger network design
+among them, all written as closed-form algebraic programs \citep{kumar2020}.
+EXPObench collects expensive real-life problems for surrogate-based optimizers
+\citep{bliek2023}. In chemistry, Olympus \citep{hase2021} and Summit
+\citep{felton2021} benchmark optimizers for experiment planning and reaction
+optimization on emulated or virtual experiments, without flowsheet or equipment
+design instances. These suites supply problems and baselines, but they were not
+built to test whether synthetic rankings transfer.
+
+Whether rankings transfer has been studied across benchmark sets. In a study of
+73 algorithms, the ranking depended on the set, and almost all leaders on the
+synthetic CEC 2020 suite performed moderately or poorly on older sets, including
+the real-world problems of CEC 2011 \citep{piotrowski2023}. In feature space,
+artificial constrained multi-objective suites failed to represent some
+characteristics of real-world problems \citep{vodopija2022}, and
+algorithm-selection models trained on the BBOB and CEC suites often failed to
+transfer to robotics-trajectory and unmanned-aerial-vehicle path-planning
+problems \citep{cenikj2026}. Chemical process design is the gap we address:
+whether rankings measured on a synthetic suite transfer to it, and where its
+problems lie in a feature space shared with such a suite.
+
+\paragraph{Optimizer comparisons within process engineering}
+Within the domain, \citet{vandeberg2022} benchmarked derivative-free methods,
+with finite differences as a reference, on five chemical engineering
+applications, from flowsheet optimization to controller tuning. Their comparison
+accounted for constraint satisfaction, uncertainty and evaluation cost, and they
+proposed a trust-region method. They ask which method performs best on a set of
+applications. We ask instead whether the ordering measured on synthetic suites
+holds in the domain, and which measurable features of a problem accompany the
+answer. For that we add problem features, a synthetic suite run under the same
+protocol and a released instance collection.
+
+Other in-domain comparisons follow a similar pattern. \citet{kim2023} compared
+twelve derivative-free algorithms on benchmark problems and on a steam methane
+reforming process, and \citet{mueller2022} compared multi-objective optimizers on
+chemistry-inspired test problems for automated reaction optimization.
+\citet{laramontano2021} compared seven metaheuristics on 16 shell-and-tube heat
+exchanger design problems, on which differential evolution and grey wolf
+optimization performed best. Surrogate-based methods have been assessed on test
+functions and two reactor case studies \citep{neufang2025}, and fixed-sample
+against adaptive-sampling surrogate strategies on simulation models of
+extractive distillation and adsorption \citep{ravutla2025}.
+\citet{lee2026gdpdfo} compared surrogate and direct-search methods with
+logic-based and mixed-integer solvers for the choice of configuration in
+generalized disjunctive programs, on nine process models, a simulated
+pharmaceutical flowsheet and a catalytic distillation column. They relate the
+advantage of surrogate search to whether the good configurations form one region
+or lie in separate basins. These studies establish that the choice of method
+affects performance in this domain. However, none of them computes ELA features,
+and none measures whether an ordering obtained on synthetic functions holds
+across a collection of process design instances.
+
+\paragraph{Hidden constraints}
+Simulation-based objectives fail at points where the simulator does not
+converge. The constraint taxonomy of \citet{ledigabel2024} formalizes this as a
+hidden constraint and separates it from known, relaxable constraints such as a
+violated product specification. In chemical engineering, the standard test case
+is the styrene production simulator of \citet{audet2008}, whose simulation often
+fails to return a value even when all constraints are met \citep{audet2022}.
+Hidden constraints have been handled in the optimization of a liquefied natural
+gas process \citep{na2017} and, via surrogate models of the feasibility region,
+in jet-engine architecture design \citep{bussemaker2025}. In controller tuning,
+where they are called crash constraints, they have been handled via local
+Bayesian optimization \citep{vonrohr2024}. All three applications treat failure
+as binary. The
+evaluation interface of our suite instead records for every evaluation whether a
+failure is a hidden constraint or a relaxable one. It also adds a level for
+results returned with the analogue of a simulator warning
+(Section~\ref{sec:methods-contract}).
+
+\paragraph{Bound handling and variable scaling}
+How an optimizer treats a box constraint is a known source of performance
+differences on synthetic problems. For particle swarm optimization (PSO),
+\citet{helwig2013} compared a wide range of bound handling techniques and found
+that the choice can have a major impact on performance. For the covariance
+matrix adaptation evolution strategy (CMA-ES), \citet{biedrzycki2020} compared
+22 bound constraint handling methods, motivated by the absence of a clear
+guideline for choosing among them. On scaling, the CMA-ES tutorial of
+\citet{hansen2016tutorial} advises scaling the variables when their search
+intervals differ by several orders of magnitude.
+
+Synthetic suites differ in how they treat the box. BBOB places most optima in
+$[-4,4]^d$, inside its box $[-5,5]^d$, and does not enforce the box. The
+SBOX-COST suite draws most optima uniformly over the whole box and assigns an
+infinite value to points outside it. On that suite, \citet{vermetten2023}
+compared six bound handling strategies for CMA-ES and reported differences
+between variants that cannot be observed on BBOB, whereas \citet{mitran2023}
+studied ten strategies for differential evolution and found a negligible effect
+on most of its functions. \citet{kononova2024} argue that results are not
+reproducible unless the treatment of points outside the domain is specified as a
+component of the algorithm. All of these studies use synthetic functions in
+boxes of equal width. Section~\ref{sec:results-sensitivity} measures how bound
+handling and scaling affect optimizer standings on design problems whose boxes
+have unequal widths and whose best-known designs often lie on the bounds.
+
+\paragraph{Process-modeling platforms}
+Open frameworks such as IDAES \citep{lee2021}, Pyosyn \citep{chen2021} and
+BioSTEAM \citep{cortespena2020}, and the PC-Gym control benchmark
+\citep{bloor2026}, provide infrastructure for building and simulating process
+models. The artifact we release is a curated collection of design instances with
+baselines. In form, it is closer to the algorithm-testing suites of other
+engineering domains, such as AnalogGym in analog circuit design \citep{li2024}.
+
+% =============================================================================
+
+\section{The instance suite and experimental protocol}\label{sec:methods}
+Figure~\ref{fig:overview} summarizes the suite, the evaluation contract and the
+comparison protocol described in this section.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_overview.pdf}
+\caption{Overview of the suite and the protocol. Six unit-operation families
+give 19 base cases and 164 instances, and each evaluation returns one of four
+statuses (Sections~\ref{sec:methods-contract}--\ref{sec:methods-variants}).
+Seven optimizers run on every instance and on $1{,}080$ BBOB instances
+(Section~\ref{sec:methods-baselines}), and the protocol is repeated with PSO
+reflecting at the bounds and CMA-ES in unit-scaled coordinates
+(Section~\ref{sec:results-sensitivity}).}
+\label{fig:overview}
+\end{figure}
+
+
+\subsection{Uniform instance contract}\label{sec:methods-contract}
+Every instance exposes bounds, variable types, a black-box \texttt{evaluate}
+mapping, and a four-level status for each evaluation. A \emph{clean} point has
+an objective and meets every specification. A \emph{hidden-constraint} point
+has no objective because the model or its internal solver returns no value;
+examples are a reactor without a single stable steady state and a reflux ratio
+at or below the Underwood minimum in a column. A \emph{flagged} point has an objective
+but violates a secondary operating window, the analogue of a simulator warning;
+only the shell-and-tube family uses this level, for its tube-velocity window and
+length-to-diameter limit. A \emph{specification-violating} point has an
+objective but misses a design specification, such as a product purity, a
+conversion or a minimum approach temperature. During optimization, flagged and
+specification-violating points are penalized, and hidden-constraint points
+receive the barrier value of Eq.~\eqref{eq:penalized}.
+Section~\ref{sec:results-space} reports the prevalence of the four outcomes
+across the suite.
+
+\subsection{Six unit-operation families}\label{sec:methods-families}
+The suite covers six unit operations, chosen to span different dimensions,
+hidden-constraint rates and physical mechanisms. Table~\ref{tab:families}
+summarizes them, and Sections~S6 and~S7 give the details of each evaluator.
+
+HEN is stagewise heat-exchanger network synthesis on the superstructure of
+\citet{yee1990}: the decision vector assigns heat loads to exchanger matches and
+the objective is total annualized cost. Its cases are named by their numbers of
+hot and cold streams. The 2H2C case is Example 1 of \citet{yee1990}, with their
+stream and utility data. The 3H3C and 5H5C cases were constructed by the
+authors, and 3H3C takes its utility prices from Example 3 of \citet{bjork2002}.
+With $d \in \{8, 27, 75\}$, HEN spans the widest dimensional range in the suite.
+
+STHE is shell-and-tube exchanger design by the Bell-Delaware method in the
+compact formulation of \citet{serna2005}, with $d = 12$. Three of its four cases
+(methanol/seawater, kerosene/crude oil, distilled/raw water) take their
+specifications and thermophysical properties from \citet{caputo2008}, as adopted
+by \citet{laramontano2021}. The fourth, a glycerol/cooling-water service,
+extends the family into a high-viscosity regime. The shell-side correlations
+follow Taborek's curve fits as compiled by \citet{kakac2012} and
+\citet{serth2014}. In two bands of the Reynolds number we depart from the
+printed coefficients, which break the continuity of the curves at the band
+edges by factors of $3.0$ to $6.2$ (Section~S7).
+
+COLUMN is short-cut distillation of a binary mixture by the
+Fenske-Underwood-Gilliland correlations
+\citep{fenske1932,underwood1948,gilliland1940}, with the fit of
+\citet{molokanov1971} to the Gilliland chart and $d = 4$. The feed quality is a
+decision variable, and moving the saturated-liquid feed to another condition
+requires a separate exchanger and utility. COLUMN has the largest
+hidden-constraint rate of the suite, because the specified reflux ratio
+frequently falls below the Underwood minimum, where no design exists to cost.
+
+REACTOR is a train of non-isothermal exothermic continuous stirred-tank reactors
+(CSTRs) with the kinetic and thermal parameters of \citet{seborg2011}, with $d
+\in \{4, 6, 10\}$. The evaluator finds every steady state of each reactor and
+classifies its open-loop stability (Section~S6). A design can be costed only if
+every reactor has a single steady state and that state is stable; otherwise the
+evaluator returns no objective. The reason is operational: a reactor with three
+steady states can ignite or extinguish, and a reactor does not operate at an
+unstable state. This rule is the hidden constraint of the family, and the
+paired encoding of Section~\ref{sec:methods-encodings} replaces it by costing the
+coldest stable state.
+
+FLASH is an isothermal flash cascade with Rachford-Rice equilibrium
+\citep{rachford1952} on a ternary alkane feed, with Antoine coefficients and
+their stated validity ranges taken from \citet{nistwebbook}, and $d \in \{4, 6,
+8\}$. The liquid of each stage feeds the next one, and each stage pays for the
+utility that its energy balance requires and for vapor recompression when it
+operates below atmospheric pressure. Its temperature bounds are the bubble and
+dew points at the extreme admissible pressures, intersected with the validity
+range of the Antoine correlations. FLASH therefore has no hidden constraint
+(Section~\ref{sec:results-space}).
+
+BATCH is discretized optimal control of a batch reactor temperature profile for
+consecutive first-order reactions $A\to B\to C$, with $d \in \{5, 10, 20\}$. Its
+illustrative kinetics give the second reaction the larger activation energy, so
+heating destroys the intermediate faster than it forms it and the optimal
+profile is not trivial. The three sizes discretize one physical model, which
+separates dimension from physical complexity. The yield target is
+\SI{85}{\percent} of the best yield over a fixed 256-point Sobol sample, which
+keeps the constraint equally tight at every discretization level.
+
+Values without a citation above, among them the batch kinetics, the utility
+prices and the cost coefficients of the networks, were chosen for this suite.
+Section~S7 lists them all, and users of the benchmark can change any of them
+without contradicting a source. The five discrete selectors of STHE are relaxed
+to continuous values and decoded inside the model, which makes STHE a
+mixed-integer problem posed to the optimizers as a continuous one, with
+plateaus by construction.
+
+\begin{table}[tbp]
+\centering
+\caption{The six families: dimension $d$, base cases, instances, decision
+variables and penalized specifications. Cases are base cases and Inst.\ the
+instances of the suite. The hidden constraint is the condition under which the
+evaluator returns no objective.}
+\label{tab:families}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.08\textwidth}rr>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\toprule
+Family & $d$ & Cases & Inst. & Decision variables & Penalized specifications & Hidden constraint \\
+\midrule
+HEN & 8, 27, 75 & 3 & 27 & Heat load of each match in each stage, as a fraction of the largest load the match admits & Minimum approach temperature & None \\
+STHE & 12 & 4 & 31 & Seven continuous geometric quantities and five discrete selectors & Duty, tube- and shell-side pressure drops; tube velocity and length-to-diameter ratio (flagged) & None \\
+COLUMN & 4 & 3 & 25 & Reflux ratio, distillate and bottoms mole fractions, feed quality & Purity, recovery & Reflux at or below the Underwood minimum \\
+REACTOR & 4, 6, 10 & 3 & 27 & Volume and coolant temperature of each reactor & Conversion, temperature ceiling, minimum damping & No single stable steady state \\
+FLASH & 4, 6, 8 & 3 & 27 & Temperature and pressure of each stage & Recovery & None \\
+BATCH & 5, 10, 20 & 3 & 27 & Temperature of each interval & Yield target & None \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Objectives are costs, on bases that differ between families (Section~S7). No
+result depends on a common basis, because optimizers are compared within each
+instance or through gaps relative to the best-known value of that instance, and
+each penalty weight is scaled to its instance (below).
+
+HEN charges each exchanger a fixed annual cost and a cost linear in its area,
+plus utilities. An exchanger is charged when its load exceeds $10^{-6}$ in the
+load units of the case, and any larger load pays the whole fixed charge. A match
+therefore leaves the cost only when its coordinate is exactly zero, and a
+utility exchanger only when a coordinate at exactly one leaves the stream
+without residual duty. Section~\ref{sec:results-hen} examines the effect of this
+fixed charge.
+
+The optimizers minimize the penalized objective
+\begin{equation}
+F(\mathbf{x}) =
+\begin{cases}
+f(\mathbf{x}) + \lambda \sum_{j} v_j(\mathbf{x}) & \text{if the evaluator returns an objective,}\\
+B & \text{otherwise,}
+\end{cases}
+\label{eq:penalized}
+\end{equation}
+where $f$ is the cost and $v_j \ge 0$ is the violation of specification $j$: its
+shortfall or excess divided by a reference value of that specification, such as
+its target or its limit. The barrier value $B=10^{12}$ is discussed in
+Section~\ref{sec:methods-baselines}. The weight is $\lambda = 10\,c_{\mathrm{s}}$,
+ten times the cost scale $c_{\mathrm{s}}$ of the instance, so that the penalty has
+comparable severity across families whose costs differ by orders of magnitude.
+The cost scale is the median unpenalized objective over a fixed Sobol sample
+(seed 99) of 256 points, or 128 in BATCH. In HEN, where that sample contains no
+feasible point, the scale is the cost of meeting every demand with utilities
+alone (Section~S2). The STHE instances are therefore a rescaled version of the
+cases of \citet{laramontano2021}, with their case data and our penalty weight
+and coefficient choices. Section~\ref{sec:results-knobs} sweeps the weight over
+four orders of magnitude.
+
+The stagewise superstructure admits the mixed-integer linear program (MILP) of
+\citet{yee1990}, which can be solved to global optimality. The suite instead
+poses the network as a continuous vector of heat loads for derivative-free
+optimizers, as earlier applications of particle swarm optimization
+\citep{silva2010} and of genetic algorithms with differential evolution
+\citep{aguitoni2018} to stagewise superstructures did. The MILP, solved with
+HiGHS \citep{huangfuhall2018}, checks the physics kernel of the family: in the
+quantity it minimizes, utility plus fixed cost, no design can fall below its
+optimum. We compare against it $4{,}096$ Sobol designs of the repair encoding of
+Section~\ref{sec:methods-encodings}, all of them feasible, and the best-known
+designs (Section~S10).
+
+The other five families pass analogous checks against anchors external to the
+code of the evaluator. Examples are the closed-form solution of the batch
+kinetics, the optimal-reflux heuristic of conceptual design
+\citep{douglas1988} for the column, and the second law for the exchanger
+rating. Section~S11 gives every anchor with its pass criterion and outcome.
+These checks say little about the cost model, and Section~S9 therefore
+tabulates the best-known design of every base case for inspection.
+
+\subsection{Modeling-decision pairs}\label{sec:methods-encodings}
+For three families we also implemented a second encoding of the same physics.
+These pairs serve as a controlled experiment and are kept outside the suite: the
+164 instances, and every statistic reported against BBOB, use the first
+encoding. The released software includes both encodings, and the paper fixes
+one so that the comparison varies one axis at a time. \citet{fraga2018} showed on
+heat-exchanger networks that the choice of representation can change which
+metaheuristic wins, and the pairs make that effect measurable in feature space.
+
+Each pair keeps the case, the dimension and the bounds fixed and varies how the
+problem is written down. For HEN, the suite uses sequential heat loads with
+penalty, which we call the penalty encoding. Its pair is a
+Yee-Grossmann-consistent encoding in which a bisection repair rescales the load
+vector until the minimum approach temperature is met, making every point
+feasible by construction; we call it the repair encoding. For BATCH, it is
+zero-order hold against first-order hold. In the first, the decision vector
+gives the constant temperature of each interval; in the second, it gives the
+nodes of a piecewise-linear profile without steps between intervals. For
+REACTOR, it is
+the rule for multiplicity. The suite rejects a reactor with more than one steady
+state, whereas the paired encoding operates such a reactor at its coldest stable
+state, under unchanged specifications and penalty weight.
+
+FLASH lacks such a pair. The candidate pair was two policies for temperatures
+outside the Antoine validity range, and with bounds derived from that range the
+two policies coincide. FLASH is therefore absent from the comparison of
+implementation choices in Section~\ref{sec:results-knobs}.
+
+\subsection{Parametric variants}\label{sec:methods-variants}
+The 19 base cases are expanded to 164 instances by perturbing operating
+conditions (not design variables), and Section~S15 lists the parameters of every
+instance. To test whether variants disperse or cluster
+around their base case, we required the median distance between variants of one
+base case, divided by the median distance between distinct base cases, to exceed
+$0.25$. Distances are taken in the feature space of
+Section~\ref{sec:methods-features}, and Section~\ref{sec:results-checks}
+reports the outcome.
+
+Seven of the 152 candidate variants were discarded. Three were degenerate: on a
+256-point sample their objective was constant or had fewer than 20 evaluable
+points. Four more had a specification that no design in the box can meet. In
+three shell-and-tube variants the required duty reaches the largest duty that
+the second law allows between the two streams. In one distillation variant the
+minimum reflux at the target purity exceeds the largest reflux in the box. On
+such an instance the lowest objective belongs to the design that violates the
+specification least, and a comparison of optimizers there would measure
+something else. For each of the 164 instances the release includes a witness
+design that meets every specification.
+
+\subsection{Feature selection}\label{sec:methods-features}
+Cheap ELA features are computed with \texttt{pflacco} \citep{prager2024} on
+viable points only, those at which the evaluator returns an objective. The
+sample of an instance is a Sobol sequence of $40d$ points rounded up to the next
+power of two (floor 128, giving 256 to $4{,}096$ points across the dimensions
+used). Each instance is represented by the average of its features over three
+seeds. The sampling protocol is identical across instances, because ELA features
+are strongly sensitive to the sampling strategy \citep{renau2020}.
+
+Three filters, set on the seven STHE and HEN base cases without optimizer
+results, reduce 46 raw features to 21. Identifiability gates whether a block of
+features derived from a fitted model is computed at all: the sample must have
+$n\ge 10p$ points for the $p$ parameters of the model. Computability and
+stability then keep the features that are present in $\ge 80\%$ of instances and
+whose coefficient of variation across seeds, the standard deviation divided by
+the mean, is $\le 0.20$, which leaves 26 of the 46. Finally, invariance to an
+affine rescaling of the objective removes five more. This third filter follows
+from the penalty-weight sweep on those base cases, in which the four features
+that shift most all depend on the scale of the objective
+(Section~\ref{sec:results-knobs}). All 21 are finite on every instance of the
+combined process and BBOB matrix, and they form the feature space used in all
+results.
+
+\subsection{Optimizers}\label{sec:methods-baselines}
+Seven optimizers are run at an identical budget of $100d$ evaluations clipped to
+$[1000,5000]$, which gives 67 to 250 evaluations per variable across the
+dimensions used, with 30 seeds each. The seven are random search, differential
+evolution (DE) \citep{stornprice1997}, CMA-ES \citep{hansenostermeier2001},
+Nelder-Mead \citep{neldermead1965}, PSO \citep{kennedy1995}, simulated annealing (SA) in its
+generalized form \citep{tsallisstariolo1996}, and a real-coded genetic algorithm
+(GA) with simulated binary crossover and polynomial mutation
+\citep{debagrawal1995,debdeb2014}. Random search is the reference, and each of
+the other six methods represents one class of derivative-free search:
+differential evolution, evolution strategies, simplex direct search, swarm
+methods, annealing and genetic algorithms. DE and PSO are widely used to solve
+engineering problems \citep{laramontano2021}. SA and GA are also the two methods of the small-scale
+precedent of \citet{fraga2018} on heat-exchanger networks
+(Section~\ref{sec:intro}). The set contains no adaptive DE variant such as
+L-SHADE \citep{tanabe2014} or jSO \citep{brest2017}, and no Bayesian
+optimization. The standard budgets of Bayesian optimization are one to two
+orders of magnitude smaller than $100d$, and running it at this scale requires
+scalable variants whose configuration is a separate research choice
+\citep{neufang2025}.
+
+Table~\ref{tab:optimizers} gives the implementation, population and bound rule of
+each method. Implementations are those of SciPy \citep{virtanen2020} for DE,
+Nelder-Mead and SA, \texttt{pycma} \citep{pycma2026} for CMA-ES, and pymoo
+\citep{blank2020} for GA. Nelder-Mead is restarted from uniform random points until the
+budget is exhausted. SA is SciPy's dual annealing with the local-search phase
+disabled, because that phase estimates gradients by finite differences and these
+fail at the barrier value. GA runs at population $20$, like PSO. DE runs with
+SciPy's default \texttt{best1bin} strategy (mutation factor dithered in
+$[0.5,1)$, crossover rate $0.7$), Sobol initialization and no polishing. Its
+nominal population is $\max(2,\lfloor 20/d\rfloor)\cdot d$, but SciPy rounds a
+Sobol initial population up to a power of two, so the population actually used
+is 16 to 256 individuals across the dimensions used.
+
+\begin{table}[tbp]
+\centering
+\caption{The seven optimizers in the main configuration. The bound rule is what
+each library does with a candidate outside the box; in addition, the
+evaluation wrapper projects every candidate onto the box before evaluating it.}
+\label{tab:optimizers}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+Optimizer & Library & Population & Bound rule \\
+\midrule
+Random search & Own code & -- & Uniform samples inside the box \\
+DE (\texttt{best1bin}) & SciPy 1.10.1 & 16 to 256 & Components outside the box are redrawn uniformly inside it \\
+CMA-ES & \texttt{pycma} 4.4.4 & $4+\lfloor 3\ln d\rfloor$ & Default smooth transformation into the box (\texttt{BoundTransform}) \\
+Nelder-Mead & SciPy 1.10.1 & $d+1$ vertices & None; the wrapper projects \\
+PSO & Own code & 20 & Projection onto the box, velocity unchanged \\
+SA (dual annealing) & SciPy 1.10.1 & One point & Steps outside the box are folded back into it \\
+GA (SBX and polynomial mutation) & pymoo 0.6.2 & 20 & Offspring clamped to the bounds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CMA-ES starts at the box center with a single initial step size, one quarter of
+the median box width, in the original units of the variables. It runs without
+restarts until its default termination criteria or the budget stop it (restart
+variants are examined in Section~\ref{sec:results-budget}). Box widths differ
+between variables in STHE, COLUMN, FLASH and REACTOR, by more than an order of
+magnitude in the first three, but are equal in HEN, BATCH and every BBOB
+function. This single step, which we call the isotropic step, is therefore
+better scaled for the synthetic suite than for those four families. The mismatch
+is absent from HEN, the family where CMA-ES trails the best method
+most. Section~\ref{sec:results-sensitivity} measures its effect with two reruns,
+one with an initial step of one quarter of each variable's width and one in
+coordinates rescaled to the unit interval.
+
+PSO is implemented directly, with 20 particles, a global-best topology, zero
+initial velocities, no velocity clamping, and the constriction parameters
+$w=0.729$ and $c_1=c_2=1.494$ of \citet{clerc2002}. These are the standard
+published parameters and were not tuned on this suite. After each step, particle
+positions are projected onto the box, a rule of our implementation. Projection
+leaves the velocity unchanged, and a particle that crosses a bound stays on it
+until its velocity turns back. Section~\ref{sec:results-sensitivity} compares
+projection with reflection at the bounds.
+
+At evaluation, every optimizer is treated alike. The evaluation wrapper projects
+every candidate point onto the box, which affects mainly Nelder-Mead, the one
+method run without bounds. Points with no objective return the fixed
+extreme-barrier value $B=10^{12}$ of Eq.~\eqref{eq:penalized}, a finite stand-in
+for the $+\infty$ extreme barrier that \citet{bussemaker2025} describe for
+ranking-based evolutionary algorithms.
+
+The stopping rules of DE, SA and Nelder-Mead are relaxed so that the budget
+normally ends each run before a default convergence test does (Nelder-Mead
+restarts once its simplex reaches tolerances of $10^{-8}$); all other settings
+are library defaults. We call these settings the main configuration, and the
+runs made with it the main runs. No method was tuned on either suite: each keeps
+one published or default setting on every instance of the two suites. Tuning on
+one suite would favor the tuned methods there and confound the
+comparison between suites. Optimizer runs and landscape features used Python
+3.11.9, NumPy 1.24.4, scikit-learn 1.2.2, \texttt{pflacco} 1.2.2 and the
+libraries of Table~\ref{tab:optimizers}. The BBOB functions were evaluated
+through IOHexperimenter 0.3.22 \citep{denobel2024}, and the
+\texttt{bbob-constrained} functions through \texttt{coco-experiment} 2.8.2.
+
+\subsection{Comparison suites and robustness experiments}\label{sec:methods-suites}
+The same protocol is applied to the BBOB comparison set \citep{hansen2009}. That
+set is the 24 noiseless BBOB functions in the nine dimensions spanned by the
+suite ($d \in \{4,5,6,8,10,12,20,27,75\}$), with instance transformations 1 to 5
+of each function, which gives $1{,}080$ synthetic instances. Five instances per
+function are used because instances of one BBOB function are not interchangeable
+in practice \citep{long2022}, particularly when the problems are treated as
+box-constrained, as they are here. With a single instance per function, the
+family-to-function mapping of Section~\ref{sec:results-space} would change its
+pair of neighbor functions for three of the six families.
+
+The protocol also includes a restart and budget sweep, a population-size grid
+and a constrained synthetic control. In the sweep, two restart variants of
+CMA-ES, with increasing population (IPOP) \citep{augerhansen2005} and with two
+population regimes (BIPOP) \citep{hansen2009bipop}, run with up to nine restarts
+and population doubling. They run against PSO and plain CMA-ES on the 19 base
+cases, at budget levels $\{1\times, 4\times, 16\times\}$ of the standard budget,
+which reaches $80{,}000$ evaluations at $16\times$ in the largest dimension.
+Every run of a restart variant, the first one included, starts at a fresh
+uniform point, whereas plain CMA-ES starts at the box center. The variants can
+thus differ from plain CMA-ES before any restart occurs. A restart begins only
+when a
+run meets one of its termination criteria before the budget is spent, and we
+therefore recorded how many runs each restart variant started.
+
+The population grid runs PSO and GA at $\{10,20,40,80\}$ and DE at target
+populations $\{20,40,80\}$, at the standard budget. In the constrained control,
+the same seven optimizers, seeds and budget run on the \texttt{bbob-constrained}
+suite \citep{dufosse2022} of the Comparing Continuous Optimizers (COCO) platform
+\citep{hansen2021coco}. The 810 instances combine 54 functions, instance
+transformations 1 to 5, and dimensions 5, 10 and 20, those that
+\texttt{bbob-constrained} shares with ProcDes. Constraint violations are
+penalized proportionally there, as are specification violations in the process
+families.
+
+\subsection{Scores and inference}\label{sec:methods-inference}
+Each optimizer $o$ receives one score per instance $i$: the median $m_{oi}$, over
+the 30 seeds (0 to 29), of the best objective value it found within the budget.
+With $m_i=\min_o m_{oi}$ the lowest median, the optimizers in the set
+\begin{equation}
+T_i=\bigl\{\,o : m_{oi}-m_i \le 10^{-9}\max(1,|m_i|)\,\bigr\}
+\label{eq:ties}
+\end{equation}
+win the instance. We call this the main tie rule. When $T_i$ holds $k>1$
+optimizers the instance is tied, each of them receives the fractional credit
+$1/k$, and counts labeled as untied exclude the instance. The win share of
+optimizer $o$ on a set $\mathcal{I}$ of instances is then
+\begin{equation}
+s_o(\mathcal{I}) = \frac{1}{|\mathcal{I}|}\sum_{i\in\mathcal{I}}
+\frac{\mathbf{1}[\,o\in T_i\,]}{|T_i|},
+\label{eq:share}
+\end{equation}
+taken over a whole suite or over the instances of one cluster (below).
+
+The relative gap of a run is
+\begin{equation}
+g = \frac{f-f^{\ast}}{|f^{\ast}|},
+\label{eq:gap}
+\end{equation}
+where $f$ is the best value found in that run and $f^{\ast}$ is the lowest value
+recorded on that instance, at the same budget, by any optimizer and seed. The main comparison
+takes $f^{\ast}$ from the main runs. The population grid pools its runs with the
+main runs, and the budget sweep sets $f^{\ast}$ separately at each budget level
+and adds the main runs only at the standard budget. Figure~\ref{fig:inversion}c
+and the budget figure of Section~\ref{sec:results-budget} report medians of this
+gap. In contrast, the encoding control of Section~\ref{sec:results-mechanism}
+reports the gap of each optimizer's median to the lowest median, where the best
+optimizer scores $0$.
+
+Process instances are grouped in 19 clusters (one per base case, since variants
+are partially redundant, Section~\ref{sec:results-checks}) and synthetic
+instances in 24 clusters (one per function). Treating the variants of one base
+case as independent observations would inflate the apparent sample size. Each
+cluster therefore contributes one number per optimizer, its win share $s_o$ over
+the instances of that cluster (Eq.~\eqref{eq:share}).
+
+Suite contrasts compare the average of those per-cluster fractions between the
+two suites with a Welch $t$ test, which allows the two groups to have different
+variances. We checked this choice on simulated data with the real cluster
+structure and no true difference between the suites. On such data a valid
+procedure declares a difference at $\alpha=0.05$ in about 5\% of the repetitions
+(Section~\ref{sec:results-checks} and Section~S12). A studentized permutation
+test with $10^4$ permutations serves as verification. It reshuffles the suite
+labels among clusters and divides each reshuffled difference by its standard
+error, which makes clusters of unequal size comparable and avoids the normal
+approximation behind the $t$ test. Base cases within one family may be
+correlated, whereas the simulated null draws clusters independently, so we also
+regroup the inference with whole families as units (Section~S12.1).
+
+Two contrasts are confirmatory. One is the suite shift of PSO, that is, the
+difference between its per-cluster win fraction on the process suite and on
+BBOB. The other is the persistence of PSO's advantage over CMA-ES under restarts
+and larger budgets, tested in the sweep described above. A 10-seed pilot, whose
+seeds are the first ten of the runs reported here, singled out the suite shift
+among the seven optimizers. These runs are not an independent replication of
+that pilot, and we therefore also apply a Holm correction for the seven
+per-optimizer tests. The remaining per-optimizer contrasts are exploratory.
+
+Signed-rank tests, which compare two methods or two configurations case by case
+across the base cases, are reported with the matched-pairs rank-biserial
+correlation $r$ as the effect size. It ranges from $-1$ to $1$ and is positive
+when the ranks favor PSO over CMA-ES, or the unit-scaled runs over the main
+runs. Kendall's $\tau$ between the two win-share vectors, without random search,
+is interpreted in three bands. We call $\tau\le0$ inversion and $0<\tau<0.6$
+weak transfer, which is insufficient to select an optimizer. We call
+$\tau\ge0.6$ partial transfer if its interval excludes zero.
+
+\subsection{Exploratory analyses}\label{sec:methods-exploratory}
+The other analyses are exploratory and measure how far the results depend on the
+analysis and on the implementations. Table~\ref{tab:analyses} lists those with a
+decision criterion, together with the confirmatory contrasts and the checks of
+the protocol, and gives each outcome. A decision criterion is a numerical
+condition, written in the header of the driver script, that fixes how the
+outcome of an analysis is interpreted.
+
+A first group modifies the analysis alone. To test the tie rule, we take the
+relative excess of each median over the lowest, $r_{oi}=(m_{oi}-m_i)/D_i$, with
+$D_i=|m_i|$ on the process suite and $D_i=\max(m_i-f_i^{\mathrm{opt}},10^{-8})$
+on BBOB, where $f_i^{\mathrm{opt}}$ is the known optimum of the BBOB instance and
+$10^{-8}$ the precision floor of COCO. Medians with $r_{oi}\le10^{-3}$ or
+$r_{oi}\le10^{-2}$ then count as ties. The performance profile
+\citep{dolan2002}
+\begin{equation}
+\rho_o(\varepsilon) = \frac{1}{N}\bigl|\{\, i : r_{oi}\le\varepsilon \,\}\bigr|
+\label{eq:profile}
+\end{equation}
+is the fraction of the $N$ instances of a suite on which optimizer $o$ lies
+within $\varepsilon$ of the lowest median, at every tolerance; $r_{oi}=0$ for
+the medians tied under Eq.~\eqref{eq:ties}. To compare the
+methods on the base cases, the Friedman test is followed by pairwise $z$ tests
+on mean ranks, Holm-adjusted over the 21 pairs. The signed-rank test between PSO
+and CMA-ES is repeated on the median relative gap, which has no units. We also
+count the restarts of the budget sweep and tabulate the contrasts of the seven
+optimizers and their wins by family in every analysis. Finally, the winner on
+the nearest BBOB instances is compared with the winner of each process instance
+(Section~\ref{sec:results-mechanism}).
+
+A second group reruns one optimizer: PSO with reflection at the bounds, and
+CMA-ES with a per-variable initial step and in coordinates rescaled to the unit
+interval. Each rerun keeps the seeds, budget and stopping rules of the main runs
+and leaves the other six optimizers unchanged. The unit-scale rerun is also
+analyzed with the base case as the unit, under two criteria. In HEN and BATCH,
+whose variable widths are equal, a per-variable step equals the isotropic step
+of the main runs, and those runs serve as that rerun; the identity was checked
+on a sample of runs.
+
+A joint analysis applies reflection and unit scaling together, on the process
+suite alone and on both suites. The text refers to this pair of settings as both
+changes. The joint analysis also adds a rank correlation on mean ranks. Each
+optimizer is ranked by its median within every instance, ranks are averaged
+within clusters, and Kendall's $\tau$ compares the two vectors of
+cluster-averaged mean ranks, whereas win shares count first places.
+
+A last group examines the heat-exchanger networks, where PSO with projection
+leads on the two larger cases (Section~\ref{sec:results-hen}). To find the
+reason, we reran four methods on the three network base cases: PSO with
+projection, PSO with reflection, CMA-ES and DE. One rerun removes the fixed
+charge. Another keeps it and applies a saturating encoding, in which the lowest
+tenth of each coordinate means no match and the highest tenth the full
+admissible load. A third applies the fixed charge of the 27-variable network to
+the smallest one. Finally, the saturating encoding replaces the 27 network
+instances of the suite for all seven optimizers.
+
+
+% =============================================================================
+
+\section{Results}\label{sec:results}
+
+\subsection{Checks of the suite and the protocol}\label{sec:results-checks}
+Table~\ref{tab:analyses} lists every analysis with a decision criterion and its
+outcome. This subsection reports the checks of the suite and the protocol.
+
+The evaluators passed their checks. No design fell below the MILP optimum of the
+heat-exchanger networks, neither the $4{,}096$ Sobol designs nor the best-known
+designs. The latter minimize a different objective, the total annualized cost,
+and their utility plus fixed cost comes to $14.5$, $1.27$ and $1.11$ times the
+MILP optimum in 2H2C, 3H3C and 5H5C. In total annualized cost, the best-known
+designs cost less than the MILP designs in 2H2C and 5H5C and \SI{6}{\percent}
+more in 3H3C, because area cost enters the MILP only after the solve
+(Section~S10). The other families met the pass criteria of their physical
+checks, so all seven checks passed (Section~S11).
+
+The parametric variants of five families disperse around their base cases. The
+ratio of between-variant to between-case distance exceeds the threshold of
+Section~\ref{sec:methods-variants} in five of the six families ($0.38$ to
+$0.65$). HEN does not ($0.18$), and the cause is dimension: within HEN the
+median between-variant distance falls from $5.46$ at $d=8$ to $0.77$ at $d=75$,
+against a median between-case distance of $7.78$. In the largest network $5$ of
+$20{,}480$ sampled points are feasible, the penalty term dominates the surface,
+and perturbing the operating conditions affects it little. We therefore do not
+claim 164 independent problems, and the eight variants of HEN 5H5C should be
+read as one instance sampled eight times.
+
+The scoring and the inference behaved as intended. The main tie rule produced 37
+median ties, 1 on a process instance and 36 on synthetic ones, mostly easy
+functions solved to identical precision by two or more methods. Resampling the
+seeds with replacement ($2{,}000$ bootstrap replicates per instance) altered the
+expected win share of any optimizer, in either suite, by at most $3.48$
+percentage points, inside the tolerance of 5 points. We also simulated data with
+the cluster structure of the two suites and no true difference between them. On
+those data, the Welch test declared a difference at $\alpha=0.05$ in a fraction
+of repetitions
+within $[0.046, 0.062]$ over a grid of base rates and cluster heterogeneities
+(Section~S12).
+
+\begin{table}[tbp]
+\centering
+\caption{Analyses with a decision criterion, the criterion and the outcome. The
+upper block holds the two confirmatory contrasts and the protocol checks, and
+the lower block the exploratory analyses. Each criterion is written in the
+header of its driver script. Analyses without a criterion, such as the joint
+analysis, are not listed.}
+\label{tab:analyses}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}r@{}}
+\toprule
+Analysis & Criterion & Outcome & Section \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Confirmatory contrasts and protocol checks}} \\
+PSO suite shift (confirmatory) & Welch $p<0.05$, base cases as units & Not met: $p=0.066$; Holm $0.328$ & \ref{sec:results-inversion} \\
+PSO advantage under restarts and budget (confirmatory) & One-sided exact sign test against the best CMA-ES variant, Bonferroni over three budgets & Not met: 7 of 19, $p=0.92$ & \ref{sec:results-budget} \\
+Transfer between the suites & Bands of Kendall's $\tau$ on win shares & Weak transfer: $\tau=+0.07$ & \ref{sec:results-inversion} \\
+Seed resampling of win shares & Shift of at most 5 points & Met: at most $3.48$ points & \ref{sec:results-checks} \\
+Physical checks of the evaluators & One pass criterion per check & All seven met & \ref{sec:results-checks} \\
+Family-to-function mapping & Concentration on the two most frequent neighbor functions falls by at most 15 points & Met by five families; REACTOR fails & \ref{sec:results-space} \\
+Constrained synthetic control & A rise of $\tau$ of $0.3$ or more would attribute the gap to penalization & Not met: rise of $0.27$ & \ref{sec:results-budget} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Exploratory analyses}} \\
+Tie tolerance & PSO contrast $p<0.05$ with a positive difference & Not met at $10^{-3}$; met at $10^{-2}$ & \ref{sec:results-sensitivity} \\
+Performance profiles & PSO within $\varepsilon=0.1$ more often than CMA-ES across base cases, signed-rank $p<0.05$ & Not met: $p=0.066$; $0.25$ without networks; $0.42$ with both changes & \ref{sec:results-sensitivity} \\
+PSO reflection & PSO share above \SI{20}{\percent} and contrast $p<0.05$ & Uninformative: the main runs fail it & \ref{sec:results-sensitivity} \\
+CMA-ES in unit-scaled coordinates & CMA-ES share below \SI{50}{\percent} and PSO contrast $p<0.05$ & Share condition not met: 101 of 164 instances, threshold 82 & \ref{sec:results-sensitivity} \\
+Unit scaling by base case & Signed-rank $p<0.05$ beyond STHE, on win share (C1) and on own gap (C2) & C1 not met, $p=0.125$; C2 met, $p=0.021$ & \ref{sec:results-sensitivity} \\
+Fixed charge in the networks & CMA-ES excess halves without the charge and under a saturating encoding; exceeds $0.05$ at $d=8$ with the larger charge & First two met; third not met: $0.010$ & \ref{sec:results-hen} \\
+Saturating encoding in the suite & The reflection criterion, mirrored & Uninformative: the main runs fail it & \ref{sec:results-hen} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Standings in the main configuration}\label{sec:results-inversion}
+In the main configuration CMA-ES led both suites, by a smaller margin on the
+process instances (Figure~\ref{fig:inversion}a). It won \SI{62.9}{\percent} of
+the $1{,}080$ BBOB instances, followed by GA with \SI{13.7}{\percent}. On the
+164 process instances CMA-ES won \SI{49.4}{\percent}, DE \SI{29.3}{\percent} and
+PSO \SI{17.4}{\percent}; the last two won \SI{8.2}{\percent} and
+\SI{2.9}{\percent} of the BBOB instances. The PSO share came mostly from one
+family: 22.5 of its 28.5 wins are heat-exchanger networks, where
+Section~\ref{sec:results-hen} traces its lead to the cost model. The DE share is
+also concentrated: 44 of its 48 wins are flash cascades (22) and shell-and-tube
+exchangers (22). GA, the second method on BBOB, won \SI{0.6}{\percent} of the
+process instances.
+
+Under the cluster-level inference of Section~\ref{sec:methods-inference}, the
+confirmatory PSO contrast was positive but not significant. The mean per-cluster
+win fraction rose by $0.145$ from the synthetic to the process suite (95\% Welch
+confidence interval $[-0.01, 0.30]$; Welch $p=0.066$; studentized permutation
+$p=0.054$). The Holm correction over the seven per-optimizer tests gave an
+adjusted $p=0.328$. Base cases within one family are correlated (intraclass
+correlation $0.85$ for PSO, compared with $-0.09$ across BBOB function classes).
+With whole families as units, the confirmatory contrast weakens from $p=0.066$
+to $p=0.328$, equal to the Holm-adjusted value by coincidence, and the
+exploratory CMA-ES contrast from $0.250$ to $0.55$ (Section~S12.1). The
+direction and size of the shift are unchanged (mean difference $0.14$). We keep
+the base case as the unit, which mirrors clustering BBOB by function. The data
+are therefore compatible with a shift in favor of PSO, but they do not establish
+one.
+
+The exploratory contrasts of the other optimizers are likewise inconclusive. DE
+rose ($+0.224$, $p=0.030$, adjusted $p=0.179$), CMA-ES fell ($-0.147$,
+$p=0.250$, adjusted $p=0.75$) and GA fell ($-0.131$, $p=0.011$, adjusted
+$p=0.075$). SA and Nelder-Mead were weak on both suites, with no detectable
+shift (Section~S13). Random search won no instance in either suite. However, on
+HEN and STHE the median gap of Nelder-Mead ($0.91$ and $0.58$) exceeded that of
+random search ($0.75$ and $0.37$; Figure~\ref{fig:inversion}c).
+
+Kendall's $\tau$ measures how far the two suites agree on the order of the six
+methods other than random search. It counts the pairs of methods ordered alike
+in the two suites against those ordered differently, from $+1$ when all agree to
+$-1$ when all disagree. On win shares $\tau=+0.07$: the two suites agree on the
+order of 8 of the 15 pairs and disagree on 7. The 95\% interval, a percentile
+bootstrap over whole clusters, is $[-0.20, 0.60]$. This interval may be too
+narrow, because the percentile cluster bootstrap exceeded its nominal
+false-positive rate when calibrated on the suite contrast (up to $0.091$ at
+$\alpha=0.05$; Section~S12). The point estimate also depends on how the 37
+median ties are credited: crediting each tie to the first method in a fixed
+listing order, instead of splitting the credit, yields $\tau=+0.28$.
+
+On mean ranks, which use the whole ordering within each instance
+(Section~\ref{sec:methods-exploratory}), $\tau=+0.60$ (interval
+$[0.20, 0.73]$), with 12 of the 15 pairs concordant, and each of the three
+discordant pairs includes PSO or DE. By the bands defined for win shares
+(Section~\ref{sec:methods-inference}), $+0.07$ is weak transfer and $+0.60$
+would be partial transfer, although the correlation on mean ranks is
+exploratory. In mean rank CMA-ES is first on both suites, and SA, Nelder-Mead and
+random search are last; the suites differ on the order of GA, DE and PSO in
+between (Section~S14). In win shares, by contrast, CMA-ES leaves more first
+places to DE and PSO on the process suite than on BBOB.
+
+On the process suite the three leading methods showed no detectable difference.
+A Friedman test separates the seven methods on the unperturbed instances of the
+19 base cases ($\chi^2_6=56.5$, $p=2.3\times10^{-10}$, Kendall's coefficient of
+concordance $0.50$). However, exploratory pairwise comparisons of mean ranks,
+Holm-adjusted over the 21 pairs, leave the three leaders inseparable (mean ranks
+$2.32$ for CMA-ES, $2.84$ for PSO and $3.05$ for DE, adjusted $p=1.00$ for each
+of the three pairs). Every pair that differs at the adjusted $0.05$ level
+includes random search, Nelder-Mead or SA.
+
+PSO and CMA-ES form the pair of the second confirmatory contrast. A Wilcoxon
+signed-rank test \citep{derrac2011} on the median relative gap detected no
+difference between PSO and CMA-ES ($W=92$, exact $p=0.92$, $r=0.03$; PSO has the
+lower gap on 7 cases and
+CMA-ES on 12). With 19 cases the test has little power against moderate
+differences, and a null result does not show that the two methods are
+equivalent. PSO had a lower median than CMA-ES on 70 of the 164 instances, a
+descriptive pooled count. Pairwise signed-rank tests over the 21 pairs also
+separated PSO from SA and from GA, and they too left the three leaders
+inseparable (Section~S14).
+
+The leader depends on the family (Figure~\ref{fig:inversion}c): CMA-ES leads
+BATCH, COLUMN and REACTOR, DE leads FLASH and STHE, and PSO leads HEN; Section~S14
+lists the leader of each base case. The family-level gaps span more than an
+order of magnitude. On short-cut distillation the median gap of CMA-ES is below
+$10^{-4}$ and that of PSO is $0.007$, whereas on heat-exchanger networks they
+are $0.66$ for CMA-ES and $0.07$ for PSO.
+
+In 57 of the $34{,}440$ process runs, 51 of CMA-ES and 6 of Nelder-Mead, all on
+distillation instances, the optimizer never sampled a point with an objective.
+These runs enter the medians with the barrier value (Section~S14).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_ranking_inversion_v3.pdf}
+\caption{Win shares and median gaps, 30 seeds. (a) Fraction of instances won
+by each optimizer on $1{,}080$ BBOB instances (gray) and 164 process design
+instances (blue) in the main configuration. (b) The same with PSO reflecting at
+the bounds and CMA-ES in unit-scaled coordinates on both suites. (c) Median
+relative gap to the best-known objective by family in the main configuration;
+the best optimizer of each row is outlined, gaps below $0.005$ read $<0.01$, and
+the color scale is capped at $0.6$.}
+\label{fig:inversion}
+\end{figure}
+
+\subsection{Sensitivity to variable scaling and bound handling}\label{sec:results-sensitivity}
+The shares above come from one tie rule and one configuration of each optimizer.
+We varied the tie tolerance, the bound rule of PSO and the scaling of the
+variables for CMA-ES, and then the last two together (Table~\ref{tab:sensitivity};
+details in Section~S14). The subsection ends with two properties of the process
+suite, absent from BBOB, that may explain the effects.
+
+The tie tolerance affected the CMA-ES share more than the PSO contrast. When
+medians within a relative $10^{-3}$ of the lowest were counted as ties, the
+confirmatory PSO contrast stayed close to its main value ($p=0.075$), and at
+$10^{-2}$ it strengthened ($p=0.011$). Its criterion (Table~\ref{tab:analyses})
+was therefore met at the wider tolerance only. At $10^{-3}$, 21 process
+instances gained
+ties, 7 COLUMN and 6 BATCH instances among them, and CMA-ES had been the sole
+winner of 11 of the 21. The CMA-ES share of process instances fell to
+\SI{47.2}{\percent}, and to \SI{31.6}{\percent} at $10^{-2}$, just below that of
+DE (\SI{32.0}{\percent}). Part of the CMA-ES share therefore depends on margins
+smaller than one part in a hundred. At $10^{-2}$ the fall of CMA-ES from BBOB to
+the process suite is the only per-optimizer contrast that passes the Holm
+correction in any analysis (difference $-0.318$, $p=0.0047$, adjusted
+$p=0.033$).
+
+The bound rule is a candidate because the three leading methods differ in how
+often their best points lie on a bound. On the 19 base cases, on average
+\SI{40.4}{\percent} of the coordinates of PSO's best point in a run lie exactly
+on a bound. CMA-ES and DE handle bounds through a transformation and through
+resampling, and their best points seldom have a coordinate exactly on one
+(\SI{0.5}{\percent} and none). CMA-ES does come close
+to the bounds: within $10^{-3}$ of the box width, the fraction for its best
+points ranges by family from none in COLUMN to \SI{29}{\percent} in REACTOR.
+
+We reran PSO with reflection at the bounds and the velocity component negated,
+keeping its random stream, parameters and topology. PSO then won
+\SI{15.9}{\percent} of process instances (95\% seed-bootstrap interval
+\SI{13}{\percent} to \SI{20}{\percent}), 1.5 points less than with projection.
+This small net effect is the sum of two opposite shifts: with reflection PSO won
+11 of the 27 network instances instead of 22.5, and 14 of the 31 shell-and-tube
+instances instead of 3. Reflection was worse than projection on all 30 seeds of
+the two larger networks. Sign tests over seeds, Holm-adjusted over the 19 base
+cases, also found reflection significantly worse on the smallest network and
+significantly better on two BATCH cases and one COLUMN case
+(Figure~\ref{fig:boundary}a). On BBOB, the share of PSO rose from
+\SI{2.9}{\percent} to \SI{3.3}{\percent}.
+
+With reflection, the suite contrast of PSO fell below the nominal $0.05$ level
+(difference $0.130$, 95\% confidence interval $[0.01, 0.25]$, Welch $p=0.039$),
+but it did not pass the Holm correction over seven tests (adjusted $p=0.23$) or
+the grouping by family ($p=0.24$). The criterion of this rerun, a process share
+above \SI{20}{\percent} and a contrast with $p<0.05$ (Table~\ref{tab:analyses}),
+gives no information about the bound rule, because the main configuration
+already fails it. The PSO shares reported elsewhere are those of PSO with
+projection.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_boundary_mechanism.pdf}
+\caption{PSO with reflection against PSO with projection on the 19 base cases,
+30 seeds each. (a) Median paired gap between the two rules, relative to the
+best-known value; positive values mean that reflection is worse. The axis is
+linear within $\pm0.01$ and logarithmic outside it. Filled markers: sign test
+over seeds significant after the Holm correction over the 19 cases. (b) That
+gap against the fraction of best-known coordinates within $10^{-3}$ of the box
+width from a bound, with Spearman's rank correlation at that tolerance and at the exact bound. Colors identify the families.}
+\label{fig:boundary}
+\end{figure}
+
+For CMA-ES, the scaling of the variables changed the suite share more than the
+bound rule did for PSO. An initial step of one quarter of the width of each
+variable raised the CMA-ES share of process instances from \SI{49.4}{\percent}
+to \SI{54.9}{\percent}. Running CMA-ES in coordinates rescaled to the unit
+interval, which also alters the margins of the default boundary transformation
+in \texttt{pycma}, raised it to \SI{61.6}{\percent} (95\% seed-bootstrap
+interval \SI{56}{\percent} to \SI{64}{\percent}). The gain is concentrated in
+STHE, from \SI{19.4}{\percent} to \SI{67.7}{\percent} of its instances, whereas
+HEN, whose box is already the unit cube, is unaffected. On BBOB the rescaling
+lowered the CMA-ES share from \SI{62.9}{\percent} to \SI{61.6}{\percent}, the
+same rounded value as its new process share. The criterion of this rerun
+required the CMA-ES share to stay below
+\SI{50}{\percent} and the PSO contrast to keep $p<0.05$
+(Table~\ref{tab:analyses}). The share condition was not met: by that criterion,
+the CMA-ES share depends on how CMA-ES scales its variables. Under unit scaling
+the PSO contrast had $p=0.080$, and the exploratory CMA-ES contrast shrank from
+$-0.147$ ($p=0.250$) to $-0.019$ ($p=0.87$), or to $-0.007$ ($p=0.96$) when the
+rescaled runs also replaced CMA-ES on BBOB.
+
+At the level of base cases, the gain is one-sided but narrow. CMA-ES gained win
+share on 7 of the 19 base cases and lost it on none (exact Wilcoxon signed-rank
+test on cluster means, $p=0.016$, $r=1.00$). Two shell-and-tube cases account
+for 14 of the 20 additional wins. Outside STHE, 4 of the 15 base cases changed,
+by one or two instances each ($p=0.125$, $r=1.00$), so the criterion on win
+share was not met. The criterion on the median gap of CMA-ES was met, since
+unit scaling improved it on 10 of the 12 other base cases with a nonzero change
+($p=0.021$, $r=0.74$). However, the median improvement over those cases was
+0.0008 in relative gap, too small to alter the winner.
+
+With both choices changed at once, the shares shifted more than with either
+change alone (Figure~\ref{fig:inversion}b). With PSO reflecting and CMA-ES
+unit-scaled, the pair of settings that we call both changes, CMA-ES won
+\SI{64.6}{\percent} of process instances, and with these changes on BBOB it won
+\SI{62.6}{\percent} there. The
+CMA-ES contrast between the suites was then $+0.013$ ($p=0.91$) and the PSO
+contrast $+0.084$ ($p=0.119$). Kendall's $\tau$ on mean ranks rose to $+0.73$
+(interval $[0.47, 0.87]$), partial transfer by the bands defined for win shares,
+while $\tau$ on win shares was $-0.07$. By win share they order 7 of the 15
+pairs alike, the five pairs that include CMA-ES among them. On the base cases
+CMA-ES had a lower median gap than PSO on 15 of 19 (sign test $p=0.019$),
+although the signed-rank test, which weighs the size of each difference, did not
+separate the two ($p=0.055$, $r=-0.51$). The joint analysis has no criterion.
+
+Performance profiles show every tolerance at once (Figure~\ref{fig:profiles}).
+On BBOB the tolerance applies to the precision $f-f_{\mathrm{opt}}$, because the
+offset $f_{\mathrm{opt}}$ of each function is arbitrary. In the main
+configuration, the profile of PSO overtook that of CMA-ES on the process suite
+at $\varepsilon=0.026$ and never fell below it again. At $\varepsilon=0.1$, the
+median of PSO was within the tolerance on \SI{96.3}{\percent} of the process
+instances, compared with \SI{75.6}{\percent} for CMA-ES and \SI{71.3}{\percent}
+for DE. CMA-ES missed it on 40 instances, 18 networks and 21 shell-and-tube
+instances among them. Per base case, PSO was within the tolerance more often
+than CMA-ES on 7 of the 19 and less often on 3 (exact signed-rank test,
+$p=0.066$, $r=0.67$), and on 5 against 3 without the networks ($p=0.25$,
+$r=0.50$).
+
+With both changes, the profile of PSO did not exceed that of CMA-ES below
+$\varepsilon=0.15$. At $\varepsilon=0.1$ that of CMA-ES covered
+\SI{97.6}{\percent} of the process instances and that of PSO \SI{93.3}{\percent}
+($p=0.42$, $r=-0.39$). The shell-and-tube misses disappeared because unit
+scaling lowered the medians of CMA-ES. On the networks, where those medians did
+not change, the lowest median rose because PSO with reflection no longer reached
+it, and 3 of the 18 misses remained. None of the three tests met the criterion
+of the profiles (Table~\ref{tab:analyses}). On BBOB the profile of CMA-ES lay on
+or above the others at every tolerance, in either configuration.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_performance_profiles.pdf}
+\caption{Performance profiles of the median final objective over 30 seeds, on
+the 164 process instances (a, c) and the $1{,}080$ BBOB instances (b, d), in the
+main configuration (a, b) and with PSO reflecting and CMA-ES unit-scaled (c, d).
+Each curve is the fraction of instances on which an optimizer's median lies
+within a relative tolerance $\varepsilon$ of the lowest median
+(Eq.~\eqref{eq:profile}); on BBOB it applies to $f-f_{\mathrm{opt}}$, floored at
+$10^{-8}$. At the left edge each curve gives the instances the optimizer wins
+or ties (Eq.~\eqref{eq:ties}), and the dashed line marks $\varepsilon=0.1$.
+Random search is omitted,
+and the horizontal axes differ between the suites.}
+\label{fig:profiles}
+\end{figure}
+
+Across the analyses of Table~\ref{tab:sensitivity}, the BBOB shares of PSO and
+CMA-ES hardly change, whereas their process shares depend on the analysis. The
+BBOB share of either optimizer varied by at most 1.25 points. On the process
+suite, the two changes together raised the CMA-ES share by 15.2 points and
+lowered that of PSO by 5.8. The uncorrected $p$ of the PSO contrast ranges from
+$0.011$ to $0.200$. Kendall's $\tau$ on win shares stays between $-0.07$ and
+$+0.20$, below the band of partial transfer, and its value of $-0.07$ in five
+analyses lies in the band of inversion (Figure~\ref{fig:transfer}). On mean ranks it ranges from
+$+0.60$ to $+0.73$. No signed-rank test separates PSO from CMA-ES on the base
+cases ($p$ from $0.055$ to $0.953$, $r$ from $-0.51$ to $0.03$), although the
+exploratory sign test, which counts cases, does under unit scaling alone (16 of
+19, $p=0.0044$).
+
+Two other optimizers differ between the suites in every analysis, DE upward and
+GA downward. DE won between \SI{16}{\percent} and \SI{34}{\percent} of the
+process instances, compared with at most \SI{8.7}{\percent} of the BBOB instances,
+and GA at most \SI{6.7}{\percent}, against at least \SI{13.0}{\percent}.
+Neither contrast passes the Holm correction in any analysis: the adjusted $p$
+ranges from $0.068$ to $0.98$ for DE and from $0.074$ to $0.77$ for GA. The DE
+result depends mostly on one family. With both changes, 21 of its 27 wins are
+flash cascades. Under unit scaling its share of the instances outside that
+family is \SI{5.8}{\percent}, or \SI{4.4}{\percent} with both changes, below its
+BBOB share of at least \SI{7.2}{\percent} in those analyses.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_transfer_readings.pdf}
+\caption{Kendall's $\tau$ between the BBOB and process standings in each
+analysis of Table~\ref{tab:sensitivity}, without random search, on win shares
+(filled circles) and on mean ranks (open squares), with 95\% percentile
+cluster-bootstrap intervals. Shaded bands mark the transfer levels of
+Section~\ref{sec:methods-inference}. Mean ranks do not depend on the tie rule,
+so the tie analyses have no mean-rank marker.}
+\label{fig:transfer}
+\end{figure}
+
+The process suite differs from BBOB in two properties that may explain these
+effects: the widths of its variables differ within a case, and its best-known
+designs often lie on the bounds. BBOB places every function in the box
+$[-5,5]^d$. Its functions can be badly scaled (the separable ellipsoid
+\texttt{f02} has a condition number of $10^6$ \citep{hansen2009}), but in that
+equal-width box the initial step of CMA-ES is an equal fraction of every range.
+In the process suite, variable widths within one base case differ by up to a
+factor of $222$. In STHE the isotropic step is $2.4$ times the full range of the
+two narrowest variables and \SI{1}{\percent} of the widest, and in REACTOR and
+FLASH it exceeds the range of half of the variables. In all $1{,}080$ BBOB
+instances used here the optimum lies inside $[-4,4]^d$ for 23 of the 24
+functions; only the linear slope \texttt{f05} has it on the boundary
+\citep{hansen2009}.
+
+In the process suite, by contrast, the best-known designs often lie on the
+bounds. Of the 243 coordinates of the 19 best-known points, 115 lie within
+$10^{-3}$ of the box width from a bound. They are
+85 of 110 in the networks, 12 of 20 in the reactor trains, 12 of 48 in the
+exchangers, 4 of 18 in the flash cascades, 2 of 35 in the batch cases and none
+of 12 in the distillation cases (Section~S9). The best-known point of a base
+case is here the best of the 90 recorded runs of PSO, CMA-ES and DE. In 4 of the
+19 cases another optimizer recorded a lower value, by less than
+\SI{0.01}{\percent}.
+
+The loss of PSO under reflection is associated with this fraction. We measure
+that loss as the median paired gap between reflected and projected PSO. Across
+the 19 base cases it is positively correlated with the fraction of best-known
+coordinates on a bound
+(Spearman $\rho=0.52$, $p=0.022$ at the exact-bound tolerance; $\rho=0.63$,
+$p=0.0036$ at $10^{-3}$ of the width; Figure~\ref{fig:boundary}b). The two
+correlations are exploratory and include the nine best-known points found by
+projected PSO, whose position on the bounds partly reflects the projection rule.
+The nine best-known points found by CMA-ES have 6 of their 61 coordinates within
+$10^{-3}$ of the width from a bound.
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity of the suite contrast to analysis and implementation
+choices. Each row changes one optimizer, both, the tie rule or the network
+encoding (Section~\ref{sec:results-hen}), and keeps the rest of the main runs;
+rows labeled both suites also change the optimizer on BBOB. Process shares are
+fractions of the 164 instances won. The PSO contrast is the per-cluster Welch
+test with base cases as units, its Holm adjustment over seven tests, and the
+test with families as units (not computed for the tie rows). Kendall's $\tau$
+excludes random search, with percentile cluster-bootstrap intervals from a fresh
+random stream per row; the tie rows repeat the mean-rank value of the main
+configuration. $^a$Analysis with a decision criterion
+(Table~\ref{tab:analyses}).}
+\label{tab:sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{\input{SI/tables/sens_readings}}
+\end{table}
+
+\subsection{Effect of the fixed charge in the heat-exchanger networks}\label{sec:results-hen}
+On the two larger heat-exchanger networks, the advantage of PSO with projection
+over CMA-ES comes from the fixed charge. Only a coordinate exactly at zero
+deletes a match, and only one exactly at one avoids a utility exchanger
+(Section~\ref{sec:methods-families}). Projection produces such coordinates: in
+the best points of PSO with projection on the 75-variable network,
+\SI{34.8}{\percent} of the coordinates were exactly zero and \SI{37.4}{\percent}
+exactly one, on average over the 30 seeds. For CMA-ES, DE and PSO with
+reflection the two fractions were below \SI{1}{\percent}. As a result, PSO with
+projection kept a median of 11 units in those best points, compared with 44 for
+CMA-ES, 40 for DE and 38 for PSO with reflection. On the unperturbed instances
+of the two larger networks, at the standard budget, reflection raised the median
+gap of PSO. It rose from $0.11$ to $0.54$ at $d=27$ and from $0.23$ to $1.85$ at
+$d=75$,
+against at least $0.60$ and $1.89$ for every CMA-ES variant. PSO with reflection
+still won 5 of the 9 instances of the first network and 6 of the 9 of the
+second.
+
+We tested this explanation on the three network base cases with the reruns of
+Section~\ref{sec:methods-exploratory}, each with a criterion
+(Table~\ref{tab:analyses}; Section~S14). The measure is the excess of an
+optimizer's median best value over that of PSO with projection, as a fraction of
+the latter. The first two criteria required the excess of CMA-ES to fall below
+half of its value in the main runs, without the fixed charge and under the
+saturating encoding. Both were met on the two larger networks. Without the fixed
+charge, the excess of CMA-ES fell from $0.54$ to $0.004$ at $d=27$ and from
+$1.43$ to $0.14$ at $d=75$. Under the saturating encoding it fell to $-0.018$
+and $-0.008$, and every optimizer except DE at $d=75$ kept as few units as PSO
+with projection.
+
+Under the saturating encoding, PSO with reflection improved on PSO with
+projection at both sizes, slightly at $d=27$ (excess $-0.018$ and $-0.086$). DE
+did not recover at $d=75$. Its excess is $1.75$ in the main runs, $1.38$ without
+the fixed charge and $0.64$ under the saturating encoding, so the fixed charge
+does not account for its deficit there.
+
+The third criterion was not met: the fixed charge of the 27-variable network,
+applied to the 8-variable one, raised the excess of CMA-ES to $0.010$, below the
+required $0.05$. In that network one such charge is \SI{0.9}{\percent} of the
+cost and the charge of the main runs is \SI{0.02}{\percent}, which is consistent
+with its seven optimizers finishing close together, within \SI{1.5}{\percent} of
+each other at the standard budget. The fixed charge therefore accounts for the
+lead of PSO over CMA-ES on the two larger networks.
+
+In a last analysis, the saturating encoding replaced the 27 network instances of
+the suite for all seven optimizers. PSO then won \SI{12.0}{\percent} of the
+network instances, compared with \SI{83.3}{\percent} in the main runs, and
+\SI{5.6}{\percent} of the process suite, with CMA-ES at \SI{53.2}{\percent} and
+DE at \SI{33.7}{\percent}. The PSO contrast was then $+0.033$ (95\% confidence
+interval $[-0.02, 0.08]$, $p=0.200$; Holm-adjusted $p=0.80$). The criterion of
+this analysis repeats that of the reflection rerun, and it is uninformative for
+the same reason (Table~\ref{tab:analyses}).
+
+The reactor trains have the next largest fraction of best-known coordinates on a
+bound (Section~\ref{sec:results-sensitivity}), and there the bound rule had a
+smaller effect. In these trains, reflection raised the median paired gap of PSO
+by $0.016$,
+$0.030$ and $0.073$, and it was worse on 21, 17 and 21 of the 30 seeds
+(Figure~\ref{fig:boundary}a). None of the three differences is significant
+after the Holm correction over the 19 base cases. PSO won \SI{7}{\percent} of
+the REACTOR instances with projection and \SI{0}{\percent} with reflection. The
+best-known designs place the coolant temperatures of all seven finishing
+reactors, and five of their seven volumes, on the bounds. The main reactor of
+each train is interior and operates at the temperature ceiling
+(Section~S9).
+
+\subsection{Process instances in the feature space}\label{sec:results-space}
+Projected into the instance space alongside the $1{,}080$ BBOB instances, the
+process instances overlap the BBOB set and do not form a separate region
+(Figure~\ref{fig:space}). In the projection, HEN forms one sub-cluster per base
+case and BATCH spreads over a wide region. The ratio of the median distance between the two sets
+to the median distance within them is $1.14$: the sets are slightly more distant
+from each other than each is internally. Locally, however, the nearest neighbor
+of a process instance is another process instance in $155$ of $164$ cases.
+In $150$ of those $155$ cases the neighbor is a variant of the same base case
+(Section~\ref{sec:methods-variants}). The local statistic therefore reflects that
+redundancy more than proximity between distinct process problems.
+
+Each family lies nearest to a small set of BBOB functions
+(Table~\ref{tab:mapping}). The family-to-function mapping assigns every process
+instance to the function of its nearest synthetic neighbor in the feature space.
+The concentration of a family is the fraction of its instances assigned to
+its two most frequent neighbor functions. Because variants are partially
+redundant, each concentration reflects the three or four independent base cases
+of its family. For example, the two functions of HEN are the Weierstrass and
+Katsuura functions (\texttt{f16} and \texttt{f23}), and the single neighbor
+function of FLASH is the discus (\texttt{f11}).
+
+The expansion from one to five instance transformations per BBOB function tests
+whether this mapping depends on the synthetic instance. The criterion allows the
+concentration to fall by at most 15 points. With the 21 features five families
+meet it and one does not. HEN and FLASH keep their neighbor functions, and STHE
+meets it with a fall from \SI{81}{\percent} to \SI{68}{\percent}, the largest
+among the families that pass. The family that fails is REACTOR, whose
+concentration falls from \SI{74}{\percent} to \SI{56}{\percent}; by the
+criterion, its mapping onto single functions depends on the single BBOB
+instance.
+
+The neighbors of REACTOR and STHE still share a structural class. Counted by
+instance, 17 of the 27 REACTOR instances and 17 of the 31 STHE instances map to
+an ellipsoidal or otherwise strongly ill-conditioned function (the ellipsoids
+\texttt{f02} and \texttt{f10}, the discus \texttt{f11} or the bent cigar
+\texttt{f12}). Another 6 REACTOR instances and the other 14 STHE instances map to
+\texttt{f18}, the ill-conditioned one of the two Schaffers functions. The
+outcome of the test also depends on the feature set. With the 21 features
+STHE meets the criterion by about two points and REACTOR fails it. With the 19
+features left
+after dropping the two dispersion ratios, STHE fails it, falling from
+\SI{97}{\percent} to \SI{61}{\percent}, and REACTOR passes, whereas HEN, COLUMN,
+FLASH and BATCH meet it with both feature sets. We therefore interpret the
+mapping of STHE and REACTOR only at the level of the class.
+
+The correspondence does not follow from dimension alone. The three BATCH cases
+discretize one physical model into 5, 10 and 20 intervals, and \texttt{f11} is
+the most frequent neighbor at each level (7, 6 and 5 of the 9 instances of each
+case). If dimension drove the mapping, one family across dimensions would
+diverge.
+
+\begin{table}[t]
+\centering
+\caption{Family-to-function mapping and its sensitivity to BBOB instance
+transformations. Concentration is the fraction of a family's $n$ instances whose
+nearest synthetic neighbor (21 features) belongs to the family's two most
+frequent functions, against one instance per function (i1) or five (i1 to i5).
+The neighbors are that pair under i1 to i5; under i1 they are \texttt{f05} and
+\texttt{f07} for COLUMN, \texttt{f10} and \texttt{f07} for REACTOR, \texttt{f10}
+and \texttt{f18} for STHE, and \texttt{f11} and \texttt{f10} for BATCH. A tie
+for second place does not change the concentration. The last column states what
+the two neighborhoods share.}
+\label{tab:mapping}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+Family & $n$ & Neighbors (i1 to i5) & Conc.\ i1 & i1 to i5 & Persists \\
+\midrule
+FLASH   & 27 & \texttt{f11} (Discus)                    & 100\% & 100\% & the function \\
+HEN     & 27 & \texttt{f16} (Weierstrass), \texttt{f23} (Katsuura) & 93\% & 96\% & both functions \\
+COLUMN  & 25 & \texttt{f06} (attractive sector), \texttt{f05} (linear slope) & 80\% & 88\% & one function \\
+BATCH   & 27 & \texttt{f11} (Discus), three tied & 78\% & 74\% & one function \\
+REACTOR & 27 & \texttt{f10} (ellipsoid), \texttt{f18} or \texttt{f11} (tied) & 74\% & 56\% & one function and class \\
+STHE    & 31 & \texttt{f18} (Schaffers), \texttt{f12} (bent cigar) & 81\% & 68\% & one function and class \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{instance_space_v3.pdf}
+\caption{Instance space: projection of the 21 features onto their first two
+principal components. Process instances are colored, with a convex hull and a
+label per family, and BBOB instances are gray. The map shows the 216
+first-instance BBOB problems (24 functions in 9 dimensions); all statistics in
+the text use the full $1{,}080$.}
+\label{fig:space}
+\end{figure}
+
+The families also differ in a descriptor absent from BBOB
+(Figure~\ref{fig:status}). The rate of hidden constraints, the fraction of
+design points at which the evaluator returns no objective, is $0$ in HEN, STHE
+and BATCH, and in FLASH once its bounds are derived
+(Section~\ref{sec:methods-families}). It reaches $0.645$ in one short-cut
+distillation case, where the specified reflux frequently falls below the
+Underwood minimum. The reactor trains are intermediate at $0.25$ to $0.29$;
+their hidden constraints are the designs in which at least one reactor has no
+single stable steady state. The clean (feasible and in-specification) fraction
+is lowest in two cases. The high-purity distillation case has no clean point
+among the $1{,}280$ sampled, and two among the $4{,}096$ points of the
+attainability audit (Section~S9). The largest heat-exchanger network has $5$
+clean points in $20{,}480$. At the other end, the clean fraction of the batch
+family rises as its discretization is refined and reaches $0.858$ in the finest
+one.
+
+BBOB cannot reproduce this spread, because every BBOB function returns a value
+at every point. In addition, the time cost of a failed evaluation depends on the
+evaluator. A failed evaluation took longer than a clean one in a pilot on one
+Aspen Plus flowsheet outside the suite, but is faster in the evaluators released
+here (Section~S8). A budget counted in evaluations therefore misstates the cost
+of failures in time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_status_composition.pdf}
+\caption{Outcome composition of the 19 base cases: fraction of a uniform
+Sobol sample at the feature-extraction budget (mean over five independent
+designs) falling in each of the four evaluation outcomes. Every point of a
+BBOB function is \emph{clean}.}
+\label{fig:status}
+\end{figure}
+
+\subsection{Association between landscape and winning optimizer}\label{sec:results-mechanism}
+The winner is associated with one region of the feature space. Three synthetic
+functions are rugged and multimodal: \texttt{f16} Weierstrass, \texttt{f21}
+Gallagher and \texttt{f23} Katsuura. We call a process instance rugged when its
+nearest synthetic neighbor is one of these three. PSO won $22$ of $28$ untied
+rugged instances, against $6$ of $135$ elsewhere (odds ratio $78.8$; the tied
+instance is excluded). The rugged instances derive from four base cases and are
+not independent observations, and we therefore report no test. The rugged set
+has 29 instances under five BBOB instances per function and 27 under one. The
+association matches the documented behavior of CMA-ES on BBOB, strong on
+ill-conditioned unimodal functions and comparatively weak on Weierstrass and
+Katsuura, measured there with restart variants at budgets well above ours
+\citep{hansen2010comp}.
+
+The design does not support a causal interpretation of this association. All
+$27$ heat-exchanger networks are rugged, and $27$ of the $29$ rugged instances
+are networks. The other two are instances of the five-interval batch case, won
+by GA and by CMA-ES. Where family and landscape region separate, the winner
+follows the family, and Section~\ref{sec:results-hen} traces the PSO wins on the
+networks to the fixed charge of their cost model. The HEN variants also cluster
+around their base cases (Section~\ref{sec:results-checks}). In addition, HEN is
+the family where the encoding displaces an instance most relative to its
+parametric variants (Table~\ref{tab:knobs}), and part of what makes it rugged
+may be our
+encoding.
+
+The repair encoding of Section~\ref{sec:methods-encodings} tests the role of the
+encoding directly. We reran the feature extraction and the seven baselines on
+that encoding of the three network cases, kept outside the suite as controls.
+Under the repair encoding, 2H2C and 3H3C ($d=8$ and $d=27$) leave the rugged
+region (nearest synthetic neighbors \texttt{f02} and \texttt{f10}, both
+ellipsoidal), while 5H5C ($d=75$) stays on \texttt{f16}. The rugged placement of
+the two smaller networks therefore came from the penalty encoding. PSO, however,
+was best
+on all three cases under the repair encoding. At $d=27$ and $d=75$ it won by
+large margins (median relative gap of $1.32$ and $1.34$ for CMA-ES, between
+$1.5$ and $2.0$ for GA and SA, against $0$ for PSO). Its advantage on the two
+larger networks therefore does not depend on the penalty encoding. Since the
+repair
+encoding keeps the fixed charge, this outcome agrees with
+Section~\ref{sec:results-hen}. At $d=8$ all seven methods finished within $3\%$
+of each other under the repair encoding, and within $1.5\%$ under the penalty
+encoding, where PSO's median is the second worst, ahead of random search.
+
+The control also weakens the landscape association as an explanation: an
+instance whose nearest neighbor is \texttt{f10}, a function class where CMA-ES
+dominates BBOB, is still won by PSO. The 21 cheap features do not capture the
+information that determines the winner on these problems. For the networks that
+information is a property of the cost model (the fixed charge and the
+exact-bound coordinates that remove it), and a sample of objective values misses
+it. Apart from the two batch instances above, family and landscape region remain
+confounded, and separating them requires additional families that fall in the
+rugged region.
+
+An exploratory check asks whether the nearest BBOB instance can choose the
+optimizer. In the main configuration, the winner on the nearest BBOB instance
+also won the process instance in \SI{37.5}{\percent} of the cases, and in
+\SI{41.3}{\percent} when the five nearest instances vote. Always choosing
+CMA-ES, the best single optimizer on BBOB, is right in \SI{49.4}{\percent} of
+them. The difference with one neighbor is $-11.9$ points (95\% bootstrap
+interval over base cases $[-26.7, 0.7]$). With both changes the three figures
+are \SI{41.5}{\percent}, \SI{48.5}{\percent} and \SI{64.6}{\percent}, and the
+difference is $-23.2$ points ($[-35.1, -13.1]$). In neither configuration is the
+nearest neighbor a better guide than the best single optimizer of the synthetic
+suite.
+
+Nor do the features separate the instances by winner. The silhouette
+coefficient ranges from $+1$ for well separated groups to $-1$. A negative value
+means that an instance typically lies closer to instances won by a
+different optimizer than to instances won by the same one. Grouped by winner,
+the coefficient is negative in the 2D map ($-0.22$ under principal component
+analysis, $-0.22$ under a supervised partial-least-squares projection) and in
+the full 21-feature space ($-0.08$). The supervised projection uses the winner
+labels when choosing its axes, and it therefore gives any cluster structure its
+best chance of appearing.
+
+\subsection{Effect of restarts, budget, population size and constraints}\label{sec:results-budget}
+The standings above were measured at a fixed budget, with fixed population
+sizes, against an unconstrained synthetic suite. We tested each of the three
+conditions separately, with every optimizer in its main configuration. The
+restart experiment tests whether the standing of PSO persists when CMA-ES can
+restart. Restart variants of CMA-ES were proposed for the multimodal functions
+where plain CMA-ES is weak \citep{augerhansen2005,hansen2009bipop}, and their
+BBOB results come from budgets far above $100d$ \citep{hansen2010comp}.
+
+At the standard budget, PSO showed no detectable advantage over the best CMA-ES
+variant on the base cases (Figure~\ref{fig:budget}). That variant is selected at
+each budget level by lowest median gap, a choice in CMA-ES's favor.
+PSO was better on 7 of 19 (one-sided exact sign test for a PSO advantage,
+$p=0.92$; $p=1.00$ after Bonferroni correction over the three budget levels).
+This second confirmatory contrast is therefore not significant.
+
+The aggregate lead of CMA-ES grew with budget. PSO's median gap over the base
+cases improved modestly ($0.080$ at the standard budget, $0.048$ at $16\times$).
+The best CMA-ES variant was plain CMA-ES at every level, and its median gap was
+already lower than that of PSO at the standard budget ($0.055$) and much lower
+at $4\times$ ($0.014$ against $0.060$). The restart variants improved
+monotonically and reached that level at $16\times$ ($0.014$ for IPOP). Case by
+case, however, the best variant won 12 of the 19 base cases at $1\times$ and
+$4\times$, and 9 of 17 untied cases at $16\times$. The two-sided sign test does
+not distinguish these counts from chance ($p=0.36$ and $p=1.00$). Optimizer
+rankings are known to depend on the evaluation budget on large benchmark sets
+\citep{piotrowski2025}; here budget affected the size of the lead and left its
+direction unchanged.
+
+Restarts took place on part of the suite only. At $16\times$ the median number
+of restarts was at least one on 8 of the 19 base cases, among them all three
+COLUMN cases and the two-reactor train, and zero on the others (Section~S14).
+The two restart schedules gave identical median gaps at every budget level and
+identical results in every run on the two larger heat-exchanger networks. The
+cause is the restart rule of \texttt{pycma} 4.4.4. Because BIPOP's second run
+uses the same doubled population as IPOP's first restart, the two schedules can
+differ
+only once BIPOP starts a small-population run, which it did in 136 of the 750
+instrumented seed pairs.
+
+The heat-exchanger networks depart from this pattern. PSO's median gap over the
+three networks was $0.114$ at every level, while that of the best restart
+variant fell from $0.60$ to $0.17$ at $16\times$ without reaching it. With three
+networks, each of these medians is the value of the 27-variable one. On the two
+larger networks, the median of PSO with projection stayed below that of every
+CMA-ES variant at every budget level and under both encodings, penalty and
+repair. More budget does not supply the exact-bound coordinates that the fixed
+charge rewards (Section~\ref{sec:results-hen}).
+
+On these two networks the restart variants restarted in few runs. At $d=75$ the
+first CMA-ES run used the whole budget in all 180 restart-variant runs. At
+$d=27$ no run restarted at $1\times$ or $4\times$, and at $16\times$, 13 of the
+30 seeds restarted once and none improved its best value. The gains of the
+restart variants with budget, from $0.60$ to $0.17$ at $d=27$ and from $1.89$ to
+$0.96$ at $d=75$, therefore come from a longer first run. On the smallest network
+($d=8$), plain and restart CMA-ES stayed below PSO at every level under the
+penalty encoding. Under the repair encoding, PSO won that case at
+$1\times$ and $4\times$ and lost it narrowly at $16\times$. These observations
+on individual networks are exploratory and untested.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_budget_restarts.pdf}
+\caption{Effect of restarts and budget. Median relative gap to the best
+known solution at $1\times$, $4\times$ and $16\times$ the standard budget of
+$100d$ evaluations, 30 seeds, (a) over the 19 base cases and (b) on the
+heat-exchanger networks alone. IPOP and BIPOP give the same medians in both
+panels and share the dashed line. The vertical scales differ between the
+panels.}
+\label{fig:budget}
+\end{figure}
+
+The population grid tests whether the default population sizes explain the
+standing of PSO, GA and DE. The head-to-head between PSO and CMA-ES favored
+CMA-ES at every tested population: CMA-ES won 12 or 13 of the 19 base cases and
+PSO 6 or 7. PSO's median gap stayed between $0.064$ and $0.091$, and its default
+of 20 is not its best setting. GA's low standing persisted at every population
+($0.076$ to $0.121$ median gap). For PSO and GA, the fixed population of 20
+therefore does not explain their standing. DE was the most population-sensitive
+of the three: its median gap rose $2.0\times$ as the population grew and the
+generation count shrank, a check on its main-run population, which grows with
+dimension (Section~\ref{sec:methods-baselines}).
+
+BBOB functions are unconstrained, whereas most points sampled in our instances
+are penalized, and part of what we attribute to the domain could be an effect of
+penalization alone. The criterion of the constrained control was a rise of
+$0.3$ or more in the rank correlation with the process suite, which would have
+meant that constraints explain much of the difference between the suites. The rank correlation rose
+from $+0.07$ to $0.33$ (95\% bootstrap interval over functions $0.07$ to
+$0.60$), a change of $0.27$. By the criterion, penalization alone does not
+explain the difference, but the margin is narrow and the estimate imprecise. The
+rise comes from reordering among the weaker methods, while the leaders do not
+converge.
+
+The win shares, in an exploratory comparison by $L_1$ distance, give stronger
+evidence in that direction. If penalization explained the result, the
+constrained synthetic suite should resemble the process suite more closely than
+the unconstrained one does. Instead, the $L_1$ distance between win-share
+profiles rises from $0.71$ to $0.87$. CMA-ES won \SI{84.7}{\percent} of
+constrained synthetic instances, against \SI{62.9}{\percent} unconstrained and
+\SI{49.4}{\percent} on process instances; PSO fell to \SI{0.9}{\percent},
+against \SI{2.9}{\percent} and \SI{17.4}{\percent}. Adding constraints to a
+synthetic function therefore favors CMA-ES, the opposite of what the
+penalization explanation predicts.
+
+The landscape features give a second, independent check. Under the same
+penalization, the constrained synthetic instances come closer to the process
+instances as a group (median distance $6.82$ to $6.34$ in the feature space),
+while their win-share profile becomes less similar. Only \SI{37}{\percent} of
+process instances acquire a constrained nearest synthetic neighbor. Penalization
+therefore shifted the features and the win shares in opposite directions
+(Figure~\ref{fig:suites3}). Like the encoding control of
+Section~\ref{sec:results-mechanism}, this result indicates that the winner
+depends on properties that the features miss.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_three_suites.pdf}
+\caption{Effect of penalization on the synthetic suite. (a) Win-share
+profiles of the seven optimizers on the process suite, on unconstrained BBOB,
+and on \texttt{bbob-constrained} with violations penalized as specification
+violations are in the process families. (b) The three sets on the first two
+principal components of the 21-feature space.}
+\label{fig:suites3}
+\end{figure}
+
+\subsection{Effect of implementation choices on the features}\label{sec:results-knobs}
+The penalty weight of a penalized objective is a choice of the implementer that
+the problem leaves open. Sensitivity to that weight is concentrated in features
+that are not invariant to an affine rescaling of the objective. Consider the 26
+features that pass the first two filters. With them, sweeping the penalty weight
+over four
+orders of magnitude displaces an instance by $9.5$ to $194$ times the median
+distance between distinct instances, in standardized features. Once five
+scale-dependent features are removed, the sweep displaces it by only $0.03$ to
+$0.54$ (Section~S2). The two ingredients are known: constraint handling alters
+the measured landscape \citep{malanmoser2018,alyahyarowe2019}, and ELA features
+divide into scale-invariant and scale-dependent subsets, remedy included
+\citep{skvorc2022,prager2023}. We add the quantification in a penalized design
+setting, and for this reason the suite uses the invariant-only feature set.
+
+The penalty weight is one of at least three implementation choices that affect
+the features of an instance and leave its physics unchanged. The other two are
+the parametric perturbation that generates variants and the encoding, that is,
+how the engineer writes the problem down. To compare the three on one scale, we
+standardize the usable features within each family and report the median
+distance each choice induces, divided by the median distance between distinct
+base cases of that family (Table~\ref{tab:knobs}). A ratio of $1$ means that the
+choice displaces the instance as far as changing the problem does.
+
+\begin{table}[t]
+\centering
+\caption{Three implementation choices that leave the physics of an instance
+unchanged, on a common scale: median feature-space distance induced by the
+choice, divided by the median distance between distinct base cases of the family.
+Values below $1$ mean a smaller displacement than changing the problem. Empty cells were not measured: the penalty sweep was run on the seven
+HEN and STHE base cases, and encoding pairs exist for three families
+(Section~\ref{sec:methods-encodings}). Each row standardizes the features and
+takes medians on its own configurations, so the two penalty rows are not nested.}
+\label{tab:knobs}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Choice & HEN & STHE & COLUMN & REACTOR & BATCH \\
+\midrule
+Penalty weight ($\times 0.1$ to $\times 1000$) & 0.07 & 0.53 &      &      &      \\
+Penalty weight ($\times 1$ to $\times 100$)    & 0.05 & 0.57 &      &      &      \\
+Parametric variant                   & 0.18 & 0.65 & 0.52 & 0.44 & 0.53 \\
+Encoding (one binary decision)       & 0.62 &      &      & 0.24 & 0.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No entry reaches $1$: no implementation choice displaces an instance as far as
+changing the problem does. This supports the use of the suite, because a ratio
+above $1$ would have meant that the features reflect the implementation more
+than the process being designed. However, most entries are sizable. The
+encoding, a binary decision, displaces the instance $0.24$ to $0.68$ of the way
+to a different problem, and a parametric variant $0.18$ to $0.65$. The effect of
+the penalty weight ranges from negligible in HEN ($0.05$ to $0.07$, with
+scale-invariant features) to more than half the distance to a different problem
+in STHE ($0.53$ to $0.57$). In HEN the encoding displaces the instance more than
+three times as far as perturbing every operating parameter and eight times as
+far as sweeping the penalty weight across four orders of magnitude. In REACTOR
+the ordering reverses: the parametric variant ($0.44$) displaces the instance
+nearly twice as far as the rule for multiplicity ($0.24$). Naming the case
+therefore does not identify the instance; the encoding must be named as well.
+
+For BBOB, the median distance between instance transformations of one function,
+divided by the distance between functions at the same dimension, is $0.24$. BBOB
+instances of a function are therefore more redundant than the parametric
+variants of five of our families ($0.38$ to $0.65$), and comparable to those of
+HEN ($0.18$).
+
+% =============================================================================
+
+\section{Discussion}\label{sec:discussion}
+At budgets of order $100d$ evaluations, CMA-ES leads process design by a smaller
+margin than BBOB, and the size of that margin depends on how the optimizers are
+implemented. In the main configuration CMA-ES won about half of the process
+instances and DE and PSO most of the rest, and no test we ran separates the
+three on the base cases. With PSO reflecting at the bounds and CMA-ES in
+unit-scaled coordinates, CMA-ES won \SI{64.6}{\percent} of the process
+instances, about its share on BBOB. It has the best mean rank on both suites in
+every analysis. The weak transfer of win shares agrees with the comparison of
+73 algorithms by \citet{piotrowski2023}, in which the leaders on one benchmark
+set performed moderately or poorly on others. Here two implementation choices
+account for most of the change in the share of the leader, although the suites
+still order the remaining methods differently
+(Section~\ref{sec:results-sensitivity}).
+
+A first place can depend on a margin far smaller than the accuracy of the cost
+model. Without a fairly detailed plant design, a capital cost estimate rarely
+goes beyond the accuracy of a preliminary estimate, typically
+$\pm\SI{30}{\percent}$ \citep[pp.~311--312]{towler2013}, whereas part of the
+CMA-ES share came from margins below \SI{1}{\percent}. The median of PSO lay
+within \SI{10}{\percent} of the lowest median on \SI{96.3}{\percent} of the
+process instances and that of CMA-ES on
+\SI{75.6}{\percent}. That advantage of PSO, however, came from the networks and
+the shell-and-tube cases, did not reach significance across base cases, and
+reversed with both changes (Figure~\ref{fig:profiles}). The standing of a method
+therefore depends on the tolerance at which a first place is counted.
+
+DE won a larger share of the process suite than of BBOB in every analysis, at
+least \SI{16}{\percent} against at most \SI{8.7}{\percent}. GA, the second
+method on BBOB with at least \SI{13.0}{\percent}, won at most \SI{6.7}{\percent}
+of the process instances. Neither contrast passes the Holm correction, but the
+stored runs suggest where the two come from. GA owes most of its BBOB share to
+three multimodal functions: 88 of its 148 BBOB wins are on \texttt{f03},
+\texttt{f04} and \texttt{f20}. Only 3 of the 164 process instances have one of
+them as nearest neighbor. All 27 flash instances
+have the ill-conditioned \texttt{f11} as nearest neighbor, a function on which
+DE wins 22 of the 45 BBOB instances. The shell-and-tube instances, however, map
+mostly to \texttt{f10}, \texttt{f12} and \texttt{f18}, on which CMA-ES wins 130
+of the 135 BBOB instances. Likewise, 18 batch instances map to \texttt{f11}, yet
+CMA-ES wins 25 of the 27 batch instances. These associations were not tested.
+
+The process instances exercise parts of an optimizer that BBOB seldom reaches,
+namely its bound handling and its variable scaling. Unit scaling raised the
+CMA-ES share of the process suite by 12.2 points and lowered its BBOB share by
+1.25. Reflection lowered PSO's share of the process suite by 1.5 points, but it halved PSO's
+wins on the networks and raised them from 3 to 14 of the 31 shell-and-tube
+instances; on BBOB it raised PSO's share by 0.45 points. Section~\ref{sec:results-sensitivity}
+gives two candidate reasons: best-known designs on the bounds of the box, and
+variable widths that differ by up to a factor of $222$ within one case.
+\citet{vermetten2023} report a similar result for bound handling on synthetic
+functions: differences between CMA-ES variants that appear on SBOX-COST cannot be
+observed on BBOB. The bound rule is known to change the performance of PSO
+\citep{helwig2013} and of CMA-ES \citep{biedrzycki2020} on synthetic functions;
+here it barely moved the BBOB standings and moved the process standings. A
+comparison that leaves bound handling and scaling at the defaults of each
+implementation therefore compares implementations as well as algorithms, and
+synthetic results do not reveal that dependence.
+
+On the networks, the lead of PSO over CMA-ES came from the interaction between
+the fixed charge of the cost model and the projection rule, and a saturating
+encoding removed it (Section~\ref{sec:results-hen}). An instance suite can thus
+reward a bound rule through its encoding. Whether such a reward reflects the
+design problem depends on the cost model, which lies outside the physical
+verification. For this reason Section~S9 reports, for the best-known design of
+each base case, which specifications are active and the number of coordinates on
+a bound, so that a reader can check the cost model.
+
+These results lead to four recommendations for practice. Studies should report
+how each optimizer treats the bounds and scales its variables, because on
+process problems these settings altered a win share by up to 15 points
+(Section~\ref{sec:results-sensitivity}). They should also report standings at
+more than one tolerance, or as performance profiles: the CMA-ES share fell from
+\SI{49.4}{\percent} to \SI{31.6}{\percent} when medians within \SI{1}{\percent}
+of the lowest counted as ties. The variables should be scaled for CMA-ES when
+their ranges differ by orders of magnitude, as its tutorial advises
+\citep{hansen2016tutorial}; in this suite, scaling raised its share from
+\SI{49.4}{\percent} to \SI{61.6}{\percent}, mostly on shell-and-tube design.
+Where the cost model has fixed charges or the design lies on faces of the box,
+the bound rule or the encoding should be able to place a coordinate exactly on a
+bound. On the two larger networks, PSO with projection kept a lower median than
+every CMA-ES variant at sixteen times the budget.
+
+The landscape features locate a process instance among the BBOB functions, but
+they do not select its optimizer, which answers the second question of the
+Introduction for this suite. \citet{fraga2018} found nothing in the formulations
+of their network cases that predicted the best pairing of method and
+representation, and with 164 instances and 21 features we found no such
+predictor either. Grouped by winner the silhouette is negative, and choosing the
+winner on the nearest BBOB instance succeeded less often than always choosing
+CMA-ES (Section~\ref{sec:results-mechanism}). A sub-suite matched by nearest
+landscape neighbor is therefore not a better guide than the full synthetic
+suite. Two evaluations on synthetic problems point the same way. Outside their
+training distribution, no algorithm selector built on landscape features
+outperformed the single best solver \citep{cenikj2025}. Four landscape
+representations, classical ELA among them, organized the instances in
+conflicting ways, and none aligned fully with algorithm performance
+\citep{gjorgjieva2026}. In the crashworthiness study whose method we followed
+\citep{long2024}, the features placed the crash instances in classes distinct
+from BBOB. Here the process instances fall inside the BBOB feature space, and
+their nearest functions often have other winners. Two network cases with
+ellipsoidal nearest neighbors (\texttt{f02} and \texttt{f10}), a class on which
+CMA-ES is strong in BBOB, were still won by PSO with projection.
+
+The representation question of \citet{fraga2018} reappears in the features. The
+penalty weight, the rule for steady-state multiplicity in the reactor family and
+the encoding of the heat-exchanger network all affect the features of an
+instance (Section~\ref{sec:results-knobs}). ELA characterizes the implemented
+formulation, and two faithful implementations of one design problem can occupy
+different points in the instance space. The released suite should therefore be
+used as a set of concrete, reproducible formulations, none of them the canonical
+form of its unit operation. When landscape features are computed on penalized
+design problems, we recommend the invariant-only feature set as the default. It
+drops $5$ of the $26$ candidate features and removes nearly all of the
+displacement caused by the penalty weight.
+
+% =============================================================================
+
+\section{Limitations}\label{sec:limitations}
+The six families are reduced models. Each is a closed-form or short-cut
+formulation coded natively, and none calls a rigorous flowsheet simulator or
+contains a recycle. Part of the case data is chosen for the suite, as are the
+utility prices and the cost coefficients without a citation
+(Section~\ref{sec:methods-families}). The verification battery tests the physics
+of each evaluator except the shell-side pressure drops of STHE, and it does not
+check the cost models. The results therefore describe these 164 formulations,
+and their extension to simulator-based flowsheet problems is untested. The two
+properties behind the sensitivity results, designs on the bounds of the box and
+variable ranges that differ by orders of magnitude, are properties of these
+formulations. We did not measure how often they occur in other process design
+problems.
+
+Two families carry modeling limits. In the flash family, the last active stage
+of each best-known design is at the lowest pressure of the box, which acts as the
+vacuum limit of the equipment. A design engineer would question that limit; we
+kept it because designs on equipment limits are part of what a black-box
+optimizer meets in this domain. The reactor evaluator checks steady states only.
+It judges stability from the linearized dynamics around each steady state, so a
+stable state can coexist with a stable limit cycle that a large perturbation
+would reach, and a startup can exceed the temperature ceiling.
+
+The statistical units are few. Of the 164 instances, 145 are parametric
+variants, and in HEN they cluster around their base case
+(Section~\ref{sec:results-checks}). The suite contrasts therefore take base
+cases as units (Section~\ref{sec:methods-inference}), and pooled instance-level
+fractions are descriptive. Each family has three or four base cases, which
+limits every family-level statement, and with whole families as units the
+confirmatory contrast weakens further (Section~\ref{sec:results-inversion}). The
+network result rests on two networks ($d=27$ and $d=75$), one of them the case
+whose variants cluster. Its fixed-charge explanation was tested on the three
+network base cases, with one of its three criteria not met, and the restart
+variants restarted in few runs on those networks
+(Sections~\ref{sec:results-hen} and~\ref{sec:results-budget}).
+
+The feature-space results have three further limits. The family-to-function
+mapping is sensitive to the feature set and to the instance set
+(Section~\ref{sec:results-space}). The synthetic suite has five instance
+transformations per BBOB function, compared with the 500 with which
+\citet{long2022} characterized instance-to-instance variability. Family and
+landscape region are nearly confounded (Section~\ref{sec:results-mechanism}).
+The encoding control separates them for HEN alone, with one second encoding, and
+the cheap features may miss the plateaus that the repair creates when distinct
+load vectors repair onto one feasible point. Finally, the two-dimensional map is
+a visualization and cannot serve as a decision tool. Applying PILOT, the
+projection method of instance-space analysis \citep{smithmiles2023}, is left as
+future work.
+
+The synthetic controls cover part of the difference between the suites. The
+constrained control (Section~\ref{sec:results-budget}) covers penalization only.
+Hidden constraints have no synthetic analogue in the BBOB variants used here, and
+we did not run SBOX-COST \citep{vermetten2023}, which would test the role of
+optima near the bounds on synthetic functions. Extreme barrier is the only
+hidden-constraint policy in the baselines; comparing handling policies is left
+as future work.
+
+The configurations tested are few. The main configuration is one choice among
+those tested: projection in our PSO implementation and, for CMA-ES, one
+isotropic initial step in the original units with the default bound handling of
+\texttt{pycma}. For PSO we did not test other bound rules, such as random
+reinitialization or absorbing walls with a velocity reset, and the two rules we
+tested are not neutral toward optima on bounds. DE ran in one configuration,
+with the bound rule of SciPy (Table~\ref{tab:optimizers}). Win shares are
+relative to the seven methods compared, and an adaptive DE variant could alter
+them. The budget sweep stops at $16\times$ the standard budget and does not
+separate IPOP from BIPOP within that range. Neither the sweep nor the population
+grid includes DE or the reflecting and unit-scaled variants.
+
+% =============================================================================
+\section{Conclusions}\label{sec:conclusions}
+We compared seven optimizers on 164 chemical process design instances and
+$1{,}080$ BBOB instances, under an identical budget and protocol with 30 seeds.
+No per-optimizer contrast between the suites was significant after the Holm
+correction in any configuration we tested, except that of CMA-ES when medians
+within \SI{1}{\percent} of the lowest count as ties. The confirmatory PSO shift
+gave $p=0.066$ with base cases as units, $0.328$ after the Holm correction, and
+$0.33$ when whole families are the units. The second confirmatory contrast, a
+PSO advantage that persists under restarts and larger budgets, was not
+significant either.
+
+The lead of CMA-ES depends on two implementation choices that BBOB leaves
+largely untested, because its boxes have equal widths in every coordinate and
+its optima are mostly interior. In unit-scaled coordinates CMA-ES rises to
+\SI{61.6}{\percent} of the process instances, mostly through two shell-and-tube
+cases. Reflection at the bounds lowers the PSO share of the suite from
+\SI{17.4}{\percent} to \SI{15.9}{\percent} and halves its wins on the networks.
+With both changes together, CMA-ES wins \SI{64.6}{\percent}, against
+\SI{62.6}{\percent} on BBOB under those changes, although the rank correlation
+of the win shares is then $-0.07$. The optimizer that most often comes within
+\SI{10}{\percent} of the lowest median also changes, from PSO in the main
+configuration to CMA-ES with both changes. On the two larger heat-exchanger
+networks, the lead of PSO with projection comes from a fixed charge per
+exchanger that only a coordinate exactly on a bound removes. A comparison that
+leaves these settings at the defaults of each implementation therefore compares
+implementations as well as algorithms.
+
+In descriptive terms, DE won a larger share of the process suite than of BBOB
+and GA a smaller one in every analysis. Most of the DE wins came from the flash
+and shell-and-tube families, and with both changes the DE share outside the
+flash family was below its BBOB share. The landscape features place the process
+instances inside the BBOB feature space and map four of the six families stably
+onto BBOB functions, but they do not separate instances by winning optimizer.
+Choosing the winner on the nearest BBOB instance is right less often than always
+choosing CMA-ES.
+
+These conclusions describe 164 formulations from six families, and part of the
+evidence is exploratory. Families built on a rigorous flowsheet simulator, more
+base cases per family, other bound-handling rules and synthetic suites that
+enforce the box, such as SBOX-COST, would test how far they generalize. The
+suite, baselines and analysis code are released so that optimizer selection for
+process design can use evidence from the domain.
+
+% =============================================================================
+
+\section*{Reproducibility and data availability}
+The suite (ProcDes, version 1.0.0), the run data and the code are released at
+\url{https://github.com/lara-montano/ProcDes}, with the code under the MIT
+license and the data and figures under CC BY 4.0. A single command (\texttt{make
+reproduce}) regenerates the suite contrasts and checks 333 quantities reported
+here and in the supplementary material against the stored artifacts. Section~S13
+lists the three archived inputs that the release does not regenerate and reports
+the determinism checks.
+
+
+
+
+
+\section*{CRediT authorship contribution statement}
+Sergio Iv\'an Mart\'inez-Guido: Conceptualization, Methodology, Validation,
+Supervision, Writing (original draft), Writing (review and editing). Fernando
+Israel G\'omez-Castro: Conceptualization, Methodology, Validation, Supervision,
+Writing (review and editing). Carlos Eduardo Guzm\'an-Mart\'inez: Formal
+analysis, Investigation, Validation, Visualization, Writing (review and
+editing). Oscar Daniel Lara-Monta\~no:
+Conceptualization, Methodology, Software, Formal analysis, Investigation, Data
+curation, Visualization, Supervision, Project administration, Writing (review
+and editing).
+
+\section*{Declaration of competing interest}
+The authors declare no competing interests.
+
+\section*{Acknowledgments}
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic) to draft
+and revise the text and to identify errors in the code. After using this tool,
+the authors reviewed and edited the content as needed and take full
+responsibility for the content of the publication.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

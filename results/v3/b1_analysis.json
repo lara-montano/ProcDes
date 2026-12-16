@@ -1,0 +1,99 @@
+{
+  "date": "2026-08",
+  "levels": [
+    1,
+    4,
+    16
+  ],
+  "n_seeds": 30,
+  "level_1": {
+    "best_variant": "CMA-ES",
+    "gap_median": {
+      "BIPOP": 0.05824523385768089,
+      "CMA-ES": 0.05535384297871443,
+      "IPOP": 0.05824523385768089,
+      "PSO": 0.08033256439866518
+    },
+    "h2h_pso_wins": 7,
+    "n_untied": 19,
+    "p_sign": 0.9164657592773438,
+    "p_bonf3": 1.0,
+    "criterion_i": false
+  },
+  "level_4": {
+    "best_variant": "CMA-ES",
+    "gap_median": {
+      "BIPOP": 0.03149060462282197,
+      "CMA-ES": 0.01411145748873311,
+      "IPOP": 0.03149060462282197,
+      "PSO": 0.05955685672277755
+    },
+    "h2h_pso_wins": 7,
+    "n_untied": 19,
+    "p_sign": 0.9164657592773438,
+    "p_bonf3": 1.0,
+    "criterion_i": false
+  },
+  "level_16": {
+    "best_variant": "CMA-ES",
+    "gap_median": {
+      "BIPOP": 0.014483405561960429,
+      "CMA-ES": 0.014111457492078304,
+      "IPOP": 0.014483405561960429,
+      "PSO": 0.047949672225020425
+    },
+    "h2h_pso_wins": 8,
+    "n_untied": 17,
+    "p_sign": 0.6854705810546875,
+    "p_bonf3": 1.0,
+    "criterion_i": false
+  },
+  "branch_iii": {
+    "hen_gap_best_variant": 0.7203717754419856,
+    "hen_gap_pso": 0.11352870943832058,
+    "closes": false
+  },
+  "branch": "ninguna: la ventaja no es significativa ni a 1x",
+  "henyg_gap_level1": {
+    "BIPOP": {
+      "HENYG_3H3C": 1.5158,
+      "HENYG_5H5C": 5.1073,
+      "HENYG_2H2C": 0.0145
+    },
+    "CMA-ES": {
+      "HENYG_3H3C": 1.5224,
+      "HENYG_5H5C": 5.0813,
+      "HENYG_2H2C": 0.0145
+    },
+    "IPOP": {
+      "HENYG_3H3C": 1.5158,
+      "HENYG_5H5C": 5.1073,
+      "HENYG_2H2C": 0.0145
+    },
+    "PSO": {
+      "HENYG_3H3C": 0.0879,
+      "HENYG_5H5C": 1.6033,
+      "HENYG_2H2C": 0.0037
+    }
+  },
+  "hen_gap_by_level": {
+    "1": {
+      "BIPOP": 0.6006246976113359,
+      "CMA-ES": 0.7203717754419856,
+      "IPOP": 0.6006246976113359,
+      "PSO": 0.11352870943832058
+    },
+    "4": {
+      "BIPOP": 0.34403768407530166,
+      "CMA-ES": 0.43434224567440977,
+      "IPOP": 0.34403768407530166,
+      "PSO": 0.11352871718643597
+    },
+    "16": {
+      "BIPOP": 0.17058267103900784,
+      "CMA-ES": 0.2398407092848731,
+      "IPOP": 0.17058267103900784,
+      "PSO": 0.11352871718643597
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "script": "run_seed_regression.py",
+  "regenerated_prefixes": [
+    "STHE_",
+    "COL_",
+    "FLASH_",
+    "CSTR_"
+  ],
+  "process_independent": {
+    "n_runs": 3780,
+    "by_optimizer": {
+      "CMA-ES": {
+        "n": 540,
+        "bit_identical": 11,
+        "max_rel_diff": 0.12125152973083128
+      },
+      "DE": {
+        "n": 540,
+        "bit_identical": 437,
+        "max_rel_diff": 1.9581733910219514e-16
+      },
+      "GA": {
+        "n": 540,
+        "bit_identical": 540,
+        "max_rel_diff": 0.0
+      },
+      "NelderMead": {
+        "n": 540,
+        "bit_identical": 464,
+        "max_rel_diff": 1.8733596310293575e-16
+      },
+      "PSO": {
+        "n": 540,
+        "bit_identical": 458,
+        "max_rel_diff": 2.84865367280446e-16
+      },
+      "SA": {
+        "n": 540,
+        "bit_identical": 540,
+        "max_rel_diff": 0.0
+      },
+      "random": {
+        "n": 540,
+        "bit_identical": 455,
+        "max_rel_diff": 2.1543414678452823e-16
+      }
+    },
+    "n_instances": 54,
+    "changed_winners": [
+      "BATCH_P10_v00"
+    ]
+  },
+  "process_regenerated_together": {
+    "n_runs": 7700,
+    "by_optimizer": {
+      "CMA-ES": {
+        "n": 1100,
+        "bit_identical": 1100,
+        "max_rel_diff": 0.0
+      },
+      "DE": {
+        "n": 1100,
+        "bit_identical": 1100,
+        "max_rel_diff": 0.0
+      },
+      "GA": {
+        "n": 1100,
+        "bit_identical": 1100,
+        "max_rel_diff": 0.0
+      },
+      "NelderMead": {
+        "n": 1100,
+        "bit_identical": 1100,
+        "max_rel_diff": 0.0
+      },
+      "PSO": {
+        "n": 1100,
+        "bit_identical": 1100,
+        "max_rel_diff": 0.0
+      },
+      "SA": {
+        "n": 1100,
+        "bit_identical": 1100,
+        "max_rel_diff": 0.0
+      },
+      "random": {
+        "n": 1100,
+        "bit_identical": 1100,
+        "max_rel_diff": 0.0
+      }
+    },
+    "n_instances": 110,
+    "changed_winners": []
+  },
+  "henyg": {
+    "n_runs": 210,
+    "by_optimizer": {
+      "CMA-ES": {
+        "n": 30,
+        "bit_identical": 0,
+        "max_rel_diff": 0.0014834585528413658
+      },
+      "DE": {
+        "n": 30,
+        "bit_identical": 22,
+        "max_rel_diff": 1.6375138956285403e-16
+      },
+      "GA": {
+        "n": 30,
+        "bit_identical": 30,
+        "max_rel_diff": 0.0
+      },
+      "NelderMead": {
+        "n": 30,
+        "bit_identical": 27,
+        "max_rel_diff": 1.3832308415679507e-16
+      },
+      "PSO": {
+        "n": 30,
+        "bit_identical": 28,
+        "max_rel_diff": 1.515411891463191e-16
+      },
+      "SA": {
+        "n": 30,
+        "bit_identical": 30,
+        "max_rel_diff": 0.0
+      },
+      "random": {
+        "n": 30,
+        "bit_identical": 25,
+        "max_rel_diff": 1.631101702661309e-16
+      }
+    },
+    "n_instances": 3,
+    "changed_winners": []
+  },
+  "bbob_i1": {
+    "n_runs": 15120,
+    "by_optimizer": {
+      "CMA-ES": {
+        "n": 2160,
+        "bit_identical": 358,
+        "max_rel_diff": 1.2617159381408674
+      },
+      "DE": {
+        "n": 2160,
+        "bit_identical": 1804,
+        "max_rel_diff": 1.7852519322761805e-15
+      },
+      "GA": {
+        "n": 2160,
+        "bit_identical": 2160,
+        "max_rel_diff": 0.0
+      },
+      "NelderMead": {
+        "n": 2160,
+        "bit_identical": 1826,
+        "max_rel_diff": 2.831942496521459e-16
+      },
+      "PSO": {
+        "n": 2160,
+        "bit_identical": 1783,
+        "max_rel_diff": 2.802979290430138e-16
+      },
+      "SA": {
+        "n": 2160,
+        "bit_identical": 2160,
+        "max_rel_diff": 0.0
+      },
+      "random": {
+        "n": 2160,
+        "bit_identical": 1768,
+        "max_rel_diff": 3.097312174736324e-16
+      }
+    },
+    "n_instances": 216,
+    "changed_winners": [
+      "BBOB_f09_d8"
+    ]
+  },
+  "total_runs": 26810,
+  "total_runs_independent": 19110,
+  "independent_by_optimizer": {
+    "CMA-ES": {
+      "n": 2730,
+      "bit_identical": 369,
+      "max_rel_diff": 1.2617159381408674,
+      "frac_bit_identical": 0.13516483516483516
+    },
+    "DE": {
+      "n": 2730,
+      "bit_identical": 2263,
+      "max_rel_diff": 1.7852519322761805e-15,
+      "frac_bit_identical": 0.828937728937729
+    },
+    "GA": {
+      "n": 2730,
+      "bit_identical": 2730,
+      "max_rel_diff": 0.0,
+      "frac_bit_identical": 1.0
+    },
+    "NelderMead": {
+      "n": 2730,
+      "bit_identical": 2317,
+      "max_rel_diff": 2.831942496521459e-16,
+      "frac_bit_identical": 0.8487179487179487
+    },
+    "PSO": {
+      "n": 2730,
+      "bit_identical": 2269,
+      "max_rel_diff": 2.84865367280446e-16,
+      "frac_bit_identical": 0.8311355311355312
+    },
+    "SA": {
+      "n": 2730,
+      "bit_identical": 2730,
+      "max_rel_diff": 0.0,
+      "frac_bit_identical": 1.0
+    },
+    "random": {
+      "n": 2730,
+      "bit_identical": 2248,
+      "max_rel_diff": 3.097312174736324e-16,
+      "frac_bit_identical": 0.8234432234432234
+    }
+  }
+}

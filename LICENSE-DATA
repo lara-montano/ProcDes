@@ -1,0 +1,31 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Oscar D. Lara-Montaño
+
+The data files in this repository — the contents of `results/` and `figures/` —
+are licensed under the Creative Commons Attribution 4.0 International License.
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+Attribution
+-----------
+Please cite the accompanying paper and this repository:
+
+  Lara-Montaño, O. D. (2026). ProcDes v1.0.0: a benchmark suite of chemical
+  process design instances. https://github.com/lara-montano/ProcDes
+  [paper reference to be added on acceptance]
+
+Note on case data
+-----------------
+Stream data, thermophysical properties and kinetic parameters for several
+families are taken from published sources (Yee & Grossmann 1990; Björk &
+Westerlund 2002; Caputo et al. 2008; Seborg et al. 2011; NIST Chemistry
+WebBook). Those values are factual data reported in the cited
+works and are attributed in the README, in the source files, and in the paper;
+this licence covers the compilation and the results generated here, not the
+underlying publications.

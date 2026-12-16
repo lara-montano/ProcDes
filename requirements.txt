@@ -1,0 +1,24 @@
+# LA1 suite — entorno exacto de la evidencia publicada (Python 3.11.9).
+#
+# RESTRICCION CRITICA: pflacco 1.2.2 requiere numpy < 2. ioh declara numpy>=2
+# pero opera correctamente con 1.24.4 (verificado: f(x_opt)==f_opt en f1, f8,
+# f15, f21). No relajar estas dos lineas sin re-correr audit_reproducibility.py.
+numpy==1.24.4
+scipy==1.10.1
+pandas==2.0.3
+scikit-learn==1.2.2
+matplotlib==3.10.9
+pflacco==1.2.2
+cma==4.4.4
+pymoo==0.6.2
+
+# ioh se instala APARTE porque declara numpy>=2 y pflacco exige numpy<2; con
+# ambos en el mismo archivo pip declara el conflicto irresoluble (verificado en
+# venv limpio, 2026-08-01). Operacion correcta con 1.24.4 comprobada:
+# f(x_opt) == f_opt exacto en f1, f8, f15, f21.
+#   pip install --no-deps ioh==0.3.22
+
+# OPCIONAL — solo para el experimento B2 (suite bbob-constrained). No hace
+# falta para usar la suite ni para `make reproduce`; se instala aparte:
+#   pip install coco-experiment==2.8.2
+# Verificado que convive con numpy 1.24.4 sin alterar el resto del entorno.

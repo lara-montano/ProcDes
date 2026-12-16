@@ -1,0 +1,36 @@
+tareas B4 pendientes: 209 (saltadas 0)
+  20/209  0.8 min  ETA 8 min
+  40/209  4.3 min  ETA 18 min
+  60/209  5.3 min  ETA 13 min
+  80/209  7.2 min  ETA 12 min
+  100/209  8.1 min  ETA 9 min
+  120/209  8.3 min  ETA 6 min
+  140/209  8.6 min  ETA 4 min
+  160/209  9.3 min  ETA 3 min
+  180/209  9.4 min  ETA 2 min
+  200/209  9.7 min  ETA 0 min
+  209/209  9.9 min  ETA 0 min
+COMPLETO
+
+    config  CMA gana  PSO gana  veredicto
+  PSO n= 10      9/19     10/19  no supera
+  PSO n= 20     10/19      9/19  CMA-ES SUPERA
+  PSO n= 40     10/19      9/19  CMA-ES SUPERA
+  PSO n= 80     10/19      9/19  CMA-ES SUPERA
+
+gap mediano por config:
+optimizer  pop
+DE         20     0.0896
+           40     0.1675
+           80     0.2140
+GA         10     0.1559
+           20     0.1369
+           40     0.1178
+           80     0.1371
+PSO        10     0.0882
+           20     0.0734
+           40     0.0618
+           80     0.0644
+
+RAMA B4: (ii) SENSIBILIDAD: CMA-ES supera a alguna config de PSO
+results/v3/b4_analysis.json escrito

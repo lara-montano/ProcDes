@@ -1,0 +1,1372 @@
+% =============================================================================
+% Material suplementario de LA1. Tablas generadas por ../make_si_tables.py
+% desde los datos congelados; no editar numeros a mano.
+% Compilacion: pdflatex SI.tex (x2)
+% =============================================================================
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\setlength{\LTcapwidth}{\textwidth}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\DeclareSIUnit[number-unit-product={}]{\percent}{\%}
+\usepackage[authoryear,round]{natbib}
+\graphicspath{{../../figures/}}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\setlength{\emergencystretch}{1.5em}
+% Colocacion de flotantes: cada tabla junto a su texto y paginas de flotantes llenas
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{Supplementary material for:\\
+\emph{ProcDes: 164 chemical process design instances whose black-box optimizer
+standings shift with variable scaling and bound handling}}
+\author{Sergio Iv\'an Mart\'inez-Guido \and Fernando Israel G\'omez-Castro \and
+Carlos Eduardo Guzm\'an-Mart\'inez \and Oscar Daniel Lara-Monta\~no}
+\date{}
+
+\begin{document}
+\maketitle
+
+% =============================================================================
+\section{Literature search record}\label{si:search}
+
+The domain claim of the main text is that landscape and instance-space methods
+have not been applied to chemical process design. It is based on three independent search networks: keyword queries in open databases (OpenAlex), registered
+keyword queries in Scopus and Web of Science, and citation chaining from the methodological
+anchors. All queries, dates and counts are recorded here; the exported Scopus
+record lists are provided as CSV files alongside this document
+(\texttt{SI/scopus/}, with a manifest).
+
+\subsection{OpenAlex (2026-07-25)}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{p{9.2cm}rp{4.2cm}}
+\toprule
+Query (\texttt{title\_and\_abstract.search}) & Hits & Interpretation \\
+\midrule
+"exploratory landscape analysis" AND (chemical OR flowsheet OR distillation
+OR reactor OR "process engineering") & 0 & no work applies ELA to process
+engineering \\
+("fitness landscape" OR "landscape features") AND ("process design" OR
+"chemical process" OR "unit operation") & 7 & 7/7 false positives (landscape
+ecology, molecular evolution, geocryology) \\
+"algorithm selection" AND ("chemical engineering" OR "process systems" OR
+"process optimization") & 36 & nearly all false positives; one adjacent work
+on MPC solver selection, without instance features \\
+"exploratory landscape analysis" (all) & 457 & none touches chemical
+engineering \\
+"instance space analysis" (all) & 241 & published domains: TSP, knapsack,
+timetabling, bin packing, max-flow, regression; none of process \\
+\bottomrule
+\end{tabular}
+\caption{OpenAlex queries with counts, run 2026-07-25.}
+\end{table}
+
+\subsection{Scopus (2026-07-26/27, institutional access)}
+
+Advanced-search strings (\texttt{TITLE-ABS-KEY}); full exports in
+\texttt{SI/scopus/}. The deliberately broad Q1 accepts false positives so
+that the query that could kill the domain claim errs on the side of recall.
+
+{\small
+\begin{verbatim}
+Q1  ( "fitness landscape*" OR "landscape analys*" OR "landscape feature*"
+      OR "landscape metric*" OR "instance space" OR "problem feature*"
+      OR "meta-feature*" OR "instance feature*" OR "problem characteri?ation"
+      OR "problem hardness" OR "problem difficulty" OR "algorithm selection" )
+    AND
+    ( "process design" OR "process synthesis" OR "process optimi?ation"
+      OR "process simulation" OR flowsheet OR "chemical process*"
+      OR "chemical engineering" OR "process systems engineering"
+      OR distillation OR "heat exchanger*" OR "reactor design"
+      OR "unit operation*" OR "Aspen Plus" OR HYSYS OR superstructure )
+
+Q1b ( "fitness landscape*" OR "landscape analys*" OR "landscape feature*"
+      OR "search landscape" OR "solution landscape" )
+    AND SRCTITLE( <six process-engineering journals> )
+\end{verbatim}}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrp{6.0cm}}
+\toprule
+Query & Target & Hits & Survive & Verdict \\
+\midrule
+Q1  & domain claim & 144 & 3 & two real adjacent works (Fraga et al.\ 2018;
+a nuclear-reactor landscape study); neither characterizes process design, claim survives \\
+Q1b & the blind spot (process journals) & 1 & 1 & metaphorical use of
+``solution landscape''; false positive \\
+Q2a & penalty-landscape precedent & 100 &    & canonical citation located
+(Malan \& Moser) \\
+Q2b & scale-invariance precedent & 90 &    & invariance mechanism already
+published (\v{S}kvorc et al.\ 2022; Prager \& Trautmann 2023); our claim is
+limited accordingly \\
+Q3  & real-vs-synthetic comparisons & 42 &    & no process-design work; only
+the automotive crash line reappears (comparisons in other domains are cited in
+Section~2 of the main text) \\
+Q4  & suite framing & 407 &    & none of the 407 records is a process-design
+instance suite; IDAES-class platforms are modeling frameworks. The query did
+not retrieve the CEC 2020 real-world constrained suite (Kumar et al.\ 2020),
+whose 14 chemical-process problems (RC01 to RC14) are closed-form algebraic
+formulations \\
+Q5  & failure taxonomy & 19 &    & hidden constraints studied in process
+optimization (Na et al.\ 2017), always as a binary label \\
+\bottomrule
+\end{tabular}
+\caption{Scopus registry. Dates: Q1/Q1b on 2026-07-26; Q2 to Q5 on 2026-07-26;
+denominator count on 2026-07-27. Empty cells: a per-query relevant-hit
+count was not recorded; the outcome column gives the result.}
+\end{table}
+
+\subsection{Citation chaining (Q6, 2026-07-27) and denominator}
+
+\texttt{REFEID} chaining on three anchors (Smith-Miles \& Mu\~noz 2023;
+Mersmann et al.\ 2011; Kerschke \& Trautmann 2019) with a chemistry-specific
+filter: no citing work performs landscape characterization of chemical
+process design; the only chemistry overlap is applied metaheuristics for
+optimal control of catalytic reactions. The denominator of the main text:
+the six process-engineering journals index $120{,}134$ documents in Scopus
+(2026-07-27); exactly one matches the landscape query (Q1b), and it is a false
+positive that speaks of a solution landscape metaphorically.
+
+The equivalent Web of Science queries ran on 2026-08-04 (Core Collection,
+all editions, institutional access): Q1 with \texttt{TS=} returned 49
+documents, and Q1b with \texttt{TS=} and \texttt{SO=} returned 0. Title
+screening of the 49 found no landscape or instance-space analysis of process
+design problems. The closest matches are in-domain algorithm comparisons
+without problem features (cited in Section~2 of the main text), and the false
+positives follow the Scopus pattern (knowledge distillation, geographic and
+energy landscapes). The claim is based on Scopus, Web of Science, OpenAlex
+and citation chaining, and the main text keeps ``to our knowledge'' because a
+search can bound but never prove absence.
+
+% =============================================================================
+\section{Penalty-weight sweep}\label{si:lambda}
+
+The cost scale that sets the penalty weight is measured per instance. In STHE,
+COLUMN, REACTOR and FLASH it is the median unpenalized objective over a fixed
+256-point Sobol sample (seed 99), and in BATCH over a 128-point sample with the
+same seed. In HEN, where the Sobol sample contains
+no feasible point, it is the cost of meeting every demand with utilities alone.
+The \texttt{bbob-constrained} comparison uses the same construction: its
+objective is $f + 10\, f_{\mathrm{s}}\, v / c_{\mathrm{s}}$, with $v$ the summed
+constraint violation and $f_{\mathrm{s}}$, $c_{\mathrm{s}}$ the median objective
+magnitude and median positive violation over a 256-point Sobol reference sample
+of that function.
+
+Protocol: for the seven STHE and HEN base cases, the penalty weight
+$\lambda$ was swept over factors $\{0.1, 1, 10, 100, 1000\}$ of the cost
+scale of each instance (reference: $10\times$), three replicates per point.
+$d_\mathrm{intra}$ is the displacement of the instance centroid in
+standardized feature space across the sweep; $d_\mathrm{inter}$ the median
+distance between distinct instances at the reference weight.
+
+\begin{table}[htbp]\centering\small
+\input{tables/lambda_sweep}
+\caption{Full sweep, pre-invariance feature set: changing $\lambda$ displaces
+an instance $9.5\times$ to $194\times$ the distance between distinct instances.
+Restricting to the scale-invariant subset reduces the ratio to
+$0.03$ to $0.54$ (main text, Section~4.8); the five removed features are
+\texttt{pca.expl\_var.cov\_init}, \texttt{pca.expl\_var\_PC1.cov\_init},
+\texttt{ela\_meta.lin\_simple.coef.max}, \texttt{ic.eps\_s},
+\texttt{ic.eps\_ratio}.}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\input{tables/knob_raw}
+\caption{Raw distances behind the implementation-choice table of the main
+text: displacement induced by each choice ($d_\mathrm{choice}$), median
+distance between base cases of the family ($d_\mathrm{case}$), and their
+ratio, with features standardized within family. The last column counts the
+usable features that vary within the configurations of that row; features that are constant there contribute no distance and are left out.}
+\end{table}
+
+% =============================================================================
+\section{Feature stability protocol}\label{si:stability}
+
+For every base instance, feature and budget ($10d$, $20d$, $40d$ points,
+rounded up to the next power of two, floor 128), five independent scrambled-Sobol
+designs probe stability. The working features of the main text average three
+seeds per instance, and this five-design protocol is the stress test behind
+the stability filter. A feature is \emph{stable} on an instance if its
+coefficient of variation across seeds is $\le 0.20$ at the working budget
+($40d$), and \emph{usable} if it is stable on $\ge 80\%$ of instances and
+present in $\ge 80\%$ (coverage). Scale invariance is the third,
+structural filter (Section~\ref{si:lambda}).
+
+\begin{table}[htbp]\centering\scriptsize
+\input{tables/stability}
+\caption{All 46 candidate features: fraction of base instances where stable
+at the working budget, median coefficient of variation (CV), and the two
+filter flags. Scale invariance was assessed only for the 26 features that pass
+coverage and stability; the last cell is empty for the others. The three
+filters reduce 46 features to 21, and all 21 are finite on every instance of
+the combined process and BBOB matrix.}
+\end{table}
+
+% =============================================================================
+\section{Minimal usage example}\label{si:usage}
+
+Every instance loads through the same interface and evaluates as a black box.
+The following example, taken from the released README and exercised by the
+package tests, loads the four-variable distillation case, samples 256 designs,
+and reports the fraction that evaluate cleanly.
+
+\begin{verbatim}
+from la1.portfolio import column
+
+inst = column.load_all()[0]        # COL_EASY, d = 4
+print(inst.name, inst.d, inst.bounds)
+
+import numpy as np
+from la1.sampling import sobol_design
+X = sobol_design(inst.bounds, 256, seed=7)
+res = inst.evaluate(X)             # res.y, res.status, res.seconds
+print("clean fraction:", (res.status == 0).mean())
+\end{verbatim}
+
+The status codes distinguish clean evaluations, specification violations,
+warnings, and hidden-constraint failures, as defined in the main text. The
+optimizer baselines and the analysis pipeline run from single commands
+(\texttt{make baselines}, \texttt{make reproduce}); the physical models pass
+the verification battery of Section~\ref{si:verification}
+(\texttt{make verify-models}).
+
+% =============================================================================
+\section{Per-instance summary}\label{si:instances}
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{tables/instances}
+\caption{The 19 base cases: dimension, optimizer budget ($100d$ clipped to
+$[1000,5000]$), parametric variants retained after the degeneracy and
+attainability filters,
+mean outcome rates at the feature working budget (hidden constraint /
+flagged / specification violation / clean), and the source of the case data.
+$^{a}$Its utility prices are those of Example 3 of Bj\"ork and Westerlund
+(2002).}
+\end{table}
+
+% =============================================================================
+\section{The reactor evaluator}\label{si:reactor}
+
+In the base cases, each reactor has the jacket conductance $UA$ that
+\citet{seborg2011} give for \SI{100}{\liter}, multiplied by
+$(V/\SI{100}{\liter})^{2/3}$ for a reactor of volume $V$; this volume scaling is
+ours. Heat removed through the jacket is charged as cooling water and heat
+supplied through it as steam.
+
+The reactor evaluator enumerates the steady states of each reactor. Every root
+of the energy balance lies between the temperature without reaction and the
+temperature at full conversion. The evaluator brackets the roots on a grid of
+$2{,}048$ points over that interval and refines each with Brent's method. Two
+roots closer than one grid step can be missed. Roots can be that close only
+where the heat-generation and heat-removal curves are nearly tangent, which
+happens next to a fold. The check of Section~\ref{si:verification} compares
+the number of roots with an independent scan of $20{,}001$ temperatures in 441
+reactors and finds no difference. Each steady state is classified as stable in
+open loop when the Jacobian of the dynamic mass and energy balances has
+negative trace and positive determinant. A design is evaluable only if every
+reactor has a single steady state and it is stable.
+
+Three specifications are penalized. The final conversion has targets of
+$0.95$, $0.97$ and $0.99$ for the three trains, with the violation measured on
+the unconverted reactant. Every reactor temperature has a ceiling of 370~K,
+with the excess normalized by 20~K. The damping requirement asks the slowest
+mode of each reactor to decay at no less than a tenth of its flushing rate
+$q/V$. With $\epsilon$ the decay rate of that mode divided by $q/V$, its
+violation is $(0.1-\epsilon)/0.1$ when positive. The temperature excess and
+the damping violation are summed over the reactors, and the three violations
+are added. In a variant, the random draw that perturbs the base case sets the
+ratio between its unconverted reactant and that of its base case. The control
+encoding operates a reactor with more than one steady state at its coldest
+stable one, with the same specifications and penalty weight as the main
+encoding.
+
+In the best-known designs of the three trains the conversion target is
+active and the main reactor operates at the temperature ceiling. At least one
+volume lies inside the box, and the least damped reactor decays at $1.29$
+times its flushing rate or faster (Table~\ref{si:tab:designs}).
+
+% =============================================================================
+\section{Further details of the evaluators}\label{si:evaluators}
+
+This section holds the property data, correlations, limits, cost bases and
+modeling choices that Section~3.2 of the main text summarizes.
+
+\paragraph{Glycerol and cooling water} The fourth STHE case, a glycerol/cooling-water service, holds the glycerol
+properties at their values at the mean glycerol temperature,
+\SI{75}{\celsius}. Density, viscosity and thermal conductivity agree to within
+\SI{1}{\percent} with the tables compiled by \citet{gregory1991}, with the
+viscosity interpolated on a logarithmic scale. The viscosity table in
+\citet{gregory1991} is that of \citet{segur1951}. The specific heat,
+\SI{2.56}{\kilo\joule\per\kilogram\per\kelvin}, is \SI{1.8}{\percent} below the
+value at \SI{75}{\celsius} in \citet[Table~2-323]{green2008}. The cooling-water
+properties come from Appendix~B of \citet{kakac2012}.
+
+\paragraph{Shell-side correlations} The banded Bell-Delaware correlations follow Taborek's curve fits as compiled
+by \citet{kakac2012} and \citet{serth2014}, with two departures (Figure~\ref{si:fig:taborek}). For the $45^\circ$ layout at $10<\mathrm{Re}_s\le 100$ we use the Colburn
+coefficient $a_1=1.498$ where both compilations print $0.498$. The printed
+value contradicts the ideal-bank curves reproduced in the same sources and
+breaks continuity at both edges of the band by a factor of $3.0$; the value
+$1.498$ restores it. The two compilations also differ in the friction exponent
+$b_2$ for the $90^\circ$ layout at $10^3<\mathrm{Re}_s\le 10^4$, which
+\citet{kakac2012} print as $+0.022$ and \citet{serth2014} as $0.220$. We use
+$+0.022$, the value that keeps the friction factor continuous at both edges of
+that band; $0.220$ breaks it by factors of $3.9$ and $6.2$. The correction factors and the shell-side pressure drops follow
+\citet[Eqs.~6.7 to 6.16 and 6.52 to 6.57]{serth2014}, including their laminar forms
+below $\mathrm{Re}_s=100$. The laminar correction $J_r$ counts the tube rows
+crossed in the whole exchanger and is interpolated linearly between
+$\mathrm{Re}_s=20$ and $100$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_si_taborek.pdf}
+\caption{Continuity of Taborek's banded correlations at the band edges, with
+the coefficients of the evaluator (solid) and as printed in the compilations
+(dashed, drawn only in the band where they differ), at a tube pitch ratio of
+$1.25$. (a) Colburn factor of the $45^\circ$ layout: the printed $a_1=0.498$
+lies a factor of $3.0$ below both neighboring bands. (b) Ideal-bank friction
+factor of the $90^\circ$ layout: the printed $b_2=0.220$ lies factors of $3.9$
+and $6.2$ above them. With the coefficients used, the curves meet within
+\SI{1}{\percent} at these edges. At the other band edges the published fits
+step by at most \SI{5.4}{\percent}. The ratios do not depend on the pitch
+ratio (\texttt{run\_taborek\_continuity.py}).}
+\label{si:fig:taborek}
+\end{figure}
+
+\paragraph{Tube-side correlations} On the tube side, the Nusselt number is
+$1.86(\mathrm{Re}_t\,\mathrm{Pr}_t\,d_i/L)^{1/3}$ up to
+$\mathrm{Re}_t=2{,}100$. Here $\mathrm{Re}_t$ and $\mathrm{Pr}_t$ are the
+tube-side Reynolds and Prandtl numbers, $d_i$ is the inner tube diameter and $L$
+the tube length. Between $\mathrm{Re}_t=2{,}100$ and $10^5$ it is
+$0.116(\mathrm{Re}_t^{2/3}-125)\,\mathrm{Pr}_t^{1/3}[1+(d_i/L)^{2/3}]$, and above
+$10^5$ it is $0.023\,\mathrm{Re}_t^{0.8}\mathrm{Pr}_t^{0.4}(\mu/\mu_w)^{0.14}$,
+with $\mu$ and $\mu_w$ the viscosities at the bulk and wall temperatures. The
+first two expressions are Eqs.~2.37 and 2.38 of \citet{serth2014} without their
+factor $(\mu/\mu_w)^{0.14}$, and those authors recommend the second only up to
+$\mathrm{Re}_t=10^4$. The tube-side Fanning friction factor is
+$16/\mathrm{Re}_t$ up to $\mathrm{Re}_t=2{,}100$ and
+$0.046\,\mathrm{Re}_t^{-0.2}$ above.
+
+\paragraph{Distillation duties} The feed of COLUMN arrives as saturated liquid,
+and bringing it to the quality chosen by the optimizer requires a separate
+exchanger and utility. Under constant molar overflow the condenser duty follows
+the rectifying vapor and the reboiler duty follows the stripping vapor, and the
+two differ through the feed thermal condition.
+
+\paragraph{Flash utilities and bounds} In FLASH, the energy balance of a stage
+sets its utility: a stage that needs heat pays for steam, and a stage colder
+than its feed pays for cooling water. A stage that operates below atmospheric
+pressure also pays for the isothermal recompression of its vapor to one
+atmosphere. Every vessel of the cascade is charged, whether or not liquid
+reaches it. The lower temperature bound is the bubble point at the lowest
+admissible pressure and the upper bound is the dew point at the highest, each
+intersected with the validity range of the Antoine correlations. The box
+therefore falls entirely inside that range, whereas a hand-picked box would
+have created a hidden constraint artificially.
+
+\paragraph{Batch yield target} The BATCH yield target is \SI{85}{\percent} of the
+best yield attainable over a fixed 256-point Sobol reference sample. A fixed
+target would become trivially satisfiable as the profile gains resolution,
+whereas this one keeps the constraint equally tight at every discretization
+level.
+
+\paragraph{Values chosen for this suite} Values without a citation in
+Section~3.2 of the main text were chosen for this suite. They are the batch
+kinetics, the flash feed composition, the utility prices and the efficiency of
+the vacuum recompression. They also include the recovery and conversion targets
+of the distillation and reactor cases, the temperature ceiling and damping
+threshold of the reactor trains, the jacket scaling of Section~\ref{si:reactor}
+and the fourth shell-and-tube case. In the networks, the fixed charge per
+exchanger, the linear area cost and the overall heat-transfer coefficient are
+ours. So are the stream data of 3H3C and 5H5C and the utility prices of 5H5C.
+Users of the benchmark can change any of these values without contradicting a
+source.
+
+\paragraph{Decision variables and specification limits} STHE
+decides seven continuous geometric quantities (shell diameter, tube length, and
+baffle-spacing, clearance and tube-limit ratios) and five discrete selectors
+(tube size, tube pitch, layout, number of tube passes and baffle cut). In the STHE base
+cases the pressure-drop, velocity and length limits are those of
+\citet{laramontano2021}. The pressure drop is limited to \SI{70}{\kilo\pascal}
+on each side, the tube velocity to the range from 0.5 to
+\SI{3}{\metre\per\second}, and the tube length to 15 shell diameters. The variants also perturb the two pressure-drop
+limits. COLUMN penalizes
+distillate purity and the recovery of the light component in the distillate,
+and FLASH the recovery of the light component in the vapor. The reactor specifications are given in Section~\ref{si:reactor}.
+
+\paragraph{Cost bases} COLUMN, REACTOR and FLASH report total annualized cost
+with one annualization factor and shared utility prices. STHE minimizes the
+penalized loss at nominal operating conditions, with its own annualization
+factor and electricity price. The BATCH objective is the batch operating cost
+per unit value of B produced. HEN charges each exchanger a fixed annual cost and
+a cost linear in its area, plus utilities, with coefficients that differ
+between its three cases.
+
+\paragraph{Capital cost correlations} Column shells and trays take the functional form of the Guthrie correlations as
+presented by \citet{douglas1988}. The shell cost is
+$17{,}640\,D^{1.066}H^{0.802}$, the column-vessel correlation of
+\citet[Table~4.1]{luyben2013}. Each tray costs $235\,D^{1.55}$. Both are in US
+dollars, with the column diameter $D$ and height $H$ in meters. The reboiler,
+the condenser and the feed exchanger are costed with the correlation of
+\citet{towler2013}, stated at a Chemical Engineering Plant Cost Index (CEPCI)
+of 532.9. The ratio 800/532.9 multiplies the whole column capital cost,
+including the shell and tray terms. \citet{luyben2013} gives no cost index for
+the shell correlation, and the tray coefficient has no documented cost basis. The column costs are therefore nominal, without a reference year. No
+result depends on that, because optimizers are compared within each instance
+or through gaps relative to its best-known value. The STHE capital cost follows the carbon-steel shell-and-tube correlation of
+\citet[Table~2.1]{smith2016}, whose basis is January 2000 (CEPCI 391.1). The
+correlation is brought to a CEPCI of 750 with the ratio 750/394, where 394
+rounds the annual CEPCI of 2000, 394.1 \citep[Table~9-9]{green2008}. Scaling
+from the January value would raise every STHE capital cost by
+\SI{0.7}{\percent}.
+
+% =============================================================================
+\section{Cost of a failed evaluation}\label{si:timing}
+
+The cost of a
+failed evaluation depends on the evaluator. The four-level status was
+motivated by a pilot on one Aspen Plus flowsheet outside the suite, a
+propylene/propane splitter with mechanical vapor recompression sampled at
+$1{,}024$ Sobol points over six variables. In that pilot the median evaluation
+that returned no objective took \SI{89.3}{\second}, $2.6$ times the
+\SI{34.5}{\second} of the median clean one. The flowsheet is not part of the
+suite because it requires a commercial simulator. In the five ProcDes cases
+where both outcomes were sampled, whose evaluations take microseconds, the
+ratio is reversed ($0.25$ to $0.76$ at the feature-extraction budget). Because a budget
+counted in evaluations charges a failed point the same as a clean one, it
+misstates the cost in time. It understates that cost where a failure is slower
+than a clean evaluation, as in the pilot, and it overstates it in the
+evaluators released here, where a failure is faster.
+
+% =============================================================================
+\section{Best-known designs and attainability}\label{si:designs}
+
+Table~\ref{si:tab:designs} reads the best-known design of each base case, the
+best of the 90 standard-budget runs of PSO, CMA-ES and DE
+(\texttt{make\_si\_best\_designs.py}). It reports which optimizer found the
+design, how many coordinates lie within $10^{-3}$ of the box width from the
+lower and the upper bound, which specifications are active within a relative
+$10^{-3}$, and a physical interpretation. In the three distillation cases both
+specifications are active, the reflux is $4\%$ above its minimum and the feed
+stays at saturated liquid. In the reactor trains the main reactor is interior and operates at the
+temperature ceiling, and the conversion target is active. The finishing
+reactors place all seven coolant temperatures at the upper bound and five of
+their seven volumes at the lower bound. Every reactor has a single stable
+steady state. In the flash cascades the
+last active stage sits at the lowest pressure of the box and the stages before
+it operate between $0.79$ and $1.01$~bar. In the networks the best points keep
+7 to 10 units, with 3 of 8, 19 of 27 and 62 of 75 coordinates exactly on a
+bound.
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/best_designs}
+\caption{Best-known design of each base case: the best of the 90 recorded
+runs of PSO, CMA-ES and DE, the three optimizers whose runs were stored point
+by point. In 4 of the 19 cases another optimizer recorded a lower value, by
+less than $0.01\%$ in each. ``At
+bounds'' counts coordinates within $10^{-3}$ of the box width from the lower
+and from the upper bound. A specification is listed as active when the design
+meets it within a relative $10^{-3}$. The COL\_HARD design misses its purity
+target by a relative $1.4\times10^{-8}$, and its status is
+specification-violating; the other 18 are clean. The STHE rows report the
+status of the evaluation; their specifications are inequalities on duty and
+pressure drops.}
+\label{si:tab:designs}
+\end{table}
+
+An attainability audit checks that each of the 164 instances admits a design
+that meets every specification (\texttt{run\_attainability\_audit.py}). For each
+instance it evaluates a $4{,}096$-point Sobol sample and keeps the clean point
+of lowest objective as a witness. Four instances have no clean point in that
+sample: the largest network and two of its variants, and one shell-and-tube
+variant. For these a differential-evolution search on the penalized objective
+found clean designs (between 274 and $14{,}772$ clean points visited). All 164
+witnesses are stored with the release, and \texttt{make verify-models} evaluates
+them again. The witness shows that the specification can be met; it is unrelated
+to the best-known design and enters no comparison of optimizers.
+
+% =============================================================================
+\section{MILP cross-check of the HEN kernel}\label{si:milp}
+
+The shared physics kernel of the two HEN encodings (case data, stage
+cascade, cost coefficients) is validated by comparing 4096 Sobol designs of
+the feasible-by-construction encoding against the MILP optimum (HiGHS) of
+the same case on the same cost terms. Because those designs are not optimized, the
+check only detects a gross error. The best-known design of each base case,
+which is optimized, gives the check more power
+(\texttt{run\_milp\_best\_known.py}). Its utility plus fixed cost is recomputed
+with a copy of the evaluator's cascade, whose total reproduces the evaluator's
+cost, and it stays above the MILP optimum in all three cases. The last two
+columns compare the two designs on the objective of the suite, the total
+annualized cost, in which the MILP does not optimize the area.
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/milp}
+\caption{Utility plus fixed cost, the quantity the MILP minimizes, for the MILP
+optimum, the minimum over 4096 Sobol designs of the feasible-by-construction
+encoding (all feasible), and the best-known design found by the optimizers on
+the suite encoding, with ratios to the MILP optimum in parentheses. No design
+undercuts the MILP optimum; a violation would have indicated an implementation
+error. The last two columns give the total annualized cost of the MILP design,
+with its area computed after the solve, and of the best-known design.}
+\end{table}
+
+% =============================================================================
+\section{Verification of the physical models}\label{si:verification}
+
+Users of the suite need evidence that the six evaluators implement the physics
+they claim. Each family therefore passes at least one falsifiable check
+against an anchor outside its own code: an analytical solution, the bound of
+an independent solver, a thermodynamic identity, or a behavior documented in
+the process design literature. Each pass criterion is written in the header of the script
+(\texttt{run\_model\_verification.py}), and the script exits with an error if
+any check fails. Table~\ref{si:tab:verification}
+lists the seven checks and their outcomes; all pass. The HEN entry is the MILP
+cross-check of the previous section, repeated for completeness. The STHE check has three limits. It exercises the wiring around an
+effectiveness formula whose multipass branch is clipped to $[0,1]$ in code, and
+it does not reach the clip. It cannot detect coefficient errors in
+the banded correlations; those were compared with the printed tables and with
+the continuity of the correlations at the band edges, outside the battery. It
+does not test the shell-side pressure drops. More generally, the battery tests the physics
+kernel of each evaluator and says little about its objective. The best-known
+designs of Section~\ref{si:designs} are the complementary check of the
+objectives.
+
+\begin{table}[htbp]\centering\small
+\input{tables/verification}
+\caption{Falsifiable checks by family, each against an anchor external to
+the implementation. Criteria are written in the script header; the battery regenerates \texttt{results/v3/model\_verification.json} on every run.}
+\label{si:tab:verification}
+\end{table}
+
+Figure~\ref{si:fig:verification} shows the two checks with a recognizable
+textbook signature. The column cost curve climbs steeply toward the
+minimum-reflux asymptote and gently on the other side. Its minimum lies at
+$R/R_{\min}=1.04$, inside the range of $1.0$ to $1.5$ that the check requires;
+the rule of thumb of conceptual design is a reflux of about $1.2$ times the
+minimum (Douglas, 1988, pp.~462 and 463). The reactor panel shows every steady
+state of the nominal reactor as the jacket temperature varies. From 298.1~K to
+303.2~K of jacket temperature the reactor has three steady states, and from
+303.2~K to 306.2~K a single unstable one; the evaluator rejects both kinds of
+design. These rejections are the hidden constraints whose rate the main text
+measures, shown here where they arise. The nominal point of Seborg et al.
+(2011), with the jacket at 300~K and the reactor at 350~K, is the unstable
+middle state.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{fig_verification_v3.pdf}
+\caption{The two verification checks with a textbook signature. (a) Total
+annualized cost of the EASY column against $R/R_{\min}$ at fixed purities and
+feed quality. The dashed line is the Underwood minimum reflux, the dot the
+sampled minimum, and the inset enlarges the region around it. (b) Steady states of the Seborg CSTR ($V = 100$~L) as the
+jacket temperature varies, stable in open loop (blue) or unstable (gray). The
+shaded bands are the jacket temperatures at which the reactor has a single
+stable steady state, the only designs the evaluator accepts, and the circle marks the nominal point of Seborg et al. (2011).}
+\label{si:fig:verification}
+\end{figure}
+
+% =============================================================================
+\section{Calibration of the suite-contrast inference}\label{si:a5}
+
+The analysis reports the suite contrast (process vs.\ BBOB win proportions per
+optimizer) with a Welch $t$ test on per-cluster win proportions, where a cluster
+is a base case (process side) or a function (BBOB side). This procedure was
+selected by a negative control. Data were simulated with no suite effect but
+with the real cluster structure (19 process clusters and 24 BBOB clusters of
+size 45), over a grid of base rates $p_0$ and cluster heterogeneity $\sigma$
+(logit-normal random effects). Each candidate procedure had to keep its
+false-positive rate within $[0.03, 0.07]$ at $\alpha=0.05$ in every cell. The
+final calibration uses the process cluster sizes of the suite, 4 to 9 instances,
+and both retained procedures stay inside the band. The figure and the table
+below report it.
+
+Two candidate procedures failed and are used only descriptively. The
+percentile cluster bootstrap reached a false-positive rate (FPR) of up to
+$0.091$ over the two calibrations that included it. The raw permutation of
+cluster win counts reached up to $0.143$, because cluster sizes differ
+systematically between suites and those units are not exchangeable. The two retained procedures did not pass
+at once. In a calibration with $1{,}000$ replicates per cell both exceeded the
+band in one cell ($0.074$ for Welch and $0.077$ for the studentized
+permutation). Repetitions with $2{,}000$ and then $10^4$ replicates placed both
+inside the band in every cell. We therefore attribute that excursion to Monte
+Carlo error; every calibration file is released. A variance-stabilizing
+arcsine transform made calibration worse (FPR up to $0.25$): with unequal
+cluster sizes its bias correction shifts the transformed means differently
+per suite, manufacturing an effect under the null, a general argument for
+analyzing raw per-cluster proportions.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.8\textwidth]{fig_si_a5_calibration.pdf}
+\caption{False-positive rate of the two retained procedures (Welch $t$ and
+studentized permutation) over the calibration grid ($10^4$ null replicates
+per cell); both stay within the required band $[0.03, 0.07]$ in every cell. The color scale spans that band. The two failed candidates of the preceding paragraph are not shown.}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\input{tables/a5_calibration}
+\caption{Final calibration at decisive precision ($10^4$ null replicates
+per cell; Monte-Carlo s.e.\ $\approx 0.2$ pp). Both the Welch $t$ on
+per-cluster proportions (primary) and the studentized permutation
+(verification) are calibrated in all nine cells.}
+\end{table}
+
+\subsection{Sensitivity to the clustering level}\label{si:family}
+Base cases within one family are correlated: the intraclass correlation of
+per-case win fractions is $0.85$ for PSO and $0.82$ for CMA-ES, while the
+corresponding values across BBOB function classes are $-0.09$ and $0.33$. The
+simulated null above draws clusters independently, and its calibration does
+not cover this dependence. Table~\ref{si:tab:family} regroups the suite
+contrast at three levels with the same win-fraction pipeline. The
+confirmatory PSO contrast keeps its direction and size at every level. It is
+not significant with base cases as units ($p=0.066$) and weakens further with
+families as units ($p=0.33$), as the main text reports in its Limitations.
+
+\begin{table}[htbp]\centering\small
+\input{tables/family_sensitivity}
+\caption{Welch contrasts of per-cluster win fractions at three grouping
+levels, from \texttt{results/v3/family\_sensitivity.json}. The primary grouping is the unit of the paper; the family-level rows are a sensitivity analysis to within-family correlation. BBOB classes are the five
+canonical function groups.}
+\label{si:tab:family}
+\end{table}
+
+% =============================================================================
+\section{Robustness experiments}\label{si:hardening}
+
+The experiments in this section follow the analysis plan of the project, which
+was not deposited in a public registry. The recheck of the seed regression and
+the 19-feature columns of the mapping table are exploratory. The numeric outcome
+criteria of the mapping gate, the restart and budget sweep, the population grid
+and the constrained control are restated in the headers of their driver scripts
+(\texttt{run\_b3\_gate.py}, \texttt{run\_b1\_sweep.py},
+\texttt{run\_b4\_grid.py} and \texttt{run\_b2\_constrained.py}).
+
+\paragraph{Seed regression} A 10-seed pilot of all baselines, run with the
+same harness, is the reference here (\texttt{run\_seed\_regression.py}). The comparison covers the
+$19{,}110$ runs that both sets share at equal seeds on the HEN and BATCH
+instances, the three network cases under the second encoding (HENYG) and the
+first-instance BBOB problems. The
+$7{,}700$ runs of STHE, COLUMN, FLASH and REACTOR are excluded, because their 10-seed and 30-seed runs were produced together and
+the 10-seed set is not an independent reference for them. For six of the seven optimizers the 30-seed rerun reproduces the 10-seed runs.
+GA and SA match bit for bit in every run; DE, PSO, Nelder-Mead and random
+search match bit for bit in 82 to 85\% of runs and within a relative difference
+of $2\times10^{-15}$ in the rest. That
+remainder comes from the file of the 10-seed runs. Two scripts had read it and
+written it back with a parser that does not round the last digit correctly. A
+recheck reran $2{,}160$ runs of those four optimizers on the 54 HEN and BATCH
+instances (\texttt{run\_seed\_regression\_recheck.py}). All $2{,}160$
+reproduce the stored 30-seed values bit for bit, and $1{,}814$ of them equal
+the values in the 10-seed file. The runs are therefore deterministic for their
+seed. CMA-ES, the only optimizer using dense linear algebra, diverges from the
+last floating-point bit onward when the BLAS threading mode changes. The
+practical impact is one changed winner among the process instances
+(\texttt{BATCH\_P10\_v00}) and one among the 216 first-instance BBOB problems
+(\texttt{f09} at $d=8$), at equal seeds.
+
+\paragraph{Archived inputs and platform} Three inputs are archived with the
+release and are not regenerated by its scripts. The MILP optima of the
+heat-exchanger cross-check (Section~\ref{si:milp}) come from a separate MILP
+code solved with HiGHS. The timing summary of the Aspen pilot
+(Section~\ref{si:timing}) comes from runs of the commercial simulator. The
+literature counts come from the searches of Section~\ref{si:search}. Every
+other statistic and figure is computed by a released script from the released
+run data (CSV files), without re-running the optimizers. The released
+\texttt{Makefile} and continuous-integration workflow fix the linear-algebra
+library (BLAS) to one thread per process. For every instance the release stores
+its parameters and its penalty weight, and the test battery fails if an
+installation builds a different instance. Bit-level agreement across operating
+systems and BLAS builds has not been tested.
+
+\paragraph{Cluster-level suite contrasts (main text, Section 4.2)}
+
+\begin{table}[htbp]\centering\small
+\input{tables/a1_contrasts}
+\caption{Per-optimizer suite contrasts on the 30-seed data. The estimand is
+the difference in mean per-cluster win proportion (process minus synthetic);
+the PSO contrast is the confirmatory one.}
+\end{table}
+
+\paragraph{Mapping robustness to BBOB instance transformations
+(main text, Table 5)}
+
+\begin{table}[htbp]\centering\small
+\input{tables/b3_gate}
+\caption{Family-to-function mapping computed against one (i1) and five
+(i1 to i5) instance transformations per BBOB function, with the 21 usable
+features and, in the last two columns, without the two dispersion ratios. With the 21 features the criterion (concentration drop $\le 15$ points) fails for REACTOR, with a
+drop of 19 points, and passes for the other five families, STHE among them
+with a drop of 13. With 19 features STHE fails it, with a drop of 35 points, and REACTOR
+passes it. The rugged instance set has 27 instances under i1 and 29 under i1 to
+i5.}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.62\textwidth]{fig_mapping_robustness.pdf}
+\caption{The instance-expansion test as a slope chart, with the 21 usable
+features: top-two concentration under one and under five instance
+transformations per function. REACTOR falls by more than 15 points and STHE by 13.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{fig_si_cluster_props.pdf}
+\caption{The units behind the suite contrast: per-cluster win proportions
+for the 19 base-case clusters (blue) and the 24 function clusters (gray),
+per optimizer; horizontal bars mark the means whose difference the Welch
+test evaluates.}
+\end{figure}
+
+\paragraph{Restarts and budget (main text, Section 4.7)}
+
+\begin{table}[htbp]\centering\scriptsize
+\input{tables/b1_budget}
+\caption{Left: best CMA-ES variant per budget level (chosen in CMA-ES's
+favor), median gaps over the 19 base cases, PSO head-to-head wins, and the
+one-sided exact sign-test $p$ for a PSO advantage (Bonferroni over three
+levels). Because ties are excluded per level,
+the head-to-head denominators vary (19, 19, 17). Right: HEN base cases only, PSO's gap is flat while the restart variants improve without reaching it. On the two larger networks those variants seldom restarted, and their gains come from a longer first run (Section~\ref{si:sensitivity}).}
+\end{table}
+
+\paragraph{Population-size grid (main text, Section 4.7)}
+
+\begin{table}[htbp]\centering\scriptsize
+\input{tables/b4_popsize}
+\caption{Left: head-to-head base-case wins, CMA-ES (fixed, standard protocol)
+against PSO at each tested particle count, with no detectable difference in
+any row (12 or 13 CMA-ES wins out of 19; two-sided exact sign test, $p\ge0.16$). Right: median gap by configuration;
+DE is the only method with substantial population sensitivity.}
+\end{table}
+
+\paragraph{Constrained synthetic control (main text, Section 4.7)}
+
+\begin{table}[htbp]\centering\small
+\input{tables/b2_constrained}
+\caption{Win shares on the process suite, on unconstrained BBOB, and on
+\texttt{bbob-constrained} (54 functions, instance transformations 1 to 5,
+dimensions 5/10/20; 810 instances, same seven optimizers, 30 seeds, same
+budget; constraint violations penalized proportionally, as specification
+violations are in the process families). With constraints the synthetic profile
+is farther from the process profile ($L_1$ distance $0.71 \to 0.87$), the
+opposite of what the penalization explanation predicts.}
+\end{table}
+
+% =============================================================================
+\section{Exploratory sensitivity analyses}\label{si:sensitivity}
+
+The analyses of this section are exploratory. Each driver script states its
+design in its header, and its decision criterion where it has one. The
+cluster-bootstrap interval of the family-level gaps reduces, with three base
+cases, to the range of the base-case medians, and we report it as a range
+(paragraph on family leaders). \texttt{run\_sensitivity\_extras.py} computes
+from the run files the derived quantities cited in the main text, and
+\texttt{make\_si\_sensitivity\_tables.py} writes the tables below. The derived
+quantities are the Holm-adjusted and family-level $p$ values under each
+analysis, the two rank correlations, the seed-bootstrap intervals of the shares
+and the leaders of each base case. In the tables and captions of this
+section, \emph{stored} refers to the main runs of the paper.
+
+\paragraph{Tie tolerance (\texttt{run\_sens\_tie\_tolerance.py})}
+Criterion: the confirmatory PSO contrast is robust at a tolerance if its Welch
+$p$ stays below $0.05$ with a positive difference. The band of $\tau$ is
+reported at each tolerance, and the transfer conclusion changes if it reaches
+partial transfer. On the process suite a median within a relative $10^{-3}$ or
+$10^{-2}$ of the lowest counts as a tie. On BBOB the same relative tolerance
+was applied to the attained precision, floored at $10^{-8}$. On solved instances this gives a stricter threshold than the numerical
+rule. For this reason an alternative that keeps the numerical rule on BBOB is
+also reported. Outcome: the PSO contrast fails at $10^{-3}$ ($p=0.075$ and
+$0.073$ under the two rules) and passes at $10^{-2}$ ($p=0.011$ and $0.010$).
+Without random search, $\tau$ on win shares is $+0.20$ at both tolerances under
+both rules, below the band of partial transfer. The script first reproduces the
+62 stored quantities of the main contrast exactly.
+Table~\ref{si:tab:tolerance} gives the complementary count at four
+tolerances: the fraction of instances on which the median of an optimizer lies
+within a relative tolerance of the lowest median. The main text draws it at
+every tolerance (Section~4.3), and the next paragraph describes that analysis.
+
+\begin{table}[htbp]\centering\scriptsize
+\input{tables/sens_tolerance}
+\caption{Tolerance profile in the main configuration and with both changes
+(PSO reflecting at the bounds and CMA-ES in unit-scaled coordinates on both
+suites): percentage of instances on which the median of each optimizer lies
+within a relative tolerance of the lowest median. On BBOB the tolerance is
+relative to the precision $f-f_{\mathrm{opt}}$ of the lowest median, floored at
+$10^{-8}$. The first column of each block counts ties at the numerical rule of
+the main analysis without splitting the credit and can therefore exceed the win
+share.}
+\label{si:tab:tolerance}
+\end{table}
+
+\paragraph{Performance profiles (\texttt{run\_performance\_profiles.py})} The
+profile of an optimizer is the fraction of instances on which its median lies
+within a tolerance $\varepsilon$ of the lowest median of the seven optimizers,
+in the sense of Dolan and Mor\'e (main text, Section~4.3). On the process suite
+$\varepsilon$ is relative to the lowest median cost. On BBOB it is relative to
+the precision $f-f_{\mathrm{opt}}$ of the lowest median, floored at $10^{-8}$ as
+in the tie analysis, because the offset $f_{\mathrm{opt}}$ of each function is
+arbitrary. A median that ties the lowest under the numerical rule of the win
+shares counts at every tolerance. Three exploratory tests at $\varepsilon=0.1$
+accompany the profiles. Each compares, per base case, the fraction of instances
+within the tolerance for PSO and for CMA-ES. The signed-rank test is two-sided,
+and its exact distribution is enumerated over the $2^n$ sign patterns so that it
+stays exact with tied differences. Criterion: PSO comes within the tolerance on
+more base cases than CMA-ES if $p<0.05$ and the median nonzero difference is
+positive. Outcome: in the main configuration PSO was ahead on 7 of the 19 base
+cases and behind on 3 ($p=0.066$; matched-pairs rank-biserial correlation
+$0.67$; mean difference $0.22$, 95\% cluster-bootstrap interval $0.04$ to
+$0.42$). Without the three network cases it was ahead on 5 of 16 and behind on 3
+($p=0.25$, $r=0.50$). With both changes it was ahead on 3 and behind on 4
+($p=0.42$, $r=-0.39$). None of the three met the criterion, and the
+Holm-adjusted values are $0.20$, $0.50$ and $0.50$. In the main configuration
+CMA-ES missed the tolerance on all 18 instances of 3H3C and 5H5C, where PSO with
+projection held the lowest median. With both changes the medians of CMA-ES there
+are unchanged, the lowest median rises by a median factor of $1.60$, and 3 of
+the 18 remain beyond the tolerance. Its 21 misses on shell-and-tube instances
+disappear because unit scaling lowers its own medians, by a median factor of
+$0.79$. On BBOB the profile of CMA-ES lies on or above the others at every
+tolerance in both configurations.
+
+\paragraph{Friedman post-hoc and signed-rank test
+(\texttt{run\_a2\_posthoc.py})} The Friedman test over the 19 unperturbed base
+instances is followed by an exploratory Holm-corrected post-hoc
+(Table~\ref{si:tab:posthoc}). It uses $z$ tests on mean ranks,
+$z=(R_i-R_j)/\sqrt{k(k+1)/(6N)}$, where $R_i$ is the mean rank of method $i$,
+$k=7$ methods and $N=19$ base instances, Holm-adjusted over the 21 pairs. The
+Nemenyi critical difference, $2.07$ ranks, is far larger than the $0.53$-rank
+gap between PSO and CMA-ES. The set of pairs that differ depends on the
+procedure. Under the $z$ tests eight pairs differ, and each includes random
+search, Nelder-Mead or SA. With Wilcoxon signed-rank tests on the median
+relative gap and Holm over the same 21 pairs, ten pairs differ. Seven are shared
+with the $z$ tests. PSO against SA, PSO against GA and GA against Nelder-Mead
+are added, and CMA-ES against SA drops out. CMA-ES, DE and PSO are inseparable
+under both (adjusted $p=1.00$ for the three pairs).
+
+The signed-rank test between PSO and CMA-ES uses, for each base case, the median
+relative gap of its unperturbed instance over the 30 seeds. That measure removes
+the units of each objective. It gives $W=92$, exact $p=0.92$ (rank-biserial
+$r=0.03$). On raw medians the same test gives $W=93$ and $p=0.95$, with the same
+sign in all 19 differences, and a sign test gives $p=0.36$ (7 against 12). By
+analysis, the signed-rank $p$ is $0.92$ for the main runs ($r=0.03$), $0.95$
+with PSO reflection on either suite ($r=0.02$) and $0.31$ with a per-variable
+step ($r=-0.27$). It is $0.055$ ($r=-0.51$) with unit scale on either suite and
+with both changes. The seven suite contrasts include random search, whose test
+is degenerate ($p=1$) because it wins nothing in either suite. Excluding it from
+the Holm family gives adjusted $p$ values of $0.064$ (GA), $0.149$ (DE), $0.262$
+(PSO) and $0.508$ (CMA-ES). The Welch intervals of the exploratory contrasts,
+$[-0.40, 0.11]$ for CMA-ES, $[0.02, 0.42]$ for DE and $[-0.23, -0.03]$ for GA,
+are unadjusted per-comparison intervals.
+
+\begin{table}[htbp]\centering\scriptsize
+\input{tables/sens_posthoc}
+\caption{Exploratory Friedman post-hoc on the 19 unperturbed base instances.
+Pairwise $z$ tests on mean ranks (negative difference: the first method ranks
+better), Holm-adjusted over the 21 pairs. Mean ranks: CMA-ES 2.32, PSO 2.84,
+DE 3.05, GA 3.53, SA 4.53, Nelder-Mead 5.05, random search 6.68.}
+\label{si:tab:posthoc}
+\end{table}
+
+\paragraph{Family leaders}
+Resampling whole base cases within a family would attach uncertainty to the
+family-level gaps of main-text Figure 2c. With three base cases it has only 10
+distinct outcomes (35 for the four STHE cases). For the three-case families its
+percentile interval equals the range of the base-case medians, which
+Table~\ref{si:tab:gaps} reports, and for STHE it is narrower than that range.
+We do not call either a confidence interval. Table~\ref{si:tab:leaders} lists
+the leader of each base case, with each base case pooled with the instances
+generated from it. It also gives the exact probability, over the $m^m$ ordered
+resamples of a family's $m$ base cases (27, or 256 for STHE), that each method
+leads the pooled family. With the families resampled independently, at least
+three different methods lead some family in every resample. The
+seed-bootstrap intervals of Table~\ref{si:tab:gaps} measure seed noise for the
+fixed instances and say nothing about variation between instances of a
+family.
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{tables/sens_leaders}
+\caption{Leaders by family and by base case (lowest median relative gap over
+the base case and its generated instances, all seeds). Exact leader
+probabilities enumerate all ordered resamples of the family's base cases.}
+\label{si:tab:leaders}
+\end{table}
+
+\begin{table}[htbp]\centering\scriptsize
+\input{tables/sens_family_gaps}
+\caption{Median relative gap of CMA-ES, DE and PSO by family (main-text
+Figure 2c), with a 95\% seed-bootstrap interval ($B=2{,}000$) and the range of
+the medians of the family's base cases, each pooled with its generated
+instances.}
+\label{si:tab:gaps}
+\end{table}
+
+\paragraph{Restart counts (\texttt{run\_b1\_restart\_counts.py})}
+Criterion: if the median number of restarts at $d=27$ and $d=75$ is zero at a
+budget level, the main text cannot say that PSO's advantage survives restarts
+at that level. The script reruns IPOP and BIPOP exactly as in the budget sweep,
+with read-only callbacks that count the runs started, and reproduces the
+stored best value of every one of the 1{,}500 runs bit for bit. Outcome: the
+median is zero at both dimensions and at every level. The main text therefore does
+not claim that PSO's advantage survives restarts on these two networks
+(Table~\ref{si:tab:restarts}). In \texttt{pycma} 4.4.4, \texttt{maxfevals}
+caps the total over all runs, and the restart loop ends as soon as a run stops
+on it. A run that spends the budget therefore leaves no room for a restart.
+Because BIPOP counts its first run as small, its second run is always large and
+identical to IPOP's first restart. The two schedules can diverge only once
+BIPOP starts a small-population run. Of the 750 seed pairs instrumented, BIPOP
+never started a small run in 614, and all of those are identical to IPOP in
+best value and population sequence. Since some restarts stop after one iteration (for
+example on \texttt{tolupsigma}), the table also counts restarts of at least two
+iterations.
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/sens_restarts}
+\caption{Restarts of IPOP and BIPOP over 30 seeds: the three heat-exchanger
+networks ($d=8$, 27 and 75) at every budget level and the other base cases at
+$16\times$. ``Improved'' counts seeds whose best value improved after the
+first run; ``small runs'' counts BIPOP seeds that started at least one
+small-population run.}
+\label{si:tab:restarts}
+\end{table}
+
+\paragraph{PSO bound rule (\texttt{run\_pso\_boundary.py})}
+Criterion: boundary accumulation is judged not to drive the main result if,
+with reflection, the process PSO share stays above 20\% and the confirmatory
+contrast keeps $p<0.05$. Outcome: the share is 15.9\% and the contrast gives
+$p=0.039$. The main configuration already fails both conditions (17.4\% and
+$p=0.066$), and the criterion gives no information about the bound rule. The
+threshold is at the upper edge of the seed noise of the share (seed
+bootstrap $[0.13, 0.20]$, with 97\% of replicates below 0.20). Reflection
+lowered PSO's process share from 17.4\% to 15.9\%. The reflected PSO differs from the stored
+one only in the boundary block, and a recording wrapper reproduces the stored
+best values of PSO, CMA-ES and DE in all 1{,}710 base-case runs.
+
+The location of best points (Table~\ref{si:tab:boundary}) depends on the
+tolerance and on the optimizer that found them. At $10^{-9}$ of the width the
+fraction measures exact landing on a bound. Projection produces such landings,
+whereas the bound handling of CMA-ES and DE seldom does. At $10^{-3}$, between
+none and 29\% of the coordinates of CMA-ES's best points lie near a bound,
+depending on the family. In addition, nine of the 19 best-known points,
+including all three in HEN and two of the three in REACTOR, were found by
+projected PSO, and their fraction on a bound reflects projection as well as the
+problem. The nine found by CMA-ES have none of their 61 coordinates exactly on a
+bound and 6 within $10^{-3}$ of the width (on average 11.9\% per case). Across
+the 19 cases, the fraction of best-known coordinates on a bound and the loss
+under reflection are positively correlated (Spearman $\rho=0.52$, $p=0.022$ at
+$10^{-9}$ of the width; $\rho=0.63$, $p=0.0036$ at $10^{-3}$). Both correlations
+are exploratory and include the nine best-known points found by projected PSO.
+Reflection is significantly worse than projection, after Holm over the 19 cases,
+on three cases and better on three. On BBOB, whose optima are interior for 23 of
+24 functions, projected PSO also places 15.6\% of its evaluated coordinates on a
+face, and removing that accumulation changes its share from 2.9\% to 3.3\%. The
+per-run records needed to regenerate the analysis are released
+(\texttt{results/v3/pso\_boundary\_runs\_*.csv.gz}).
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/sens_boundary}
+\caption{PSO with projection against PSO with reflection, per base case. The
+best-known point is the best of the 90 base-case runs of PSO, CMA-ES and DE.
+Fractions count coordinates within $10^{-9}$ (or $10^{-3}$) of the box width
+from a bound; ``PSO best'' is the mean over the 30 seeds of the fraction at
+$10^{-9}$ for projected PSO's best point. Median gap: reflected minus projected best value
+over the 30 seeds, divided by the best value over all stored runs of the seven
+optimizers and the reflected runs; positive means reflection is worse. Sign
+tests over seeds, Holm-adjusted over the 19 cases.}
+\label{si:tab:boundary}
+\end{table}
+
+\paragraph{CMA-ES scaling (\texttt{run\_cmaes\_normalized.py})} Criterion: the
+scaling of the initial step is judged not to drive the result if the CMA-ES
+process share in unit-scaled coordinates stays below 50\% and the PSO contrast
+keeps $p<0.05$. Outcome: the share is 61.6\% (101 of 164 instances, against a
+threshold of 82) and the PSO contrast gives $p=0.080$. The share condition
+fails, and by the criterion the CMA-ES share depends on the scaling; the
+contrast condition gives no information, because it already fails in the main
+configuration. Unit scaling changed the CMA-ES share by 12.2 points. The seed
+bootstrap of the share gives $[0.56, 0.64]$. On BBOB, where every box is
+$[-5,5]^d$, rescaling is not an exact change of variables, because the default
+boundary transformation of \texttt{pycma} sets its margins from the absolute
+value of each bound. Only 1 of 120 check runs matched the stored result to
+$10^{-9}$, against 117 of 120 with the margins matched (runs stored in
+\texttt{results/v3/cmaes\_normalized\_margin\_check.csv}). BBOB was therefore
+rerun in unit-scaled coordinates, and Table~4 of the main text reports both. The
+additional rerun with a per-variable initial step and the original margins
+isolates the step size (54.9\%), and the rest of the rise to 61.6\% comes from
+the margins. The BATCH family, whose widths are equal, changes only through the
+margins (Table~\ref{si:tab:scaling}).
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/sens_scaling}
+\caption{CMA-ES by family: stored runs (one isotropic step in original units),
+a per-variable initial step of one quarter of each width (``per-variable
+step''), and unit-scaled coordinates (``unit scale''). Shares are CMA-ES's fraction of the family's instances with the
+other six optimizers as stored; gaps are medians over instances and seeds,
+relative to the best value of the stored runs. For HEN and BATCH, whose
+variable widths are equal, a per-variable step equals the stored isotropic
+step, and the stored runs fill that column; the identity was checked on a
+sample of runs.}
+\label{si:tab:scaling}
+\end{table}
+
+\paragraph{CMA-ES scaling by base case (\texttt{run\_scaling\_clusters.py})}
+This analysis measures the unit-scale rerun with the base case as the unit, as
+the suite contrasts do, because the seed bootstrap above ignores that instances
+come in clusters. It has two criteria. C1: the gain in win share generalizes
+beyond STHE if an exact two-sided Wilcoxon signed-rank test on the per-case
+changes of the 15 base cases outside STHE gives $p<0.05$ with a positive median
+of the nonzero changes. C2: unit scaling improves CMA-ES beyond STHE if the same
+test on the change of its median relative gap gives $p<0.05$ with a negative
+median. Outcome: over the 19 base cases the CMA-ES win share rose in 7 and fell
+in none (exact Wilcoxon $p=0.016$). Fourteen of the 20 additional wins come from
+STHE\_CASE4 and STHE\_CASE1. C1 failed: outside STHE four base cases changed,
+all upward, by one or two instances ($p=0.125$, the smallest value four changes
+allow). C2 passed: the gap improved in 10 of the 12 base cases outside STHE with
+a nonzero change ($p=0.021$), by a median of 0.0008. On BBOB the share changed
+from 62.9\% to 61.6\%, with 2 functions up and 8 down ($p=0.13$).
+Table~\ref{si:tab:scaling_clusters} lists every base case.
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/sens_scaling_clusters}
+\caption{CMA-ES in unit-scaled coordinates against the stored runs, by base
+case, with the other six optimizers as stored. Shares are the mean over the
+instances of the base case of CMA-ES's win fraction (ties credited
+fractionally); wins gained is their difference in instances. Gap change is
+the mean over the instances of the change in the relative gap of CMA-ES's
+median; negative values mean that unit scaling improved it. $^a$COL\_HARD
+includes stored runs that never sampled a point with an objective and ended
+at the barrier value (Section~4.2 of the main text), which inflates its gap
+change.}
+\label{si:tab:scaling_clusters}
+\end{table}
+
+\paragraph{Joint analysis and mean ranks (\texttt{run\_sensitivity\_extras.py})}
+The two reruns above each replace one optimizer. The joint analysis replaces
+both, on the process suite alone and on both suites, with runs already made. It
+has no criterion. With both replaced on both suites, CMA-ES wins
+64.6\% of the process and 62.6\% of the BBOB instances, DE 16.5\% and 7.2\%,
+and PSO 11.6\% and 3.4\%. The contrasts are then $+0.013$ for CMA-ES
+($p=0.91$), $+0.100$ for DE ($p=0.188$) and $+0.084$ for PSO ($p=0.119$).
+
+The main rank correlation uses win shares, which count first places only. Each
+analysis also reports Kendall's $\tau$ on mean ranks. Every optimizer is ranked
+by its median within each instance, with exact ties averaged, ranks are averaged
+within clusters, and the cluster averages are averaged within each suite. The
+interval is a percentile bootstrap over clusters ($B=2{,}000$).
+Table~\ref{si:tab:ranks} gives the mean ranks for the main runs and for the
+joint analysis. In the main runs 12 of the 15 pairs are ordered alike by both
+suites, and the three discordant ones are PSO against DE, PSO against GA and DE
+against GA. With both changes on both suites 13 pairs are concordant, and the
+two discordant ones are PSO against GA and DE against GA. This correlation is
+exploratory and has no criterion.
+
+\begin{table}[htbp]\centering\scriptsize
+\input{tables/sens_ranks}
+\caption{Win shares and cluster-averaged mean ranks in the main runs, and mean
+ranks with PSO reflecting and CMA-ES unit-scaled on both suites. Rank 1 is the
+lowest median on an instance. Random search is omitted from the table and from
+the correlations.}
+\label{si:tab:ranks}
+\end{table}
+
+\paragraph{Fixed charge in the networks (\texttt{run\_hen\_fixed\_charge.py})}
+The network evaluator charges a fixed cost $C_f$ for every exchanger whose load
+exceeds $10^{-6}$. The charge is 100 in the smallest network and $5{,}500$ and
+$8{,}000$ in the two larger ones. The analysis reruns PSO with projection, PSO
+with reflection, CMA-ES and DE on the three base cases, with 30 seeds at the
+standard budget, under four arms. The first arm is the stored case, and the
+second sets $C_f=0$. The third uses a saturating encoding, in which the lowest
+tenth of each coordinate means no match and the highest tenth means the full
+admissible load. The fourth, run on the smallest network only, applies the fixed
+charge of the 27-variable network. The stored arm reproduces the stored runs bit
+for bit. The measure is the excess of an optimizer's median best value over that
+of PSO with projection, as a fraction of the latter. The fixed charge is judged
+to explain the advantage of projected PSO on a network if, with $C_f=0$, the
+excess of CMA-ES falls below half of its stored value. The exact-bound
+requirement is judged to explain it if the same holds under the saturating
+encoding. In the reverse direction, the excess of CMA-ES on the smallest network
+with the larger charge must exceed $0.05$. Outcome: the first two criteria pass
+on both larger networks, and the third fails, with an excess of $0.010$
+(Table~\ref{si:tab:hen}).
+
+A second part replaces the 27 network instances of the suite by the saturating
+encoding for all seven optimizers and reads the suite contrast again. Its
+criterion mirrors the one of the bound rule. The exact-bound requirement is
+judged not to drive the suite contrast if the process share of PSO stays above
+20\% and the confirmatory contrast keeps $p<0.05$. Outcome: the share is 5.6\%
+and the contrast gives $p=0.200$. As with the bound rule, the main
+configuration already fails both conditions, and the criterion gives no
+information. Under the saturating encoding PSO wins 12.0\% of the network
+instances, DE 30.6\%, SA 29.6\% and CMA-ES 23.1\%.
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\input{tables/sens_hen_charge}}
+\caption{Fixed-charge analysis on the three network base cases, 30 seeds at
+the standard budget. Median best value of PSO with projection, excess of the
+other three optimizers over it, and median number of units charged in the
+best point of each run.}
+\label{si:tab:hen}
+\end{table}
+
+\paragraph{Contrasts and wins by family (\texttt{run\_win\_concentration.py})}
+This analysis is descriptive and has no criterion. Table~\ref{si:tab:wins} gives,
+for each row of Table 4 of the main text, the shares of CMA-ES, DE and GA on both
+suites and the Welch and Holm-adjusted $p$ of their suite contrasts, and
+Table~\ref{si:tab:families} gives the families of the DE wins. No contrast of any optimizer passes the Holm correction in the
+main configuration or in the eight analyses that change an optimizer or the
+network encoding. With ties at $10^{-2}$ the contrast of CMA-ES passes it
+(difference $-0.318$, $p=0.0047$, adjusted $p=0.033$). In the main configuration
+44 of the 48 DE wins are flash cascades and shell-and-tube exchangers, and with
+both changes 21 of 27 are flash cascades. Under unit scaling, alone or with
+reflection, the DE share of the 137 instances outside FLASH is below its BBOB
+share. The script also compares the initial step of CMA-ES, one quarter of the
+median box width, with the width of each variable. The step exceeds the range of 3
+of the 12 variables in STHE, of half of the variables in REACTOR and FLASH, and of
+none in HEN, COLUMN and BATCH.
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{\input{tables/win_contrasts}}
+\caption{Suite contrasts of CMA-ES, DE and GA in each analysis of Table 4 of the
+main text. Shares are percentages of the 164 process and $1{,}080$ BBOB instances
+won; $p$ is the per-cluster Welch test with base cases as units, and Holm its
+adjustment over seven tests.}
+\label{si:tab:wins}
+\end{table}
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/win_families}
+\caption{DE wins by family (ties credited fractionally) and DE share of the 137
+process instances outside FLASH, next to its BBOB share, in the analyses that keep
+the tie rule of the main text.}
+\label{si:tab:families}
+\end{table}
+
+\paragraph{Winner on the nearest BBOB instances
+(\texttt{run\_nearest\_winner.py})} This check is exploratory and has no
+criterion. Distances are Euclidean in the standardized 21-feature space of the
+family-to-function mapping. For each process instance, the optimizer with the
+largest mean win credit on the $k$ nearest BBOB instances is chosen, and a tie
+is split among the tied optimizers. The score is the win credit of the chosen
+optimizer on the process instance, averaged over the 164 instances, and the
+reference is CMA-ES chosen every time. Intervals are percentile bootstraps over
+the 19 base cases ($B=2{,}000$). In the main configuration the score is 37.5\%
+for $k=1$ and 41.3\% for $k=5$, against 49.4\% (differences of $-11.9$ points,
+$[-26.7, 0.7]$, and $-8.1$ points, $[-22.2, 3.8]$). With both changes on both
+suites it is 41.5\% and 48.5\%, against 64.6\% ($-23.2$ points, $[-35.1,
+-13.1]$, and $-16.2$ points, $[-27.4, -7.4]$).
+
+\paragraph{Runs without an evaluable point}
+In 57 of the $34{,}440$ process runs of the main configuration the best value
+is the barrier, which means that the optimizer never sampled a point with an
+objective.
+They are 51 runs of CMA-ES and 6 of Nelder-Mead, all on COLUMN instances. On
+\texttt{COL\_HARD\_v06} CMA-ES ends this way in
+all 30 seeds, and its median there is the barrier. No BBOB run ends this way.
+
+% =============================================================================
+\clearpage
+\section{Parameters of the 164 instances}\label{si:params}
+
+Tables~\ref{si:tab:params_sthe} to~\ref{si:tab:params_batch} list the
+parameters that define each of the 164 instances. Each block starts with a base
+case and continues with its retained variants (Section~3.4 of the main text). A
+variant changes the parameters listed in its table. Every other parameter keeps
+the value of its base case, including fluid properties, kinetic constants, cost
+correlations and decision bounds (Section~3.2 of the main text and
+Section~\ref{si:evaluators}). The bounds of FLASH are the exception, because
+they are derived from the feed composition of each instance. The penalty weight
+$\lambda$ is ten times the cost scale of the instance and has the units of its
+objective (Section~3.2 of the main text). The script
+\texttt{make\_si\_instance\_parameters.py} reads every value from the evaluators
+of the released package. It also checks each instance name and each $\lambda$
+against \texttt{results/instance\_definitions.json}, the frozen record that the
+reproducibility audit compares in every run.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrrrrrr}
+\caption{Parameters of the STHE instances: hot inlet, cold inlet and hot outlet
+target temperatures; hot (shell-side) and cold (tube-side) mass flows; tube-side
+and shell-side fouling resistances; and tube-side and shell-side pressure-drop
+limits.}\label{si:tab:params_sthe}\\
+\toprule
+Instance & $T_{h,\mathrm{in}}$ & $T_{c,\mathrm{in}}$ & $T_{h,\mathrm{out}}$ &
+$\dot m_h$ & $\dot m_c$ & $R_{f,t}$ & $R_{f,s}$ & $\Delta P_{t,\max}$ &
+$\Delta P_{s,\max}$ & $\lambda$ \\
+ & (\si{\celsius}) & (\si{\celsius}) & (\si{\celsius}) & (kg/s) & (kg/s) &
+\multicolumn{2}{c}{($10^{-4}$ m$^2$\,K/W)} & (kPa) & (kPa) & \\
+\midrule
+\endfirsthead
+\multicolumn{11}{l}{Table~\ref{si:tab:params_sthe}, continued}\\
+\toprule
+Instance & $T_{h,\mathrm{in}}$ & $T_{c,\mathrm{in}}$ & $T_{h,\mathrm{out}}$ &
+$\dot m_h$ & $\dot m_c$ & $R_{f,t}$ & $R_{f,s}$ & $\Delta P_{t,\max}$ &
+$\Delta P_{s,\max}$ & $\lambda$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\input{tables/params_sthe}
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrrrrrr}
+\caption{Parameters of the HEN instances. $\Delta T_{\min}$ is the minimum
+approach temperature and $U$ the overall heat-transfer coefficient, in
+kW/(m$^2$\,K). The costs are annual and in the cost units of each case: $C_f$ per
+exchanger, $C_a$ per square meter of area, and $C_{hu}$ and $C_{cu}$ per
+kilowatt of hot and cold utility. $T_{hu}$ is the steam temperature, and
+$T_{cu,\mathrm{in}}$ and $T_{cu,\mathrm{out}}$ the cooling-water temperatures.
+Table~\ref{si:tab:params_hen_streams} gives the streams.}\label{si:tab:params_hen}\\
+\toprule
+Instance & $\Delta T_{\min}$ & $U$ & $C_f$ & $C_a$ & $C_{hu}$ & $C_{cu}$ &
+$T_{hu}$ & $T_{cu,\mathrm{in}}$ & $T_{cu,\mathrm{out}}$ & $\lambda$ \\
+ & (K) & & & & & & (K) & (K) & (K) & \\
+\midrule
+\endfirsthead
+\multicolumn{11}{l}{Table~\ref{si:tab:params_hen}, continued}\\
+\toprule
+Instance & $\Delta T_{\min}$ & $U$ & $C_f$ & $C_a$ & $C_{hu}$ & $C_{cu}$ &
+$T_{hu}$ & $T_{cu,\mathrm{in}}$ & $T_{cu,\mathrm{out}}$ & $\lambda$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\input{tables/params_hen}
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lll*{9}{r}}
+\caption{Process streams of the HEN instances: supply temperature
+$T_{\mathrm{in}}$, target temperature $T_{\mathrm{out}}$ and heat-capacity flow
+rate $F\!C_p$ of each hot (H) and cold (C) stream. Each block holds a base case
+and its eight retained variants. Column v00 of the HEN\_2H2C block is instance
+HEN\_2H2C\_v00.}\label{si:tab:params_hen_streams}\\
+\toprule
+Case & Stream & & Base & v00 & v01 & v02 & v03 & v04 & v05 & v06 & v07 \\
+\midrule
+\endfirsthead
+\multicolumn{12}{l}{Table~\ref{si:tab:params_hen_streams}, continued}\\
+\toprule
+Case & Stream & & Base & v00 & v01 & v02 & v03 & v04 & v05 & v06 & v07 \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\input{tables/params_hen_streams}
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrrr}
+\caption{Parameters of the COLUMN instances: relative volatility, mole fraction
+of the light component in the feed, feed flow, minimum distillate purity and
+minimum recovery of the light component in the
+distillate.}\label{si:tab:params_column}\\
+\toprule
+Instance & $\alpha$ & $z_F$ & $F$ (kmol/h) & $x_{D,\min}$ & Recovery & $\lambda$ \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{Table~\ref{si:tab:params_column}, continued}\\
+\toprule
+Instance & $\alpha$ & $z_F$ & $F$ (kmol/h) & $x_{D,\min}$ & Recovery & $\lambda$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\input{tables/params_column}
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrrr}
+\caption{Parameters of the REACTOR instances: feed flow, concentration and
+temperature, jacket conductance at \SI{100}{\liter} and conversion target of the
+train. The instance name gives the number of reactors. Every train keeps the
+temperature ceiling of \SI{370}{\kelvin} and the damping specification of
+Section~3.2 of the main text.}\label{si:tab:params_reactor}\\
+\toprule
+Instance & $q$ (L/min) & $c_{A,\mathrm{in}}$ (mol/L) & $T_{\mathrm{in}}$ (K) &
+$UA_0$ ($10^{4}$ J/(min\,K)) & $X_{\min}$ & $\lambda$ \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{Table~\ref{si:tab:params_reactor}, continued}\\
+\toprule
+Instance & $q$ (L/min) & $c_{A,\mathrm{in}}$ (mol/L) & $T_{\mathrm{in}}$ (K) &
+$UA_0$ ($10^{4}$ J/(min\,K)) & $X_{\min}$ & $\lambda$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\input{tables/params_reactor}
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrrrrr}
+\caption{Parameters of the FLASH instances: mole fractions of n-pentane,
+n-hexane and n-heptane in the feed, feed flow and temperature, minimum recovery
+of n-pentane in the vapor, and the derived temperature bounds of every stage.
+The pressure bounds are 0.5 to 3 bar in every instance.}\label{si:tab:params_flash}\\
+\toprule
+Instance & $z_1$ & $z_2$ & $z_3$ & $F$ (kmol/h) & $T_{\mathrm{feed}}$ (K) &
+Recovery & $T_{\min}$ (K) & $T_{\max}$ (K) & $\lambda$ \\
+\midrule
+\endfirsthead
+\multicolumn{10}{l}{Table~\ref{si:tab:params_flash}, continued}\\
+\toprule
+Instance & $z_1$ & $z_2$ & $z_3$ & $F$ (kmol/h) & $T_{\mathrm{feed}}$ (K) &
+Recovery & $T_{\min}$ (K) & $T_{\max}$ (K) & $\lambda$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\input{tables/params_flash}
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrrr}
+\caption{Parameters of the BATCH instances: pre-exponential factors of the
+reactions $A\to B$ and $B\to C$, initial concentration of $A$, batch time and
+minimum yield of $B$, derived as in Section~3.2 of the main text. The
+activation energies are 60 and \SI{80}{\kilo\joule\per\mole} in every
+instance.}\label{si:tab:params_batch}\\
+\toprule
+Instance & $k_{01}$ (1/min) & $k_{02}$ (1/min) & $c_{A0}$ (mol/L) &
+$t_{\mathrm{batch}}$ (min) & $Y_{\min}$ & $\lambda$ \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{Table~\ref{si:tab:params_batch}, continued}\\
+\toprule
+Instance & $k_{01}$ (1/min) & $k_{02}$ (1/min) & $c_{A0}$ (mol/L) &
+$t_{\mathrm{batch}}$ (min) & $Y_{\min}$ & $\lambda$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\input{tables/params_batch}
+\end{longtable}}
+
+\clearpage
+\bibliographystyle{elsarticle-harv}
+\bibliography{../references}
+\end{document}

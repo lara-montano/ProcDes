@@ -1,0 +1,253 @@
+{
+  "script": "run_b3_nn_lists.py",
+  "frozen_i1": {
+    "n_finite_features": 21,
+    "counts_by_family": {
+      "STHE": {
+        "f10": 13,
+        "f18": 12,
+        "f12": 4,
+        "f17": 2
+      },
+      "HEN": {
+        "f16": 15,
+        "f23": 10,
+        "f21": 2
+      },
+      "COLUMN": {
+        "f05": 12,
+        "f07": 8,
+        "f13": 5
+      },
+      "REACTOR": {
+        "f10": 14,
+        "f07": 6,
+        "f11": 3,
+        "f18": 2,
+        "f04": 1,
+        "f02": 1
+      },
+      "FLASH": {
+        "f11": 27
+      },
+      "BATCH": {
+        "f11": 18,
+        "f10": 3,
+        "f04": 2,
+        "f18": 2,
+        "f20": 1,
+        "f03": 1
+      }
+    }
+  },
+  "expanded_i1_i5": {
+    "n_finite_features": 21,
+    "counts_by_family": {
+      "STHE": {
+        "f18": 14,
+        "f12": 7,
+        "f10": 6,
+        "f11": 4
+      },
+      "HEN": {
+        "f16": 18,
+        "f23": 8,
+        "f21": 1
+      },
+      "COLUMN": {
+        "f06": 12,
+        "f05": 10,
+        "f13": 2,
+        "f07": 1
+      },
+      "REACTOR": {
+        "f10": 9,
+        "f18": 6,
+        "f11": 6,
+        "f07": 4,
+        "f02": 2
+      },
+      "FLASH": {
+        "f11": 27
+      },
+      "BATCH": {
+        "f11": 18,
+        "f10": 2,
+        "f03": 2,
+        "f16": 2,
+        "f06": 1,
+        "f14": 1,
+        "f20": 1
+      }
+    }
+  },
+  "batch_by_base_case": {
+    "frozen_i1": {
+      "BATCH_P10": {
+        "base_instance": "f11",
+        "counts": {
+          "f11": 6,
+          "f10": 2,
+          "f04": 1
+        }
+      },
+      "BATCH_P20": {
+        "base_instance": "f11",
+        "counts": {
+          "f11": 3,
+          "f04": 1,
+          "f18": 2,
+          "f10": 1,
+          "f20": 1,
+          "f03": 1
+        }
+      },
+      "BATCH_P5": {
+        "base_instance": "f11",
+        "counts": {
+          "f11": 9
+        }
+      }
+    },
+    "expanded_i1_i5": {
+      "BATCH_P10": {
+        "base_instance": "f11",
+        "counts": {
+          "f11": 6,
+          "f10": 2,
+          "f06": 1
+        }
+      },
+      "BATCH_P20": {
+        "base_instance": "f11",
+        "counts": {
+          "f11": 5,
+          "f14": 1,
+          "f03": 2,
+          "f20": 1
+        }
+      },
+      "BATCH_P5": {
+        "base_instance": "f16",
+        "counts": {
+          "f16": 2,
+          "f11": 7
+        }
+      }
+    }
+  },
+  "additional_without_earlier_undefined_features": {
+    "features_dropped": [
+      "disp.ratio_mean_02",
+      "disp.ratio_median_02"
+    ],
+    "frozen": {
+      "n_finite_features": 19,
+      "top2": {
+        "STHE": {
+          "funcs": [
+            "f18",
+            "f10"
+          ],
+          "conc": 0.967741935483871
+        },
+        "HEN": {
+          "funcs": [
+            "f16",
+            "f23"
+          ],
+          "conc": 0.9629629629629629
+        },
+        "COLUMN": {
+          "funcs": [
+            "f13",
+            "f07"
+          ],
+          "conc": 0.76
+        },
+        "REACTOR": {
+          "funcs": [
+            "f10",
+            "f07"
+          ],
+          "conc": 0.5555555555555556
+        },
+        "FLASH": {
+          "funcs": [
+            "f11"
+          ],
+          "conc": 1.0
+        },
+        "BATCH": {
+          "funcs": [
+            "f11",
+            "f18"
+          ],
+          "conc": 0.7777777777777778
+        }
+      }
+    },
+    "expanded": {
+      "n_finite_features": 19,
+      "top2": {
+        "STHE": {
+          "funcs": [
+            "f18",
+            "f12"
+          ],
+          "conc": 0.6129032258064516
+        },
+        "HEN": {
+          "funcs": [
+            "f16",
+            "f23"
+          ],
+          "conc": 0.9629629629629629
+        },
+        "COLUMN": {
+          "funcs": [
+            "f13",
+            "f05"
+          ],
+          "conc": 0.72
+        },
+        "REACTOR": {
+          "funcs": [
+            "f10",
+            "f11"
+          ],
+          "conc": 0.5925925925925926
+        },
+        "FLASH": {
+          "funcs": [
+            "f11"
+          ],
+          "conc": 1.0
+        },
+        "BATCH": {
+          "funcs": [
+            "f11",
+            "f10"
+          ],
+          "conc": 0.8148148148148148
+        }
+      }
+    },
+    "drop": {
+      "STHE": 0.3548387096774194,
+      "HEN": 0.0,
+      "COLUMN": 0.040000000000000036,
+      "REACTOR": -0.03703703703703698,
+      "FLASH": 0.0,
+      "BATCH": -0.03703703703703698
+    },
+    "gate_pass_by_family": {
+      "STHE": false,
+      "HEN": true,
+      "COLUMN": true,
+      "REACTOR": true,
+      "FLASH": true,
+      "BATCH": true
+    }
+  }
+}

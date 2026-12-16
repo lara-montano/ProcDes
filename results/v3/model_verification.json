@@ -1,0 +1,142 @@
+{
+ "fecha": "2026-11-14",
+ "script": "run_model_verification.py",
+ "checks": [
+  {
+   "family": "BATCH",
+   "check": "integrador LSODA vs solucion cerrada de A->B->C a T constante",
+   "n_temperaturas": 19,
+   "max_abs_error_yield": 8.52625803293705e-09,
+   "criterio": "max error < 1e-6",
+   "pass": true
+  },
+  {
+   "family": "COLUMN",
+   "check": "TAC(R) en forma de U con minimo interior (caso EASY, xD=0.95, xB=0.05, q=1)",
+   "Rmin_underwood": 1.1857142857142855,
+   "R_opt": 1.2382491539712273,
+   "R_opt_sobre_Rmin": 1.0443065153974207,
+   "TAC_min_usd_ano": 332807.5218486025,
+   "criterio": "minimo interior con R*/Rmin en [1.0, 1.5]",
+   "pass": true
+  },
+  {
+   "family": "COLUMN-E",
+   "check": "primera ley: Q_cond - Q_reb = (1 - q) F lambda (3 casos, 1024 puntos Sobol c/u)",
+   "n_disenos_evaluados": 2209,
+   "n_con_q_distinto_de_1": 2147,
+   "max_error_relativo": 3.1221810194091975e-16,
+   "criterio": "error relativo < 1e-9 en >=1000 disenos, >=500 con |q-1| > 0.01",
+   "pass": true
+  },
+  {
+   "family": "REACTOR",
+   "check": "punto nominal de Seborg, conteo de estados, estabilidad y tasa de decaimiento frente a la simulacion dinamica (200 reactores al azar y barrido nominal)",
+   "estados_en_el_punto_nominal": [
+    {
+     "T": 324.475443431599,
+     "cA": 0.877252946080967,
+     "estable": true
+    },
+    {
+     "T": 350.00552869020964,
+     "cA": 0.4999182859587111,
+     "estable": false
+    },
+    {
+     "T": 369.70491342256054,
+     "cA": 0.2087613796145553,
+     "estable": false
+    }
+   ],
+   "nominal_es_estado_estacionario": true,
+   "n_reactores": 200,
+   "n_estados": 200,
+   "n_reactores_con_tres_estados": 0,
+   "conteo_igual_al_barrido_independiente": 200,
+   "estables_que_vuelven": [
+    188,
+    188
+   ],
+   "inestables_que_se_alejan": [
+    11,
+    11
+   ],
+   "marginales_excluidos": 1,
+   "discrepancias": [],
+   "barrido_nominal": {
+    "n": 241,
+    "n_estados": 281,
+    "n_con_tres_estados": 20,
+    "conteo_igual": 241,
+    "estables": 228,
+    "estables_ok": 228,
+    "inestables": 52,
+    "inestables_ok": 52,
+    "marginales": 1,
+    "discrepancias": [],
+    "decaimiento_n": 280,
+    "decaimiento_max_err": 8.933794818335318e-08,
+    "pass": true
+   },
+   "decaimiento_vs_diferencias_finitas": {
+    "n_estados": 479,
+    "max_error": 8.933794818335318e-08
+   },
+   "ventanas_de_rechazo_nominal_K": {
+    "tres_estados": [
+     [
+      298.09,
+      303.22
+     ]
+    ],
+    "un_estado_inestable": [
+     [
+      303.23,
+      306.21
+     ]
+    ],
+    "resolucion_K": 0.01,
+    "nota": "descriptivo, sin criterio; Tc del reactor nominal (V = 100 L, alimentacion a 350 K y 1 mol/L)"
+   },
+   "criterio": "(a) nominal a menos de 0.02 K y 0.001 mol/L; (b) conteo igual en los 200 reactores; (c) estabilidad igual a la simulacion dinamica en todos los estados no marginales; (d) lo mismo en el barrido nominal de 241 reactores, con al menos 20 de tres estados (anadida tras la primera corrida); (e) tasa de decaimiento igual a la de diferencias finitas, error < 1e-4 (anadida con el requisito de amortiguamiento)",
+   "pass": true
+  },
+  {
+   "family": "FLASH",
+   "check": "cierre de Rachford-Rice, burbuja y monotonia de beta(T)",
+   "n_bifasicos": 582,
+   "max_error_cierre": 1.7319479184152442e-13,
+   "beta_monotona_en_T": true,
+   "T_burbuja_K": 340.8236719248699,
+   "beta_sobre_burbuja": 0.003408820170952094,
+   "criterio": "cierre < 1e-9 en >=300 puntos; beta monotona; 0<beta<0.1 sobre burbuja",
+   "pass": true
+  },
+  {
+   "family": "STHE",
+   "check": "segunda ley en el rating epsilon-NTU (sin cruce de temperaturas, Q>=0)",
+   "n_disenos_evaluados": 4096,
+   "n_violaciones": 0,
+   "criterio": "cero violaciones sobre 1024 disenos Sobol x 4 casos",
+   "pass": true
+  },
+  {
+   "family": "HEN",
+   "check": "minimo muestreado >= optimo MILP de transbordo (3 casos, 4096 puntos c/u)",
+   "bound_holds": {
+    "2H2C": true,
+    "3H3C": true,
+    "5H5C": true
+   },
+   "ratios_muestreado_sobre_milp": {
+    "2H2C": 17.77,
+    "3H3C": 6.39,
+    "5H5C": 18.97
+   },
+   "criterio": "cota respetada en 3/3 casos (results/milp_crosscheck.json, congelado)",
+   "pass": true
+  }
+ ],
+ "all_pass": true
+}

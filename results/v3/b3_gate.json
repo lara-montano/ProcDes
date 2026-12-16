@@ -1,0 +1,116 @@
+{
+  "mode": "expanded",
+  "n_bbob": 1080,
+  "n_finite_features": 21,
+  "concentration": {
+    "STHE": {
+      "n": 31,
+      "top2_funcs": [
+        "f18",
+        "f12"
+      ],
+      "top2_conc": 0.6774193548387096,
+      "top1_conc": 0.45161290322580644
+    },
+    "HEN": {
+      "n": 27,
+      "top2_funcs": [
+        "f16",
+        "f23"
+      ],
+      "top2_conc": 0.9629629629629629,
+      "top1_conc": 0.6666666666666666
+    },
+    "COLUMN": {
+      "n": 25,
+      "top2_funcs": [
+        "f06",
+        "f05"
+      ],
+      "top2_conc": 0.88,
+      "top1_conc": 0.48
+    },
+    "REACTOR": {
+      "n": 27,
+      "top2_funcs": [
+        "f10",
+        "f18"
+      ],
+      "top2_conc": 0.5555555555555556,
+      "top1_conc": 0.3333333333333333
+    },
+    "FLASH": {
+      "n": 27,
+      "top2_funcs": [
+        "f11"
+      ],
+      "top2_conc": 1.0,
+      "top1_conc": 1.0
+    },
+    "BATCH": {
+      "n": 27,
+      "top2_funcs": [
+        "f11",
+        "f10"
+      ],
+      "top2_conc": 0.7407407407407407,
+      "top1_conc": 0.6666666666666666
+    }
+  },
+  "rugged_set": [
+    "BATCH_P5",
+    "BATCH_P5_v07",
+    "HEN_2H2C",
+    "HEN_2H2C_v00",
+    "HEN_2H2C_v01",
+    "HEN_2H2C_v02",
+    "HEN_2H2C_v03",
+    "HEN_2H2C_v04",
+    "HEN_2H2C_v05",
+    "HEN_2H2C_v06",
+    "HEN_2H2C_v07",
+    "HEN_3H3C",
+    "HEN_3H3C_v00",
+    "HEN_3H3C_v01",
+    "HEN_3H3C_v02",
+    "HEN_3H3C_v03",
+    "HEN_3H3C_v04",
+    "HEN_3H3C_v05",
+    "HEN_3H3C_v06",
+    "HEN_3H3C_v07",
+    "HEN_5H5C",
+    "HEN_5H5C_v00",
+    "HEN_5H5C_v01",
+    "HEN_5H5C_v02",
+    "HEN_5H5C_v03",
+    "HEN_5H5C_v04",
+    "HEN_5H5C_v05",
+    "HEN_5H5C_v06",
+    "HEN_5H5C_v07"
+  ],
+  "n_rugged": 29,
+  "d_inst_over_d_func": {
+    "per_d": {
+      "4": 0.31506366932493934,
+      "5": 0.3259592024696497,
+      "6": 0.3113385030611532,
+      "8": 0.2665093491370023,
+      "10": 0.24311003151500693,
+      "12": 0.24387833521417995,
+      "20": 0.20675149885255006,
+      "27": 0.16384078073416147,
+      "75": 0.1345876599880953
+    },
+    "median": 0.24387833521417995
+  },
+  "gate_drop_threshold": 0.15,
+  "gate_pass_by_family": {
+    "STHE": true,
+    "HEN": true,
+    "COLUMN": true,
+    "REACTOR": false,
+    "FLASH": true,
+    "BATCH": true
+  },
+  "gate_verdict": "FAIL: REACTOR"
+}
