@@ -740,7 +740,7 @@ for _r in list(XR.values()) + list(TT.values()):
 # (bloque de run_win_concentration.py) en lugar de las cotas de DE y GA.
 _tau_all = [r["tau_no_random"] for r in XR.values()] + [r["tau"]["no_random"] for r in TT.values()] + [HS["tau_no_random"]]
 assert max(_tau_all) < 0.6
-addl("tau del resumen: rango entre analisis", "The rank correlation of win shares between the suites "
+addl("tau del resumen: rango entre analisis", "Rank correlation of win shares between the suites "
      rf"ranged from ${min(_tau_all):+.2f}$ to ${max(_tau_all):+.2f}$",
      "sensitivity_extras + sens_tie_tolerance + hen (min y max de tau sobre cuotas)")
 
@@ -1141,7 +1141,7 @@ assert all(min(_wa[k]["contrast"][o]["p_holm7"] for o in _wa[k]["contrast"]) >= 
 _pasan = {(o, k) for o, s in _ws.items() for k in s["analyses_holm_below_0.05"]}
 assert _pasan == {("CMA-ES", "tol_1e-02_primary")}, _pasan
 addl("resumen: ningun contraste pasa Holm", "no optimizer's win share differed significantly between the suites "
-     "after the Holm correction, in any configuration tested with ties limited to equal medians",
+     "after Holm correction, in any configuration tested with ties limited to equal medians",
      "win_concentration.summary_by_optimizer")
 addl("conclusiones: ningun contraste pasa Holm", "No per-optimizer contrast between the suites was significant after the Holm "
      "correction in any configuration we tested", "win_concentration.summary_by_optimizer")
